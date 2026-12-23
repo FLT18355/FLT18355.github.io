@@ -1,0 +1,9 @@
+{{- $arch := resources.Get "images/os/arch.svg" -}}
+<div class="os-card">
+    <span class="os-logo" aria-hidden="true">{{ $arch.Content | safeHTML }}</span>
+    <div class="os-body">
+        <p class="os-name">Arch Linux</p>
+        <p class="os-desc">日常使用的桌面与服务器系统，滚动更新，包管理器是 pacman，桌面环境按需组装。</p>
+        <p class="os-meme">i use arch btw.</p>
+    </div>
+</div>

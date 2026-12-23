@@ -38,6 +38,21 @@
         </div>
     </dl>
 
+    <section class="home-section" aria-labelledby="home-now-title">
+        <header class="section-head">
+            <h2 id="home-now-title">现在</h2>
+            <span class="section-note">更新于 {{ hugo.Data.now.updated }}</span>
+        </header>
+        <dl class="now-list">
+            {{ range hugo.Data.now.items }}
+            <div>
+                <dt>{{ .label }}</dt>
+                <dd>{{ .text }}</dd>
+            </div>
+            {{ end }}
+        </dl>
+    </section>
+
     <section class="home-section" aria-labelledby="home-github-title">
         <header class="section-head">
             <h2 id="home-github-title">GitHub</h2>
@@ -78,6 +93,21 @@
         </div>
     </section>
 
+    <section class="home-section" aria-labelledby="home-activity-title">
+        <header class="section-head">
+            <h2 id="home-activity-title">最近动态</h2>
+            <a class="section-more" href="{{ "github/" | relURL }}">全部在 GitHub</a>
+        </header>
+        <ul class="home-activity" aria-label="GitHub 最近公开动态">
+            {{ range first 5 $gh.activity }}
+            <li>
+                <time datetime="{{ .date }}">{{ .date }}</time>
+                <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .text }}</a>
+            </li>
+            {{ end }}
+        </ul>
+    </section>
+
     <section class="home-section" aria-labelledby="home-stack-title">
         <header class="section-head">
             <h2 id="home-stack-title">工具栈</h2>
@@ -115,6 +145,22 @@
             </article>
             {{ end }}
         </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="home-tags-title">
+        <header class="section-head">
+            <h2 id="home-tags-title">主题</h2>
+            <a class="section-more" href="{{ "tags/" | relURL }}">全部标签</a>
+        </header>
+        {{ with site.Taxonomies.tags }}
+        <ul class="home-tags" aria-label="文章标签">
+            {{ range .ByCount }}
+            <li>
+                <a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}<span class="tag-count">{{ .Count }}</span></a>
+            </li>
+            {{ end }}
+        </ul>
+        {{ end }}
     </section>
 
     <section class="home-close" aria-labelledby="home-close-title">

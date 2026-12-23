@@ -20,6 +20,10 @@ ShowToc: false
 - **项目维护**：gitx-tui、nyako、67、neko、nya 等，均在 GitHub 开源。
 - **这个站点**：使用 Hugo 与 PaperMod 搭建，配色来自 Catppuccin Mocha。
 
+## 正在使用的系统
+
+{{< os >}}
+
 ## 正在使用的 AGENTS
 
 {{< agents >}}

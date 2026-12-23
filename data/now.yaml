@@ -1,0 +1,8 @@
+updated: 2026-12
+items:
+  - label: 在写
+    text: 终端工具与 ratatui 相关的小项目，慢慢打磨细节。
+  - label: 在读
+    text: Rust 异步运行时与终端渲染相关的实现代码。
+  - label: 在折腾
+    text: Arch Linux 配置、dotfiles 与 Catppuccin 配色统一。
