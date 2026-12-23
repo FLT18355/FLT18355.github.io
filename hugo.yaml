@@ -52,6 +52,9 @@ params:
 
   ShowReadingTime: true
   ShowShareButtons: true
+  ShowToc: true
+  UseHugoToc: true
+  TocOpen: false
   ShowCodeCopyButtons: true
   ShowPostNavLinks: true
   ShowBreadCrumbs: true

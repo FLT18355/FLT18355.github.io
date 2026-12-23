@@ -2,6 +2,7 @@
 {{- $posts := first 3 ((where site.RegularPages "Section" "posts").ByDate.Reverse) }}
 {{- $gh := hugo.Data.github }}
 {{- $recentRepos := first 3 $gh.repos }}
+{{- $contrib := hugo.Data.contributions }}
 
 <div class="home-page">
     <section class="hero">
@@ -53,6 +54,34 @@
         </dl>
     </section>
 
+    <section class="home-section" aria-labelledby="home-projects-title">
+        <header class="section-head">
+            <h2 id="home-projects-title">项目</h2>
+            <a class="section-more" href="https://github.com/FLT18355?tab=repositories" target="_blank" rel="noopener noreferrer">全部仓库</a>
+        </header>
+        <div class="repo-card-grid home-projects">
+            {{ range first 3 (where $gh.repos "pinned" true) }}
+            <article class="repo-card">
+                <div class="repo-card-head">
+                    <h3><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a></h3>
+                    <span class="repo-lang">
+                        <span class="lang-dot lang-{{ lower .language }}"></span>
+                        {{- with .language }}{{ . }}{{ else }}无主要语言{{ end -}}
+                    </span>
+                </div>
+                <p class="repo-card-desc">{{ .desc }}</p>
+                <div class="repo-card-meta">
+                    <span class="repo-meta-item">
+                        <svg class="repo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        <span>Star {{ .stars }}</span>
+                    </span>
+                    <span>更新于 {{ .updated }}</span>
+                </div>
+            </article>
+            {{ end }}
+        </div>
+    </section>
+
     <section class="home-section" aria-labelledby="home-github-title">
         <header class="section-head">
             <h2 id="home-github-title">GitHub</h2>
@@ -90,6 +119,40 @@
                 </li>
                 {{ end }}
             </ul>
+        </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="home-contrib-title">
+        <header class="section-head">
+            <h2 id="home-contrib-title">贡献</h2>
+            <span class="section-note">{{ $contrib.start }} — {{ $contrib.end }}</span>
+        </header>
+        <div class="contrib-panel">
+            <div class="heat-scroll heat-mini-scroll">
+                <div class="heat-grid heat-mini" role="img" aria-label="过去一年共 {{ $contrib.total }} 次贡献">
+                    {{- range $contrib.weeks }}
+                    <div class="heat-week">
+                        {{- range .days }}
+                        <span class="heat-day" data-level="{{ index . 2 }}" title="{{ index . 0 }}：{{ index . 1 }} 次贡献"></span>
+                        {{- end }}
+                    </div>
+                    {{- end }}
+                </div>
+            </div>
+            <dl class="contrib-mini">
+                <div>
+                    <dt>年度贡献</dt>
+                    <dd>{{ $contrib.total }}</dd>
+                </div>
+                <div>
+                    <dt>活跃天数</dt>
+                    <dd>{{ $contrib.active_days }}</dd>
+                </div>
+                <div>
+                    <dt>单日最高</dt>
+                    <dd>{{ $contrib.max }}</dd>
+                </div>
+            </dl>
         </div>
     </section>
 

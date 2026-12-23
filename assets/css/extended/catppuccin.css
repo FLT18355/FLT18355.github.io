@@ -3127,3 +3127,243 @@ body.about-page .post-footer {
     }
 }
 
+
+/* ============================================================
+   首页：置顶项目与迷你贡献热力图
+   ============================================================ */
+
+.home-projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.home-projects .repo-card {
+    padding: 1.15rem 1.2rem;
+}
+
+.contrib-panel {
+    padding: 1.15rem 1.35rem 1.05rem;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.heat-mini-scroll {
+    padding-bottom: 0.3rem;
+}
+
+.heat-mini {
+    gap: 3px;
+}
+
+.heat-mini .heat-week {
+    gap: 3px;
+}
+
+.heat-mini .heat-day {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+}
+
+.contrib-mini {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.85rem;
+    margin: 0.9rem 0 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+}
+
+.contrib-mini dt {
+    margin-bottom: 0.1rem;
+    font-size: 12px;
+    color: var(--ctp-overlay2);
+}
+
+.contrib-mini dd {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+}
+
+@media screen and (max-width: 980px) {
+    .home-projects {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 680px) {
+    .home-projects {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ============================================================
+   文章页：阅读进度条与目录
+   ============================================================ */
+
+.read-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--ctp-mauve), var(--ctp-lavender));
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    pointer-events: none;
+}
+
+details.toc {
+    margin: 0 0 1.75rem;
+    padding: 0.2rem 0.25rem;
+    background: color-mix(in srgb, var(--ctp-surface0) 38%, transparent);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+details.toc summary {
+    padding: 0.55rem 0.85rem;
+    border-radius: 10px;
+    font-size: 13.5px;
+    color: var(--ctp-subtext0);
+    list-style: none;
+}
+
+details.toc summary::-webkit-details-marker {
+    display: none;
+}
+
+details.toc summary .title::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-right: 0.5rem;
+    background: var(--ctp-mauve);
+    border-radius: 50%;
+    vertical-align: 0.15em;
+}
+
+details.toc summary:hover {
+    color: var(--ctp-mauve);
+}
+
+details.toc .inner {
+    padding: 0.15rem 0.85rem 0.8rem;
+}
+
+details.toc nav#TableOfContents ul,
+details.toc .inner > ul {
+    margin: 0;
+    padding-left: 0.85rem;
+    list-style: none;
+}
+
+details.toc nav#TableOfContents > ul {
+    padding-left: 0.1rem;
+}
+
+details.toc a {
+    display: inline-block;
+    padding: 0.16rem 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ctp-subtext1);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+details.toc a:hover {
+    color: var(--ctp-mauve);
+    text-decoration: none;
+}
+
+/* ============================================================
+   克制动效
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+    .menu a {
+        position: relative;
+    }
+
+    .menu a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -6px;
+        height: 1.5px;
+        background: var(--ctp-mauve);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.25s ease;
+    }
+
+    .menu a:hover::after,
+    .menu a.active::after {
+        transform: scaleX(1);
+    }
+
+    .section-more,
+    .footer-col a,
+    .footer-bottom a {
+        background-image: linear-gradient(currentColor, currentColor);
+        background-repeat: no-repeat;
+        background-position: 0 100%;
+        background-size: 0 1px;
+        transition: color 0.2s ease, background-size 0.25s ease;
+    }
+
+    .section-more:hover,
+    .footer-col a:hover,
+    .footer-bottom a:hover {
+        background-size: 100% 1px;
+        text-decoration: none;
+    }
+}
+
+.menu a.active {
+    text-decoration: none;
+}
+
+.menu a.active::after {
+    transform: scaleX(1);
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .home-section {
+            animation: reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 4% cover 26%;
+        }
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media screen and (max-width: 760px) {
+    .contrib-panel {
+        padding: 1rem 1.15rem 0.95rem;
+    }
+
+    .contrib-mini {
+        gap: 0.7rem 1.4rem;
+    }
+}
