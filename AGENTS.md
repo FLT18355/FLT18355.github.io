@@ -1,0 +1,105 @@
+# AGENTS.md
+
+给在本仓库工作的 agent 的说明。项目是 FLT18355 的个人主页，Hugo 静态站，部署到 GitHub Pages。
+
+## 项目概览
+
+- 生成器：Hugo（CI 用 `0.173.0`，`layouts/baseof.html` 要求 `>= 0.158.0`）
+- 主题：PaperMod，作为 git submodule 放在 `themes/PaperMod`
+- 语言：`zh-cn`，`hasCJKLanguage: true`
+- 部署：`.github/workflows/hugo.yml`，push 到 `main` 自动构建并发布
+- 站点地址：https://flt18355.github.io/
+
+模板目录使用 Hugo 新版结构（`layouts/_partials`、`layouts/_markup`、`layouts/_shortcodes`），不是旧的 `layouts/partials`。新增模板请放对应目录，否则不会被加载。
+
+## 常用命令
+
+```sh
+hugo server -D                 # 本地预览，含草稿
+hugo --gc --minify             # 生产构建，与 CI 一致
+hugo --destination /tmp/check  # 只验证能否构建，不污染 public/
+```
+
+构建产物 `public/`、`resources/_gen/`、`hugo_stats.json` 已在 `.gitignore`，不要提交。
+
+## 目录结构
+
+```text
+content/posts/                  文章（唯一的内容来源，mainSections: posts）
+content/about.md                关于页
+content/github.md               GitHub 页面（依赖 data/github.yaml）
+content/archives.md             归档页
+layouts/index.html              首页，自行组装 hero / 近况 / 项目 / 最新文章
+layouts/baseof.html             覆盖主题的骨架，按页面类型挂 body class
+layouts/_partials/              extend_footer.html、extend_post_content.html
+layouts/_markup/render-table.html  表格包一层圆角滚动容器
+layouts/_shortcodes/            btn、github、os、agents
+assets/css/extended/catppuccin.css  配色变量与全站样式（主要改动点）
+assets/css/extended/chroma-mocha.css 代码高亮，由 Hugo 生成
+data/                           github、contributions、stack、now 等 YAML 数据
+hugo.yaml                       站点、菜单、PaperMod 参数
+```
+
+## 写文章
+
+`content/posts/<kebab-case>.md`，frontmatter 参考现有文章：
+
+```yaml
+---
+title: "标题"
+date: 2026-12-23T20:55:00+08:00
+draft: false
+tags: ["Catppuccin", "配色", "终端"]
+categories: ["配色"]
+summary: "一两句话，会显示在文章列表和 RSS 里。"
+---
+```
+
+注意：
+
+- **日期不要写成未来时间**，Hugo 默认不构建未来文章，会静默地少一篇。
+- 正文用二级、三级标题组织，`ShowToc: true` 会自动生成目录。
+- 标签沿用已有词表（`Hugo`、`Catppuccin`、`Rust`、`配色`、`终端` 等），新增前先看 `content/posts/` 里怎么用。
+
+## 可用 shortcode
+
+```markdown
+{{< btn href="https://example.com" label="按钮文字" style="primary" >}}
+{{< github >}}   {{< os >}}   {{< agents >}}
+```
+
+- `btn`：`style` 支持 `primary` / `ghost`，外链自动加 `target="_blank"`。
+- `github`、`os`、`agents`：无参数，内容来自 `data/` 与 `assets/images/`。
+
+## 设计与配色约定
+
+全站使用 **Catppuccin**：
+
+- 深色默认 **Mocha**，浅色 **Latte**，色值都定义在 `assets/css/extended/catppuccin.css` 的 `--ctp-*` 变量里。
+- 主强调色是 **Mauve**，悬停到 **Lavender**；Peach、Maroon、Teal 等只在小面积出现。
+- 改颜色只改变量，不要在模板里硬编码色值。
+- 代码块在两种模式下都保持 Mocha 深底（`--code-block-bg`），不要跟着切浅色。
+
+排版风格是**编辑排版**，不是卡片堆砌：
+
+- 标题衬线、正文无衬线，靠字号和留白分层。
+- 不要加回圆角大卡片、渐变、光晕、阴影之类的装饰。
+- 文章列表用横线分隔，标签是普通 `#标签` 文本链接，不是胶囊。
+
+修改高亮样式后重新生成 chroma 表：
+
+```sh
+hugo gen chromastyles --style=catppuccin-mocha > assets/css/extended/chroma-mocha.css
+```
+
+## 数据驱动页面
+
+首页和 GitHub 页的统计、语言分布、贡献热力图都读 `data/*.yaml`，模板里用 `hugo.Data.github` 这类方式访问。改展示内容时先看 `data/` 里的字段，不要直接在模板里写死数值。
+
+## 提交与协作
+
+- 提交信息用英文祈使句，和现有历史保持一致，例如 `Add Catppuccin introduction post`。
+- 一次提交只做一件事，不要把无关的格式化混进来。
+- 提交前跑一次 `hugo --gc --minify` 确认能构建。
+- 不要提交 `public/`、`.agents/`、`.pi/`、`skills-lock.json`、`bugs/`（均已在 `.gitignore`）。
+- 主题是 submodule，不要直接改 `themes/PaperMod` 里的文件，要改就在 `layouts/` 里覆盖。
