@@ -1,0 +1,81 @@
+baseURL: "https://flt18355.github.io/"
+title: "FLT18355"
+locale: "zh-cn"
+defaultContentLanguage: "zh"
+theme: "PaperMod"
+enableRobotsTXT: true
+hasCJKLanguage: true
+enableEmoji: false
+
+pagination:
+  pagerSize: 6
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+markup:
+  highlight:
+    noClasses: false
+    style: catppuccin-mocha
+
+menu:
+  main:
+    - identifier: posts
+      name: 文章
+      url: /posts/
+      weight: 10
+    - identifier: github
+      name: GitHub
+      url: /github/
+      weight: 20
+    - identifier: about
+      name: 关于
+      url: /about/
+      weight: 30
+    - identifier: archives
+      name: 归档
+      url: /archives/
+      weight: 40
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 50
+
+params:
+  env: production
+  description: "FLT18355 的个人主页：Rust、终端工具与项目记录。"
+  author: "FLT18355"
+  defaultTheme: dark
+
+  ShowReadingTime: true
+  ShowShareButtons: true
+  ShowCodeCopyButtons: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowWordCount: true
+  ShowRssButtonInSectionTermList: true
+  ShowFullTextinRSS: true
+  ShowAllPagesInArchive: false
+  hideFooter: false
+  disableScrollToTop: false
+  disableThemeToggle: false
+  DateFormat: "2006-01-02"
+  mainSections:
+    - posts
+
+  label:
+    text: "FLT18355"
+
+  search:
+    fields: ["title", "tags", "content"]
+    limit: 20
+
+  assets:
+    theme_color: "#1e1e2e"
+    favicon: "/favicon.ico"
+    favicon16x16: "/favicon-16x16.png"
+    favicon32x32: "/favicon-32x32.png"
+    apple_touch_icon: "/apple-touch-icon.png"

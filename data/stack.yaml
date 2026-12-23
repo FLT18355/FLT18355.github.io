@@ -1,0 +1,29 @@
+- category: 语言
+  items:
+    - Rust
+    - TypeScript
+    - Python
+    - Lua
+    - Shell
+
+- category: 系统与终端
+  items:
+    - Arch Linux
+    - Fish
+    - tmux
+    - Neovim
+    - Git
+
+- category: 界面与框架
+  items:
+    - ratatui
+    - crossterm
+    - Astro
+    - Hugo
+    - Docker
+
+- category: 设计与配色
+  items:
+    - Catppuccin Mocha
+    - Nerd Font
+    - CSS

@@ -1,0 +1,236 @@
+profile:
+  login: FLT18355
+  name: FLT
+  url: https://github.com/FLT18355
+  followers: 87
+  following: 85
+  stars: 24
+  joined: 2025-06-21
+  summary: 主要使用 Rust 写终端工具，也维护一些 TypeScript、Python 和配置文件相关的项目。
+  focus:
+    - Rust
+    - 终端界面
+    - 命令行工具
+    - Catppuccin
+    - Neovim
+
+language_max: 5
+
+languages:
+  - name: Rust
+    count: 5
+    color: "#fab387"
+  - name: TypeScript
+    count: 2
+    color: "#89b4fa"
+  - name: Python
+    count: 2
+    color: "#f9e2af"
+  - name: Lua
+    count: 2
+    color: "#94e2d5"
+  - name: HTML
+    count: 2
+    color: "#f38ba8"
+  - name: Go
+    count: 1
+    color: "#89dceb"
+  - name: Ruby
+    count: 1
+    color: "#eba0ac"
+  - name: Just
+    count: 1
+    color: "#cba6f7"
+  - name: 其他
+    count: 4
+    color: "#6c7086"
+
+# 全部仓库，按更新时间从新到旧排列
+repos:
+  - name: dsh-pet-inAndroid
+    desc: 在 Android 上运行的桌面宠物工具。
+    language: Python
+    stars: 11
+    updated: 2026-12-22
+    url: https://github.com/FLT18355/dsh-pet-inAndroid
+    fork: false
+    pinned: true
+
+  - name: 67
+    desc: 双栏终端文件管理器，使用 Rust 与 ratatui 编写。
+    language: Rust
+    stars: 0
+    updated: 2026-12-14
+    url: https://github.com/FLT18355/67
+    fork: false
+    pinned: true
+
+  - name: tuios
+    desc: 面向多 Agent 工作流的终端窗口管理器（Fork）。
+    language: Go
+    stars: 1
+    updated: 2026-12-07
+    url: https://github.com/FLT18355/tuios
+    homepage: https://tuios.dev
+    fork: true
+
+  - name: nyako
+    desc: Catppuccin 风格的浏览器新标签页扩展。
+    language: TypeScript
+    stars: 0
+    updated: 2026-12-06
+    url: https://github.com/FLT18355/nyako
+    fork: false
+    pinned: true
+
+  - name: dotfiles
+    desc: 个人终端与开发环境配置。
+    language: Lua
+    stars: 0
+    updated: 2026-12-05
+    url: https://github.com/FLT18355/dotfiles
+    fork: false
+
+  - name: gitx-tui
+    desc: 终端里的 GitHub 工作台，基于 ratatui 与 crossterm。
+    language: Rust
+    stars: 2
+    updated: 2026-11-25
+    url: https://github.com/FLT18355/gitx-tui
+    fork: false
+    pinned: true
+
+  - name: gitx
+    desc: 面向国内网络环境的 GitHub 加速下载与同步工具。
+    language: Python
+    stars: 1
+    updated: 2026-11-25
+    url: https://github.com/FLT18355/gitx
+    fork: false
+
+  - name: FLT18355.github.io
+    desc: GitHub Pages 个人主页源码。
+    language: HTML
+    stars: 2
+    updated: 2026-11-25
+    url: https://github.com/FLT18355/FLT18355.github.io
+    fork: false
+
+  - name: homebrew-nekos
+    desc: 个人 Homebrew tap。
+    language: Ruby
+    stars: 0
+    updated: 2026-11-22
+    url: https://github.com/FLT18355/homebrew-nekos
+    fork: false
+
+  - name: nya
+    desc: 终端工具箱，包含缓存、Bilibili、内容提取与音频处理。
+    language: Rust
+    stars: 0
+    updated: 2026-11-21
+    url: https://github.com/FLT18355/nya
+    fork: false
+    pinned: true
+
+  - name: neko
+    desc: 鼠标优先的本地终端音乐播放器。
+    language: Rust
+    stars: 2
+    updated: 2026-11-15
+    url: https://github.com/FLT18355/neko
+    fork: false
+    pinned: true
+
+  - name: bili-tui-rs
+    desc: 基于 Rust、ratatui 与 yt-dlp 的 Bilibili 音视频下载 TUI。
+    language: Rust
+    stars: 0
+    updated: 2026-11-15
+    url: https://github.com/FLT18355/bili-tui-rs
+    fork: false
+
+  - name: FLT18355
+    desc: GitHub 个人资料 README。
+    language: ""
+    stars: 0
+    updated: 2026-11-08
+    url: https://github.com/FLT18355/FLT18355
+    fork: false
+
+  - name: note
+    desc: 暂无简介。
+    language: ""
+    stars: 0
+    updated: 2026-11-06
+    url: https://github.com/FLT18355/note
+    fork: false
+
+  - name: personal
+    desc: 暂无简介。
+    language: ""
+    stars: 0
+    updated: 2026-11-03
+    url: https://github.com/FLT18355/personal
+    fork: false
+
+  - name: LXM
+    desc: 本地音乐播放器与 Bilibili 音视频下载器。
+    language: TypeScript
+    stars: 0
+    updated: 2026-10-19
+    url: https://github.com/FLT18355/LXM
+    fork: false
+
+  - name: Lumen
+    desc: SVG 渲染工作台与音乐播放器。
+    language: HTML
+    stars: 0
+    updated: 2026-09-26
+    url: https://github.com/FLT18355/Lumen
+    fork: false
+
+  - name: terminal
+    desc: 终端相关配置与脚本。
+    language: Lua
+    stars: 2
+    updated: 2026-09-20
+    url: https://github.com/FLT18355/terminal
+    fork: false
+
+  - name: My-Catppuccin-Userstyles
+    desc: 个人收集与编写的 Catppuccin 用户样式。
+    language: Just
+    stars: 1
+    updated: 2026-09-05
+    url: https://github.com/FLT18355/My-Catppuccin-Userstyles
+    fork: false
+
+  - name: mcskin
+    desc: Minecraft 皮肤包。
+    language: ""
+    stars: 2
+    updated: 2026-07-20
+    url: https://github.com/FLT18355/mcskin
+    fork: false
+
+# 最近公开动态，来自 GitHub 公共事件接口
+activity:
+  - date: 2026-12-22
+    text: 更新了 dotfiles 仓库的主分支
+    url: https://github.com/FLT18355/dotfiles
+  - date: 2026-12-22
+    text: Star 了 eugenioenko/ttt
+    url: https://github.com/eugenioenko/ttt
+  - date: 2026-12-22
+    text: Star 了 jdx/mise
+    url: https://github.com/jdx/mise
+  - date: 2026-12-21
+    text: 更新了 gitx-tui 仓库的主分支
+    url: https://github.com/FLT18355/gitx-tui
+  - date: 2026-12-21
+    text: 更新了 dotfiles 仓库的主分支
+    url: https://github.com/FLT18355/dotfiles
+  - date: 2026-12-20
+    text: 更新了 dotfiles 仓库的主分支
+    url: https://github.com/FLT18355/dotfiles

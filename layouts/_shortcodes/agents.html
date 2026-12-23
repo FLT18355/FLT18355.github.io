@@ -1,0 +1,18 @@
+{{- $pi := resources.Get "images/agents/pi.svg" -}}
+{{- $opencode := resources.Get "images/agents/opencode.svg" -}}
+<div class="agent-grid" aria-label="正在使用的 Agent">
+    <a class="agent-card" href="https://pi.dev" target="_blank" rel="noopener noreferrer">
+        <span class="agent-logo agent-logo-pi" aria-hidden="true">{{ $pi.Content | safeHTML }}</span>
+        <span class="agent-info">
+            <span class="agent-name">pi</span>
+            <span class="agent-desc">终端里的 AI 编程 Agent 与工具集。</span>
+        </span>
+    </a>
+    <a class="agent-card" href="https://opencode.ai" target="_blank" rel="noopener noreferrer">
+        <span class="agent-logo agent-logo-opencode" aria-hidden="true">{{ $opencode.Content | safeHTML }}</span>
+        <span class="agent-info">
+            <span class="agent-name">opencode</span>
+            <span class="agent-desc">开源编程 Agent，支持多家模型提供商。</span>
+        </span>
+    </a>
+</div>

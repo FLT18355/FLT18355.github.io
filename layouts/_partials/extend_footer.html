@@ -1,0 +1,36 @@
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a class="footer-logo" href="{{ "" | absLangURL }}">FLT18355</a>
+                <p class="footer-desc">在终端里，做点好用的东西。这里记录 Rust、终端工具和项目进展。</p>
+                <ul class="footer-palette" aria-hidden="true">
+                    <li class="palette-mauve"></li>
+                    <li class="palette-lavender"></li>
+                    <li class="palette-pink"></li>
+                    <li class="palette-peach"></li>
+                    <li class="palette-teal"></li>
+                    <li class="palette-sapphire"></li>
+                </ul>
+            </div>
+            <nav class="footer-nav" aria-label="页脚导航">
+                <div class="footer-col">
+                    <h2>页面</h2>
+                    <a href="{{ "posts/" | relURL }}">文章</a>
+                    <a href="{{ "archives/" | relURL }}">归档</a>
+                    <a href="{{ "search/" | relURL }}">搜索</a>
+                </div>
+                <div class="footer-col">
+                    <h2>链接</h2>
+                    <a href="{{ "github/" | relURL }}">GitHub 页面</a>
+                    <a href="{{ "about/" | relURL }}">关于</a>
+                    <a href="https://github.com/FLT18355" target="_blank" rel="noopener noreferrer">GitHub 主页</a>
+                </div>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <span>© {{ now.Year }} FLT18355</span>
+            <span>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a> &amp; <a href="https://github.com/adityatelange/hugo-PaperMod/" target="_blank" rel="noopener noreferrer">PaperMod</a></span>
+        </div>
+    </div>
+</footer>

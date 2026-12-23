@@ -1,0 +1,261 @@
+{{- $g := hugo.Data.github -}}
+{{- $repos := $g.repos -}}
+{{- $pinned := where $repos "pinned" true -}}
+{{- $contrib := hugo.Data.contributions -}}
+{{- $total := len $repos -}}
+{{- $own := len (where $repos "fork" false) -}}
+{{- $forks := len (where $repos "fork" true) -}}
+{{- $rust := len (where $repos "language" "Rust") -}}
+{{- $ts := len (where $repos "language" "TypeScript") -}}
+{{- $py := len (where $repos "language" "Python") -}}
+{{- $other := sub $total (add $rust (add $ts $py)) -}}
+
+<div class="gh-page">
+    <section class="gh-hero" aria-label="GitHub 账号信息">
+        <div class="gh-hero-top">
+            <img class="gh-avatar" src="{{ "images/avatar.jpg" | relURL }}" alt="FLT18355 的头像" width="208" height="208">
+            <div class="gh-hero-info">
+                <p class="gh-handle"><a href="{{ $g.profile.url }}" target="_blank" rel="noopener noreferrer">@{{ $g.profile.login }}</a></p>
+                <p class="gh-summary">{{ $g.profile.summary }}</p>
+                {{- with $g.profile.focus }}
+                <ul class="gh-focus" aria-label="关注方向">
+                    {{- range . }}
+                    <li>{{ . }}</li>
+                    {{- end }}
+                </ul>
+                {{- end }}
+                <div class="gh-hero-links">
+                    <a class="btn btn-primary btn-sm" href="{{ $g.profile.url }}" target="_blank" rel="noopener noreferrer">GitHub 主页</a>
+                    <a class="text-link" href="https://flt18355.github.io">flt18355.github.io</a>
+                </div>
+                <p class="gh-joined">加入于 {{ $g.profile.joined }} · 关注中 {{ $g.profile.following }}</p>
+            </div>
+        </div>
+        <dl class="gh-stats">
+            <div class="gh-stat">
+                <dt>公开仓库</dt>
+                <dd>{{ $total }}</dd>
+            </div>
+            <div class="gh-stat">
+                <dt>Star</dt>
+                <dd>{{ $g.profile.stars }}</dd>
+            </div>
+            <div class="gh-stat">
+                <dt>关注者</dt>
+                <dd>{{ $g.profile.followers }}</dd>
+            </div>
+            <div class="gh-stat">
+                <dt>年度贡献</dt>
+                <dd>{{ $contrib.total }}</dd>
+            </div>
+        </dl>
+    </section>
+
+    <section class="gh-panel gh-contrib" aria-labelledby="gh-contrib-title">
+        <header class="gh-panel-head">
+            <div>
+                <h2 id="gh-contrib-title">贡献热力图</h2>
+                <p>过去一年共 {{ $contrib.total }} 次贡献，{{ $contrib.active_days }} 个活跃日，单日最高 {{ $contrib.max }} 次。</p>
+            </div>
+        </header>
+        <dl class="contrib-figures">
+            <div>
+                <dt>年度贡献</dt>
+                <dd>{{ $contrib.total }}</dd>
+            </div>
+            <div>
+                <dt>活跃天数</dt>
+                <dd>{{ $contrib.active_days }}</dd>
+            </div>
+            <div>
+                <dt>单日最高</dt>
+                <dd>{{ $contrib.max }}</dd>
+            </div>
+        </dl>
+        <div class="heat-scroll">
+            <div class="heat-grid" role="img" aria-label="过去一年共 {{ $contrib.total }} 次贡献的日历热力图">
+                {{- range $contrib.weeks }}
+                <div class="heat-week">
+                    {{- range .days }}
+                    {{- $d := index . 0 }}
+                    {{- $c := index . 1 }}
+                    {{- $l := index . 2 }}
+                    <span class="heat-day" data-level="{{ $l }}" title="{{ $d }}：{{ $c }} 次贡献"></span>
+                    {{- end }}
+                </div>
+                {{- end }}
+            </div>
+        </div>
+        <div class="heat-foot">
+            <span>{{ $contrib.start }} — {{ $contrib.end }}</span>
+            <span class="heat-legend" aria-hidden="true">
+                <span>少</span>
+                <span class="heat-day" data-level="0"></span>
+                <span class="heat-day" data-level="1"></span>
+                <span class="heat-day" data-level="2"></span>
+                <span class="heat-day" data-level="3"></span>
+                <span class="heat-day" data-level="4"></span>
+                <span>多</span>
+            </span>
+        </div>
+    </section>
+
+    <div class="gh-grid">
+        <section class="gh-panel" aria-labelledby="gh-langs-title">
+            <header class="gh-panel-head">
+                <div>
+                    <h2 id="gh-langs-title">语言分布</h2>
+                    <p>按仓库主要语言统计</p>
+                </div>
+            </header>
+            <div class="lang-stack" role="img" aria-label="按仓库数量统计的语言分布">
+                {{- range $g.languages }}
+                <span class="lang-seg" style="width: {{ div (mul .count 100) $total }}%; background: {{ .color }};" title="{{ .name }}：{{ .count }} 个仓库"></span>
+                {{- end }}
+            </div>
+            <ul class="lang-legend">
+                {{- range $g.languages }}
+                <li>
+                    <span class="lang-dot" style="background: {{ .color }};"></span>
+                    <span class="lang-label">{{ .name }}</span>
+                    <span class="lang-num">{{ .count }} · {{ div (mul .count 100) $total }}%</span>
+                </li>
+                {{- end }}
+            </ul>
+        </section>
+
+        <section class="gh-panel" aria-labelledby="gh-activity-title">
+            <header class="gh-panel-head">
+                <div>
+                    <h2 id="gh-activity-title">最近动态</h2>
+                    <p>公开事件摘要</p>
+                </div>
+            </header>
+            <ul class="activity-list">
+                {{- range $g.activity }}
+                <li>
+                    <time datetime="{{ .date }}">{{ .date }}</time>
+                    <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .text }}</a>
+                </li>
+                {{- end }}
+            </ul>
+        </section>
+    </div>
+
+    <section class="gh-section" id="repos" aria-labelledby="gh-repos-title">
+        <div class="gh-section-head">
+            <div>
+                <h2 id="gh-repos-title">主要仓库</h2>
+                <p>按项目整理的重点仓库</p>
+            </div>
+            <a class="text-link" href="https://github.com/FLT18355?tab=repositories" target="_blank" rel="noopener noreferrer">在 GitHub 查看全部</a>
+        </div>
+        <div class="repo-card-grid">
+            {{- range $pinned }}
+            <article class="repo-card">
+                <div class="repo-card-head">
+                    <h3><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a></h3>
+                    <span class="repo-lang">
+                        <span class="lang-dot lang-{{ lower .language }}"></span>
+                        {{- with .language }}{{ . }}{{ else }}无主要语言{{ end -}}
+                    </span>
+                </div>
+                <p class="repo-card-desc">{{ .desc }}</p>
+                <div class="repo-card-meta">
+                    <span class="repo-meta-item">
+                        <svg class="repo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        <span>Star {{ .stars }}</span>
+                    </span>
+                    <span>更新于 {{ .updated }}</span>
+                    {{- if .fork }}<span>Fork</span>{{ end }}
+                </div>
+            </article>
+            {{- end }}
+        </div>
+    </section>
+
+    <section class="gh-section" id="all-repos" aria-labelledby="gh-all-title">
+        <div class="gh-section-head">
+            <div>
+                <h2 id="gh-all-title">全部仓库</h2>
+                <p class="gh-count" data-repo-count>共 {{ $total }} 个仓库</p>
+            </div>
+        </div>
+        <div class="repo-filters" role="group" aria-label="筛选仓库" hidden>
+            <button class="repo-filter is-active" type="button" data-filter="all" aria-pressed="true">全部 <span>{{ $total }}</span></button>
+            <button class="repo-filter" type="button" data-filter="own" aria-pressed="false">原创 <span>{{ $own }}</span></button>
+            <button class="repo-filter" type="button" data-filter="fork" aria-pressed="false">Fork <span>{{ $forks }}</span></button>
+            <button class="repo-filter" type="button" data-filter="rust" aria-pressed="false">Rust <span>{{ $rust }}</span></button>
+            <button class="repo-filter" type="button" data-filter="typescript" aria-pressed="false">TypeScript <span>{{ $ts }}</span></button>
+            <button class="repo-filter" type="button" data-filter="python" aria-pressed="false">Python <span>{{ $py }}</span></button>
+            <button class="repo-filter" type="button" data-filter="other" aria-pressed="false">其他 <span>{{ $other }}</span></button>
+        </div>
+        <ul class="gh-repo-table">
+            {{- range $repos }}
+            <li class="gh-repo-row" data-fork="{{ .fork }}" data-lang="{{ lower .language }}">
+                <div class="gh-repo-main">
+                    <div class="gh-repo-title">
+                        <a class="gh-repo-name" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+                        {{- if .fork }}<span class="gh-tag">Fork</span>{{ end }}
+                    </div>
+                    <p class="gh-repo-desc">{{ .desc }}</p>
+                </div>
+                <div class="gh-repo-meta">
+                    <span class="gh-repo-lang"><span class="lang-dot lang-{{ lower .language }}"></span>{{ with .language }}{{ . }}{{ else }}—{{ end }}</span>
+                    <span class="gh-repo-star">
+                        <svg class="repo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        <span>{{ .stars }}</span>
+                    </span>
+                    <span>{{ .updated }}</span>
+                </div>
+            </li>
+            {{- end }}
+        </ul>
+        <p class="gh-empty" hidden>没有符合条件的仓库。</p>
+    </section>
+</div>
+
+<script>
+(function () {
+    var bar = document.querySelector(".repo-filters");
+    if (!bar) return;
+    bar.hidden = false;
+    var buttons = Array.prototype.slice.call(bar.querySelectorAll(".repo-filter"));
+    var rows = Array.prototype.slice.call(document.querySelectorAll(".gh-repo-row"));
+    var count = document.querySelector("[data-repo-count]");
+    var empty = document.querySelector(".gh-empty");
+
+    function matches(row, filter) {
+        var fork = row.getAttribute("data-fork") === "true";
+        var lang = row.getAttribute("data-lang");
+        if (filter === "all") return true;
+        if (filter === "own") return !fork;
+        if (filter === "fork") return fork;
+        if (filter === "rust" || filter === "typescript" || filter === "python") return lang === filter;
+        if (filter === "other") return ["rust", "typescript", "python"].indexOf(lang) === -1;
+        return true;
+    }
+
+    function apply(filter) {
+        var shown = 0;
+        rows.forEach(function (row) {
+            var ok = matches(row, filter);
+            row.hidden = !ok;
+            if (ok) shown++;
+        });
+        buttons.forEach(function (btn) {
+            var active = btn.getAttribute("data-filter") === filter;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        if (count) count.textContent = "显示 " + shown + " / " + rows.length + " 个仓库";
+        if (empty) empty.hidden = shown !== 0;
+    }
+
+    bar.addEventListener("click", function (event) {
+        var btn = event.target.closest ? event.target.closest(".repo-filter") : null;
+        if (!btn) return;
+        apply(btn.getAttribute("data-filter"));
+    });
+})();
+</script>
