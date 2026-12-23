@@ -23,3 +23,5 @@ Thumbs.db
 .agents/
 .pi/
 skills-lock.json
+
+bugs/
