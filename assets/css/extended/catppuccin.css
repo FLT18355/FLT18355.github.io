@@ -903,16 +903,26 @@ a {
 
 /* 表格 */
 
-.md-content table {
-    width: auto;
+.md-content .table-wrap {
+    width: fit-content;
     max-width: 100%;
     margin: 1.6rem 0;
-    font-size: 14.5px;
+    overflow-x: auto;
+    background: transparent;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.md-content .table-wrap table {
+    width: auto;
+    margin: 0;
+    font-size: 14.5px;
+    border: 0;
+    border-radius: 0;
     border-collapse: separate;
     border-spacing: 0;
-    overflow-x: auto;
 }
 
 .md-content table:not(.highlight):not(.gist) th,
@@ -3117,10 +3127,3 @@ body.about-page .post-footer {
     }
 }
 
-@media screen and (max-width: 620px) {
-    .md-content table {
-        display: block;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
-}

@@ -1,0 +1,32 @@
+{{- $align := dict "left" "start" "center" "center" "right" "end" -}}
+{{- $style := "" -}}
+<div class="table-wrap">
+    <table>
+        {{- with .THead }}
+        <thead>
+            {{- range . }}
+            <tr>
+                {{- range . }}
+                {{- $style = "" -}}
+                {{- with .Alignment }}{{ $style = printf " style=\"text-align: %s\"" (index $align . | default "start") }}{{ end -}}
+                <th{{ $style | safeHTMLAttr }}>{{ .Text | safeHTML }}</th>
+                {{- end }}
+            </tr>
+            {{- end }}
+        </thead>
+        {{- end }}
+        {{- with .TBody }}
+        <tbody>
+            {{- range . }}
+            <tr>
+                {{- range . }}
+                {{- $style = "" -}}
+                {{- with .Alignment }}{{ $style = printf " style=\"text-align: %s\"" (index $align . | default "start") }}{{ end -}}
+                <td{{ $style | safeHTMLAttr }}>{{ .Text | safeHTML }}</td>
+                {{- end }}
+            </tr>
+            {{- end }}
+        </tbody>
+        {{- end }}
+    </table>
+</div>
