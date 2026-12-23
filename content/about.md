@@ -35,4 +35,6 @@ ShowToc: false
 
 ## 联系
 
-目前只通过 GitHub 联系：[github.com/FLT18355](https://github.com/FLT18355)
+目前只通过 GitHub 联系。
+
+{{< btn href="https://github.com/FLT18355" label="github.com/FLT18355" >}}

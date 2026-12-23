@@ -626,6 +626,13 @@ a {
 
 .md-content {
     color: var(--content);
+    font-size: 16.5px;
+}
+
+.md-content > p:first-child {
+    font-size: 1.06rem;
+    line-height: 1.9;
+    color: var(--ctp-subtext1);
 }
 
 .md-content h1,
@@ -635,29 +642,46 @@ a {
     font-family: var(--font-serif);
     color: var(--primary);
     letter-spacing: -0.01em;
+    text-wrap: balance;
 }
 
 .md-content h2 {
-    margin: 2.6rem 0 1rem;
-    padding: 0;
+    margin: 2.6rem 0 1.1rem;
+    padding: 0 0 0.55rem;
     border: 0;
+    border-bottom: 1px solid var(--border);
     font-size: clamp(1.45rem, 2.6vw, 1.75rem);
     font-weight: 600;
     line-height: 1.35;
 }
 
 .md-content h3 {
-    margin: 2rem 0 0.75rem;
-    font-size: 1.24rem;
+    margin: 2.1rem 0 0.8rem;
+    font-size: 1.22rem;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.45;
     color: var(--primary);
 }
 
 .md-content h4 {
-    margin: 1.6rem 0 0.6rem;
-    font-size: 1.06rem;
+    margin: 1.7rem 0 0.6rem;
+    font-size: 1.04rem;
     font-weight: 600;
+}
+
+.md-content h2 .anchor,
+.md-content h3 .anchor,
+.md-content h4 .anchor {
+    color: var(--ctp-overlay1);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    text-decoration: none;
+}
+
+.md-content h2:hover .anchor,
+.md-content h3:hover .anchor,
+.md-content h4:hover .anchor {
+    color: var(--ctp-mauve);
 }
 
 .md-content p,
@@ -670,31 +694,64 @@ a {
     margin-bottom: 1.15rem;
 }
 
+.md-content ul,
+.md-content ol {
+    margin: 0 0 1.2rem;
+    padding-left: 1.35rem;
+}
+
 .md-content li {
     margin-top: 0.35rem;
+    padding-left: 0.15rem;
 }
 
 .md-content li::marker {
     color: var(--ctp-mauve);
 }
 
+.md-content li > ul,
+.md-content li > ol {
+    margin: 0.4rem 0 0.5rem;
+}
+
 .md-content blockquote {
-    margin: 1.6rem 0;
-    padding: 0.1rem 0 0.1rem 1.1rem;
-    border-inline-start: 2px solid var(--ctp-mauve);
-    background: transparent;
+    position: relative;
+    margin: 1.7rem 0;
+    padding: 0.9rem 1.15rem;
+    border: 1px solid var(--border);
+    border-inline-start: 3px solid var(--ctp-mauve);
+    border-radius: 0 10px 10px 0;
+    background: color-mix(in srgb, var(--ctp-surface0) 45%, transparent);
     color: var(--ctp-subtext0);
 }
 
 .md-content blockquote p {
-    margin: 0.35rem 0;
+    margin: 0.3rem 0;
+}
+
+.md-content blockquote p:last-child {
+    margin-bottom: 0;
 }
 
 .md-content hr {
+    position: relative;
     height: 1px;
-    margin: 2.2rem 0;
+    margin: 2.4rem 0;
     background: var(--border);
     border: 0;
+}
+
+.md-content hr::after {
+    content: "";
+    position: absolute;
+    top: -2.5px;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    background: var(--ctp-mauve);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    opacity: 0.85;
 }
 
 .md-content strong {
@@ -702,29 +759,85 @@ a {
     font-weight: 600;
 }
 
+.md-content del {
+    color: var(--ctp-overlay1);
+}
+
 .md-content mark {
     padding: 0 3px;
-    background: var(--ctp-yellow);
+    background: color-mix(in srgb, var(--ctp-yellow) 85%, transparent);
     color: var(--ctp-crust);
-    border-radius: 2px;
+    border-radius: 3px;
+}
+
+.md-content kbd {
+    padding: 0.1rem 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    color: var(--ctp-subtext1);
+    background: var(--ctp-surface0);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 5px;
 }
 
 .md-content img {
     margin: 1.5rem 0;
     border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.md-content figure {
+    margin: 1.75rem 0;
+}
+
+.md-content figure img {
+    margin: 0;
+}
+
+.md-content figure > figcaption {
+    margin-top: 0.6rem;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ctp-overlay2);
+    text-align: center;
+}
+
+.md-content details {
+    margin: 1.5rem 0;
+    padding: 0.85rem 1.1rem;
+    background: color-mix(in srgb, var(--ctp-surface0) 40%, transparent);
+    border: 1px solid var(--border);
     border-radius: 10px;
+}
+
+.md-content summary {
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.md-content ul:has(input[type="checkbox"]) {
+    padding-left: 0.25rem;
+    list-style: none;
+}
+
+.md-content input[type="checkbox"] {
+    margin-right: 0.45rem;
+    accent-color: var(--ctp-mauve);
 }
 
 /* 行内代码 */
 
 .md-content :not(pre) > code {
-    padding: 0.12rem 0.38rem;
+    padding: 0.12rem 0.4rem;
     font-family: var(--font-mono);
     font-size: 0.82em;
     color: var(--inline-color);
     background: var(--inline-bg);
     border: 1px solid var(--border);
     border-radius: 5px;
+    word-break: break-word;
 }
 
 /* 代码块：始终 Catppuccin Mocha */
@@ -735,6 +848,7 @@ a {
     background: var(--code-block-bg) !important;
     border: 1px solid var(--ctp-surface1);
     border-radius: 12px;
+    box-shadow: 0 12px 28px -24px rgba(0, 0, 0, 0.6);
     overflow: hidden;
 }
 
@@ -750,12 +864,13 @@ a {
     padding: 16px 18px;
     font-family: var(--font-mono);
     font-size: 13px;
-    line-height: 1.7;
+    line-height: 1.75;
     color: #cdd6f4;
     background: transparent !important;
     border: 0;
     border-radius: 0;
     overflow-x: auto;
+    scrollbar-width: thin;
 }
 
 .copy-code {
@@ -767,34 +882,85 @@ a {
     background: var(--ctp-surface0);
     border: 1px solid var(--ctp-surface1);
     border-radius: 6px;
+    opacity: 0;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.md-content .highlight:hover .copy-code,
+.copy-code:focus-visible {
+    opacity: 1;
+}
+
+.copy-code:hover {
+    color: var(--ctp-mauve);
+}
+
+@media (hover: none) {
+    .copy-code {
+        opacity: 1;
+    }
 }
 
 /* 表格 */
 
 .md-content table {
-    margin: 1.5rem 0;
+    margin: 1.6rem 0;
     font-size: 14.5px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow-x: auto;
 }
 
-.md-content table th,
-.md-content table td {
+.md-content table:not(.highlight):not(.gist) th,
+.md-content table:not(.highlight):not(.gist) td {
     min-width: 0;
-    padding: 0.65rem 0.75rem;
+    padding: 0.7rem 0.85rem;
     line-height: 1.65;
     border: 0;
     border-bottom: 1px solid var(--border);
     text-align: start;
 }
 
-.md-content table th {
+.md-content table:not(.highlight):not(.gist) th {
     font-weight: 600;
     color: var(--primary);
-    background: transparent;
-    border-bottom-color: var(--ctp-surface2);
+    background: color-mix(in srgb, var(--ctp-surface0) 75%, transparent);
+}
+
+.md-content table tbody tr:nth-child(even) td {
+    background: color-mix(in srgb, var(--ctp-surface0) 32%, transparent);
+}
+
+.md-content table tbody tr:last-child td {
+    border-bottom: 0;
 }
 
 .md-content table tr:hover td {
-    background: transparent;
+    background: color-mix(in srgb, var(--ctp-mauve) 10%, transparent);
+}
+
+.md-content table code {
+    white-space: nowrap;
+}
+
+/* 脚注 */
+
+.md-content .footnotes {
+    margin-top: 2.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--ctp-subtext0);
+}
+
+.md-content .footnotes hr {
+    display: none;
+}
+
+.md-content .footnotes ol {
+    padding-left: 1.2rem;
 }
 
 /* 文章底部：标签、分享、上下篇 */
@@ -2558,6 +2724,10 @@ body.article-page .post-footer {
     text-decoration: none;
 }
 
+.md-content > a.btn {
+    margin-top: 0.2rem;
+}
+
 /* 关于页面 */
 
 body.about-page .main {
@@ -2613,25 +2783,8 @@ body.about-page .md-content table {
     margin-top: 1rem;
 }
 
-body.about-page .md-content > p:last-of-type a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 38px;
-    margin-left: 0.35rem;
-    padding: 0 0.95rem;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--btn-text);
-    text-decoration: none;
-    background: var(--btn-bg);
-    border-radius: 7px;
-    transition: background 0.2s ease, color 0.2s ease;
-}
-
-body.about-page .md-content > p:last-of-type a:hover {
-    color: var(--btn-text);
-    text-decoration: none;
-    background: var(--btn-bg-hover);
+body.about-page .md-content > p:last-of-type {
+    margin-bottom: 0.85rem;
 }
 
 body.about-page .post-footer {

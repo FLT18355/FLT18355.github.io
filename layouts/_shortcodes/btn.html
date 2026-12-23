@@ -1,0 +1,4 @@
+{{- $href := .Get "href" -}}
+{{- $label := .Get "label" | default $href -}}
+{{- $style := .Get "style" | default "primary" -}}
+<a class="btn btn-{{ $style }} btn-sm" href="{{ $href }}"{{ if not (strings.HasPrefix $href "/") }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $label }}</a>
