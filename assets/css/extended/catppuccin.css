@@ -840,6 +840,23 @@ a {
     word-break: break-word;
 }
 
+/* 行内代码里的十六进制色值会带一个小色块，喵~ */
+
+.md-content code > .hex-chip {
+    display: inline-block;
+    width: 0.78em;
+    height: 0.78em;
+    margin-right: 0.36em;
+    vertical-align: -0.04em;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px rgba(17, 17, 27, 0.22);
+    transition: transform 0.15s ease;
+}
+
+.md-content code:hover > .hex-chip {
+    transform: scale(1.12);
+}
+
 /* 代码块：始终 Catppuccin Mocha */
 
 .md-content .highlight:not(table),

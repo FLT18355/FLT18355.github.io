@@ -79,6 +79,7 @@ summary: "一两句话，会显示在文章列表和 RSS 里。"
 - 主强调色是 **Mauve**，悬停到 **Lavender**；Peach、Maroon、Teal 等只在小面积出现。
 - 改颜色只改变量，不要在模板里硬编码色值。
 - 代码块在两种模式下都保持 Mocha 深底（`--code-block-bg`），不要跟着切浅色。
+- 行内代码写成十六进制色值（如 `` `#cba6f7` ``）时会自动在前面加一个小色块，由 `layouts/_partials/extend_footer.html` 的脚本和 `.hex-chip` 样式实现。
 
 排版风格是**编辑排版**，不是卡片堆砌：
 

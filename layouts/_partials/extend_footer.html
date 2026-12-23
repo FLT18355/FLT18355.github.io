@@ -35,3 +35,25 @@
     </div>
 </footer>
 
+{{- /* 行内代码写成十六进制色值时，前面补一个小色块，喵~ */}}
+<script>
+(function () {
+    var HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+    var codes = document.querySelectorAll(".md-content code");
+    for (var i = 0; i < codes.length; i++) {
+        var code = codes[i];
+        if (code.parentNode && code.parentNode.tagName === "PRE") continue;
+        if (code.dataset.hexDone) continue;
+        var text = (code.textContent || "").trim();
+        if (!HEX.test(text)) continue;
+        var chip = document.createElement("span");
+        chip.className = "hex-chip";
+        chip.style.background = text;
+        chip.setAttribute("aria-hidden", "true");
+        code.insertBefore(chip, code.firstChild);
+        code.dataset.hexDone = "1";
+        code.title = text;
+    }
+})();
+</script>
+
