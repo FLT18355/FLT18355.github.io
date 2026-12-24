@@ -1,6 +1,6 @@
 ---
 title: "magpie：把所有 AI 订阅汇成一个模型池"
-date: 2026-12-24T21:30:00+08:00
+date: 2026-12-24T20:44:00+08:00
 draft: false
 tags: ["AI", "Agent", "LLM 网关", "工具"]
 categories: ["AI 工具"]
