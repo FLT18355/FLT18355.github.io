@@ -1,0 +1,9 @@
+{{- /* 把 Inter、JetBrains Mono 和中文衬线真正拉下来，喵~
+      用 media=print + onload 的方式异步加载，不挡首屏渲染 */ -}}
+{{- $fontCSS := "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;600&display=swap" }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{ $fontCSS }}" media="print" onload="this.media='all'">
+<noscript>
+    <link rel="stylesheet" href="{{ $fontCSS }}">
+</noscript>
