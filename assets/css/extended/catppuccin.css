@@ -2521,6 +2521,44 @@ footer.footer {
     text-decoration-color: currentColor;
 }
 
+.footer-bottom-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.1rem;
+}
+
+/* 页脚右下的 opencode 徽章，像贴纸一样坐在版权行旁边喵~ */
+.footer-badge {
+    display: inline-flex;
+    flex-shrink: 0;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: opacity var(--dur) var(--ease-out),
+        transform var(--dur) var(--ease-out);
+}
+
+.footer-bottom .footer-badge,
+.footer-bottom .footer-badge:hover {
+    text-decoration: none;
+}
+
+.footer-badge img {
+    display: block;
+    width: auto;
+    height: 20px;
+}
+
+.footer-badge:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+.footer-badge:focus-visible {
+    outline: 2px solid var(--ctp-mauve);
+    outline-offset: 3px;
+}
+
 @media screen and (max-width: 900px) {
     .gh-grid {
         grid-template-columns: minmax(0, 1fr);

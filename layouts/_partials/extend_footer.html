@@ -30,7 +30,14 @@
         </div>
         <div class="footer-bottom">
             <span>© {{ now.Year }} FLT18355</span>
-            <span>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a> &amp; <a href="https://github.com/adityatelange/hugo-PaperMod/" target="_blank" rel="noopener noreferrer">PaperMod</a></span>
+            <div class="footer-bottom-right">
+                <span>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a> &amp; <a href="https://github.com/adityatelange/hugo-PaperMod/" target="_blank" rel="noopener noreferrer">PaperMod</a></span>
+                {{- with resources.Get "badge/opencode-works-with-c-dark-20.svg" }}
+                <a class="footer-badge" href="https://opencode.ai" target="_blank" rel="noopener noreferrer">
+                    <img src="{{ .RelPermalink }}" alt="Works with OpenCode" width="157" height="20" loading="lazy" decoding="async">
+                </a>
+                {{- end }}
+            </div>
         </div>
     </div>
 </footer>
