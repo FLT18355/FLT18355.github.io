@@ -7,23 +7,3 @@
 <noscript>
     <link rel="stylesheet" href="{{ $fontCSS }}">
 </noscript>
-
-{{- /* OG 卡片图：文章用 /og/<slug>.png，其他页面用站点默认图喵~ */ -}}
-{{- $ogImage := "og/site.png" | absURL }}
-{{- if .IsPage }}
-{{- with .Params.ogImage }}
-{{- $ogImage = . | absURL }}
-{{- else }}
-{{- with .File }}
-{{- $ogImage = printf "og/%s.png" .ContentBaseName | absURL }}
-{{- end }}
-{{- end }}
-{{- end }}
-{{- with $ogImage }}
-<meta property="og:image" content="{{ . }}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ $.Title | default site.Title }}">
-<meta name="twitter:image" content="{{ . }}">
-<meta name="twitter:card" content="summary_large_image">
-{{- end }}
