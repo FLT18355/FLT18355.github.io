@@ -1,0 +1,67 @@
+{{- define "main" }}
+{{- /* 文章页：眉题、大标题、引言、正文，一条细线收口，喵~ */}}
+<article class="post-single">
+    <header class="post-header">
+        {{ partial "breadcrumbs.html" . }}
+
+        <div class="post-hero">
+            <p class="post-eyebrow">
+                <time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
+                {{- if .Params.categories }}
+                <span class="sep" aria-hidden="true">·</span>
+                <span>{{ delimit .Params.categories " / " }}</span>
+                {{- end }}
+                <span class="sep" aria-hidden="true">·</span>
+                <span>{{ .ReadingTime }} 分钟</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <span>{{ .WordCount }} 字</span>
+            </p>
+
+            <h1 class="post-title entry-hint-parent">
+                {{ .Title }}
+                {{- if .Draft }}
+                <span class="entry-hint" title="Draft">草稿</span>
+                {{- end }}
+            </h1>
+
+            {{- with .Description }}
+            <p class="post-description">{{ . }}</p>
+            {{- end }}
+        </div>
+    </header>
+
+    {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
+    {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
+
+    {{- if (.Param "ShowToc") }}
+    {{- partial "toc.html" . }}
+    {{- end }}
+
+    {{- if .Content }}
+    <div class="post-content md-content">
+        {{- if not (.Param "disableAnchoredHeadings") }}
+        {{- partial "anchored_headings.html" .Content -}}
+        {{- else }}{{ .Content }}{{ end }}
+    </div>
+    {{- end }}
+
+    {{- partial "extend_post_content.html" . }}
+
+    <footer class="post-footer">
+        {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
+        <ul class="post-tags">
+            {{- range ($.GetTerms $tags) }}
+            <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
+            {{- end }}
+        </ul>
+
+        {{- if (.Param "ShowPostNavLinks") }}
+        {{- partial "post_nav_links.html" . }}
+        {{- end }}
+
+        {{- if (and site.Params.ShowShareButtons (ne .Params.disableShare true)) }}
+        {{- partial "share_icons.html" . }}
+        {{- end }}
+    </footer>
+</article>
+{{- end }}{{/* end main */}}
