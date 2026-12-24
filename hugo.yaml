@@ -20,6 +20,28 @@ markup:
   highlight:
     noClasses: false
     style: catppuccin-mocha
+  goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          inline:
+            - ["$", "$"]
+            - ["\\(", "\\)"]
+          block:
+            - ["$$", "$$"]
+            - ["\\[", "\\]"]
+
+# 相关文章：按标签和分类算相似度，喵~
+related:
+  threshold: 20
+  includeNewer: true
+  toLower: false
+  indices:
+    - name: tags
+      weight: 100
+    - name: categories
+      weight: 80
 
 menu:
   main:

@@ -65,3 +65,209 @@
 })();
 </script>
 
+<script>
+(function () {
+    /* 搜索快捷键：Ctrl+K 或 / 唤起搜索，喵~ */
+    var searchURL = "{{ "search/" | relURL }}";
+
+    function focusSearch() {
+        var input = document.getElementById("searchInput");
+        if (!input || input.disabled) return false;
+        input.focus();
+        return true;
+    }
+
+    function jumpToSearch() {
+        if (focusSearch()) return;
+        location.href = searchURL + "#search";
+    }
+
+    document.addEventListener("keydown", function (event) {
+        var target = event.target;
+        var typing = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+            event.preventDefault();
+            jumpToSearch();
+            return;
+        }
+
+        if (event.key === "/" && !typing) {
+            event.preventDefault();
+            jumpToSearch();
+        }
+    });
+
+    if (location.hash === "#search") {
+        var tries = 40;
+        (function retry() {
+            if (focusSearch()) return;
+            if (--tries > 0) setTimeout(retry, 100);
+        })();
+    }
+
+    /* 搜索结果里的关键词高亮 */
+    var input = document.getElementById("searchInput");
+    var list = document.getElementById("searchResults");
+
+    if (input && list) {
+        var busy = false;
+
+        function highlight(node, terms) {
+            var text = node.nodeValue || "";
+            var lower = text.toLowerCase();
+            var ranges = [];
+
+            terms.forEach(function (term) {
+                var at = lower.indexOf(term.toLowerCase());
+                while (at !== -1) {
+                    ranges.push([at, at + term.length]);
+                    at = lower.indexOf(term.toLowerCase(), at + term.length);
+                }
+            });
+
+            if (!ranges.length) return;
+
+            ranges.sort(function (a, b) { return a[0] - b[0]; });
+            var merged = [];
+            ranges.forEach(function (range) {
+                var last = merged[merged.length - 1];
+                if (last && range[0] <= last[1]) {
+                    last[1] = Math.max(last[1], range[1]);
+                } else {
+                    merged.push([range[0], range[1]]);
+                }
+            });
+
+            var fragment = document.createDocumentFragment();
+            var pos = 0;
+
+            merged.forEach(function (range) {
+                if (range[0] > pos) fragment.appendChild(document.createTextNode(text.slice(pos, range[0])));
+                var mark = document.createElement("mark");
+                mark.textContent = text.slice(range[0], range[1]);
+                fragment.appendChild(mark);
+                pos = range[1];
+            });
+
+            if (pos < text.length) fragment.appendChild(document.createTextNode(text.slice(pos)));
+            node.parentNode.replaceChild(fragment, node);
+        }
+
+        function paint() {
+            var query = input.value.trim();
+            if (!query) return;
+            var terms = query.split(/\s+/).filter(Boolean);
+            var nodes = [];
+
+            Array.prototype.forEach.call(list.children, function (item) {
+                Array.prototype.forEach.call(item.childNodes, function (node) {
+                    if (node.nodeType === 3) nodes.push(node);
+                });
+            });
+
+            nodes.forEach(function (node) { highlight(node, terms); });
+        }
+
+        var observer = new MutationObserver(function () {
+            if (busy) return;
+            busy = true;
+            observer.disconnect();
+            paint();
+            observer.observe(list, { childList: true });
+            busy = false;
+        });
+
+        observer.observe(list, { childList: true });
+    }
+})();
+</script>
+
+<script>
+(function () {
+    /* 长代码块折叠，喵~ */
+    var blocks = document.querySelectorAll(".md-content .highlight");
+    Array.prototype.forEach.call(blocks, function (block) {
+        var pre = block.querySelector("pre");
+        if (!pre || pre.scrollHeight <= 460) return;
+
+        block.classList.add("is-collapsible", "is-collapsed");
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "code-toggle";
+        button.setAttribute("aria-expanded", "false");
+        button.textContent = "展开全部";
+
+        button.addEventListener("click", function () {
+            var open = !block.classList.toggle("is-collapsed");
+            button.textContent = open ? "收起" : "展开全部";
+            button.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+
+        block.appendChild(button);
+    });
+})();
+</script>
+
+<script>
+(function () {
+    /* Mermaid：页面里有图才加载，配色跟 Catppuccin 走，喵~ */
+    if (!document.querySelector(".mermaid")) return;
+
+    var dark = document.documentElement.dataset.theme === "dark";
+    var palette = dark ? {
+        background: "#1e1e2e", mainBkg: "#313244", primaryColor: "#313244",
+        primaryTextColor: "#cdd6f4", primaryBorderColor: "#cba6f7", lineColor: "#b4befe",
+        secondaryColor: "#45475a", tertiaryColor: "#181825", textColor: "#cdd6f4",
+        noteBkgColor: "#313244", noteTextColor: "#cdd6f4", noteBorderColor: "#cba6f7"
+    } : {
+        background: "#eff1f5", mainBkg: "#ccd0da", primaryColor: "#ccd0da",
+        primaryTextColor: "#4c4f69", primaryBorderColor: "#8839ef", lineColor: "#7287fd",
+        secondaryColor: "#bcc0cc", tertiaryColor: "#e6e9ef", textColor: "#4c4f69",
+        noteBkgColor: "#e6e9ef", noteTextColor: "#4c4f69", noteBorderColor: "#8839ef"
+    };
+
+    var script = document.createElement("script");
+    script.type = "module";
+    script.textContent = [
+        "import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';",
+        "mermaid.initialize({ startOnLoad: false, theme: 'base', fontFamily: 'inherit', themeVariables: " + JSON.stringify(palette) + " });",
+        "mermaid.run({ nodes: document.querySelectorAll('.mermaid') });"
+    ].join("\n");
+    document.head.appendChild(script);
+})();
+</script>
+
+<script>
+(function () {
+    /* KaTeX：正文里有公式才加载，喵~ */
+    if (!document.querySelector(".md-content .math")) return;
+
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css";
+    document.head.appendChild(css);
+
+    var katex = document.createElement("script");
+    katex.src = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js";
+    katex.defer = true;
+    katex.onload = function () {
+        var auto = document.createElement("script");
+        auto.src = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js";
+        auto.onload = function () {
+            renderMathInElement(document.querySelector(".md-content"), {
+                delimiters: [
+                    { left: "$$", right: "$$", display: true },
+                    { left: "\\[", right: "\\]", display: true },
+                    { left: "$", right: "$", display: false },
+                    { left: "\\(", right: "\\)", display: false }
+                ],
+                throwOnError: false
+            });
+        };
+        document.head.appendChild(auto);
+    };
+    document.head.appendChild(katex);
+})();
+</script>
+

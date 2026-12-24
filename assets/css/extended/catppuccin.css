@@ -3743,3 +3743,196 @@ details.toc a:hover {
 .md-content li code:hover {
     background: color-mix(in srgb, var(--ctp-mauve) 14%, var(--inline-bg));
 }
+
+/* ============================================================
+   404 / 相关阅读 / 系列 / 代码折叠 / 数学公式
+   ============================================================ */
+
+/* 404：黑猫叼走页面，喵~ */
+.error-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.25rem clamp(1.5rem, 4vw, 3rem);
+    max-width: 860px;
+    margin: clamp(1.5rem, 6vh, 4rem) auto 0;
+}
+
+.error-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 4.6vw, 2.9rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--primary);
+}
+
+.error-lead {
+    max-width: 32rem;
+    margin: 0.9rem 0 0;
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--ctp-subtext1);
+    text-wrap: pretty;
+}
+
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.error-page .error-cat {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    width: clamp(120px, 22vw, 190px);
+    color: var(--ctp-subtext0);
+}
+
+@media screen and (max-width: 640px) {
+    .error-page {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .error-page .error-cat {
+        grid-column: 1;
+        grid-row: auto;
+        width: 118px;
+    }
+}
+
+/* 系列文章导航 */
+.series-nav {
+    margin-top: 2.75rem;
+}
+
+.series-list {
+    margin: 0;
+    padding-left: 1.3rem;
+}
+
+.series-list li {
+    padding: 0.35rem 0;
+    font-size: 14.5px;
+    color: var(--ctp-subtext0);
+}
+
+.series-list li::marker {
+    color: var(--ctp-mauve);
+    font-variant-numeric: tabular-nums;
+}
+
+.series-list a {
+    color: var(--primary);
+    transition: color var(--dur) var(--ease-out);
+}
+
+.series-list a:hover {
+    color: var(--ctp-mauve);
+}
+
+.series-list .is-current a {
+    color: var(--ctp-mauve);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in srgb, var(--ctp-mauve) 45%, transparent);
+}
+
+/* 相关阅读 */
+.related-posts {
+    margin-top: 3rem;
+}
+
+/* 长代码折叠 */
+.md-content .highlight {
+    position: relative;
+}
+
+.md-content .highlight.is-collapsed pre {
+    max-height: 420px;
+    overflow: hidden;
+}
+
+.md-content .highlight.is-collapsed::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 76px;
+    background: linear-gradient(transparent, var(--code-block-bg));
+    pointer-events: none;
+}
+
+.code-toggle {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    z-index: 2;
+    padding: 0.3rem 0.85rem;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ctp-subtext1);
+    background: var(--ctp-surface0);
+    border: 1px solid var(--ctp-surface1);
+    border-radius: 999px;
+    transform: translateX(-50%);
+    transition: color var(--dur) var(--ease-out),
+        border-color var(--dur) var(--ease-out);
+}
+
+.code-toggle:hover {
+    color: var(--ctp-mauve);
+    border-color: var(--ctp-mauve);
+}
+
+.code-toggle:focus-visible {
+    outline: 2px solid var(--ctp-mauve);
+    outline-offset: 2px;
+}
+
+/* 代码行高亮：换成 mauve 调，和全站一致喵~ */
+.md-content .chroma .hl {
+    background: rgba(203, 166, 247, 0.14);
+}
+
+/* Mermaid 图 */
+.mermaid-block {
+    margin: 1.6rem 0;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.mermaid-block .mermaid {
+    display: inline-block;
+    min-width: 0;
+}
+
+.mermaid-block .mermaid svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 数学公式 */
+.md-content .math {
+    font-size: 1.02em;
+}
+
+.md-content .math-display,
+.md-content .katex-display {
+    margin: 1.4rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 0.2rem;
+}
+
+/* 搜索结果关键词高亮 */
+.searchResults mark {
+    padding: 0 1px;
+    color: var(--ctp-mauve);
+    background: color-mix(in srgb, var(--ctp-mauve) 16%, transparent);
+    border-radius: 2px;
+}

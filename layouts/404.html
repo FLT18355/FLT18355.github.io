@@ -1,0 +1,38 @@
+{{- define "main" }}
+<div class="error-page">
+    <p class="hero-eyebrow">404 · Lost</p>
+    <h1 class="error-title">这只猫把页面<br>叼到别处去了。</h1>
+    <p class="error-lead">要找的东西不在这里，可能是链接写错了，也可能它已经搬家啦。回到首页，或者去文章里翻翻吧~</p>
+    <div class="error-actions">
+        <a class="btn btn-primary" href="{{ "" | relURL }}">回首页</a>
+        <a class="btn btn-ghost" href="{{ "posts/" | relURL }}">看看文章</a>
+    </div>
+
+    <svg class="error-cat" viewBox="0 0 200 200" role="img" aria-label="一只叼着页面的黑猫">
+        <title>一只叼着页面的黑猫</title>
+        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <!-- 耳朵 -->
+            <path d="M52 72 L58 34 L86 58" />
+            <path d="M148 72 L142 34 L114 58" />
+            <!-- 脸 -->
+            <path d="M48 84 Q48 62 100 62 Q152 62 152 84 Q152 150 100 152 Q48 150 48 84 Z" />
+            <!-- 眼睛：左琥珀，右玫红，异色瞳喵~ -->
+            <path d="M72 94 Q78 88 84 94 Q78 100 72 94 Z" style="fill: var(--ctp-yellow)" />
+            <path d="M116 94 Q122 88 128 94 Q122 100 116 94 Z" style="fill: var(--ctp-pink)" />
+            <!-- 鼻子和嘴 -->
+            <path d="M97 108 L103 108 L100 113 Z" style="fill: var(--ctp-mauve)" stroke="none" />
+            <path d="M100 113 Q94 121 88 116" />
+            <path d="M100 113 Q106 121 112 116" />
+            <!-- 胡须 -->
+            <path d="M70 112 L40 108" />
+            <path d="M70 118 L42 122" />
+            <path d="M130 112 L160 108" />
+            <path d="M130 118 L158 122" />
+            <!-- 嘴里叼着的纸片 -->
+            <path d="M92 128 L108 128 L112 150 L88 150 Z" style="fill: var(--ctp-surface0)" />
+            <path d="M94 136 L106 136" stroke-width="2" />
+            <path d="M94 142 L104 142" stroke-width="2" />
+        </g>
+    </svg>
+</div>
+{{- end }}
