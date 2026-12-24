@@ -2841,64 +2841,184 @@ body.article-page .post-footer {
 /* 关于页面 */
 
 body.about-page .main {
-    max-width: calc(920px + var(--gap) * 2);
+    max-width: calc(760px + var(--gap) * 2);
 }
 
+/* 去掉整页大卡片，改成编辑排版喵~ */
 body.about-page .post-single {
-    margin-top: 1.25rem;
-    padding: clamp(1.35rem, 4vw, 2.6rem);
-    background: var(--entry);
-    border: 1px solid var(--border);
-    border-radius: 18px;
+    margin-top: 1.5rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
 }
 
-body.about-page .post-header {
-    margin: 0 0 1.75rem;
-    padding-bottom: 1.35rem;
+/* 顶部：眉题 + 标题 + 引言 + 头像 */
+.about-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 200px);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 2.75rem);
+    padding-bottom: clamp(1.9rem, 4vw, 2.6rem);
     border-bottom: 1px solid var(--border);
 }
 
-body.about-page .post-title {
-    font-size: clamp(1.9rem, 4vw, 2.45rem);
+.about-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2.1rem, 4.6vw, 3rem);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -0.015em;
+    color: var(--primary);
 }
 
-body.about-page .post-description {
-    margin-top: 0.5rem;
-    font-size: 15px;
+.about-lead {
+    max-width: 30rem;
+    margin: 0.85rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--ctp-subtext1);
+    text-wrap: pretty;
+}
+
+.about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.6rem;
+}
+
+.about-figure {
+    justify-self: end;
+    width: min(100%, 200px);
+    margin: 0;
+}
+
+.about-figure img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 55% 32%;
+    background: var(--ctp-surface0);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color var(--dur) var(--ease-out);
+}
+
+.about-figure:hover img {
+    border-color: color-mix(in srgb, var(--ctp-mauve) 60%, var(--border));
+}
+
+.about-figure figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.2rem 0.75rem;
+    margin-top: 0.6rem;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ctp-overlay2);
+}
+
+/* 概况条，和首页近况条同一套语法 */
+.about-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+    margin: 0;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.about-facts dt {
+    margin-bottom: 0.3rem;
+    font-size: 12.5px;
+    color: var(--ctp-overlay2);
+}
+
+.about-facts dd {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--ctp-subtext1);
 }
 
 body.about-page .md-content > p:first-of-type {
-    font-size: 1.05rem;
+    margin-top: 2.2rem;
+    font-size: 1.06rem;
     line-height: 1.9;
     color: var(--ctp-subtext1);
 }
 
 body.about-page .md-content h2 {
-    margin-top: 2.15rem;
+    margin-top: 2.6rem;
 }
 
 body.about-page .md-content h2:first-of-type {
-    margin-top: 1.75rem;
+    margin-top: 2.2rem;
 }
 
 body.about-page .md-content ul {
     padding-left: 1.15rem;
 }
 
-body.about-page .agent-card {
-    background: var(--theme);
+body.about-page .agent-card,
+body.about-page .os-card {
+    background: var(--entry);
 }
 
-body.about-page .md-content table {
-    margin-top: 1rem;
+/* 常用工具表：做成印刷表格，去外框和表头底色 */
+body.about-page .md-content .table-wrap {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
 }
 
-body.about-page .md-content > p:last-of-type {
-    margin-bottom: 0.85rem;
+body.about-page .md-content .table-wrap table {
+    width: 100%;
 }
 
-body.about-page .post-footer {
-    display: none;
+body.about-page .md-content .table-wrap th {
+    padding: 0.6rem 0.85rem 0.6rem 0;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ctp-overlay1);
+    background: transparent;
+}
+
+body.about-page .md-content .table-wrap td:first-child,
+body.about-page .md-content .table-wrap th:first-child {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    white-space: nowrap;
+}
+
+body.about-page .md-content .table-wrap td:last-child,
+body.about-page .md-content .table-wrap th:last-child {
+    padding-right: 0;
+}
+
+@media screen and (max-width: 760px) {
+    .about-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .about-figure {
+        justify-self: start;
+        width: min(100%, 9rem);
+    }
+
+    .about-facts {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.9rem;
+        padding: 1.1rem 0;
+    }
 }
 
 @media screen and (max-width: 860px) {

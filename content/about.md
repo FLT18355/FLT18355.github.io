@@ -1,8 +1,16 @@
 ---
 title: "关于"
 date: 2026-12-20T10:00:00+08:00
+layout: about
 summary: "关于 FLT18355：一名主要使用 Rust 的开发者，关注终端工具与 TUI。"
 description: "Rust、终端工具，以及日常使用的工具与 Agent。"
+facts:
+  - label: "方向"
+    text: "Rust、终端界面与命令行工具"
+  - label: "项目"
+    text: "gitx-tui、nyako、67 等，均在 GitHub 开源"
+  - label: "写作"
+    text: "实现笔记、项目记录与配色折腾"
 hideMeta: true
 ShowReadingTime: false
 ShowShareButtons: false
@@ -41,4 +49,4 @@ ShowToc: false
 
 目前只通过 GitHub 联系。
 
-{{< btn href="https://github.com/FLT18355" label="github.com/FLT18355" >}}
+{{< btn href="https://github.com/FLT18355" label="github.com/FLT18355" style="ghost" >}}

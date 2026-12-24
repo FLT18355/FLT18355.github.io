@@ -1,0 +1,39 @@
+{{- define "main" }}
+{{- /* 关于页：编辑排版风格的自我介绍，喵~ */}}
+<article class="post-single about-article">
+    <header class="about-hero">
+        <div class="about-hero-text">
+            <p class="hero-eyebrow">About · {{ now.Year }}</p>
+            <h1 class="about-title">{{ .Title }}</h1>
+            {{- with .Description }}
+            <p class="about-lead">{{ . }}</p>
+            {{- end }}
+            <div class="about-actions">
+                <a class="btn btn-primary" href="https://github.com/FLT18355" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="btn btn-ghost" href="{{ "posts/" | relURL }}">看文章</a>
+            </div>
+        </div>
+        <figure class="about-figure">
+            <img src="{{ "images/avatar.jpg" | relURL }}" alt="FLT18355 的头像" width="400" height="400">
+            <figcaption><span>FLT18355</span><span>Rust · TUI · Linux</span></figcaption>
+        </figure>
+    </header>
+
+    {{- with .Params.facts }}
+    <dl class="about-facts" aria-label="概况">
+        {{- range . }}
+        <div>
+            <dt>{{ .label }}</dt>
+            <dd>{{ .text }}</dd>
+        </div>
+        {{- end }}
+    </dl>
+    {{- end }}
+
+    {{- if .Content }}
+    <div class="post-content md-content about-content">
+        {{- partial "anchored_headings.html" .Content }}
+    </div>
+    {{- end }}
+</article>
+{{- end }}{{/* end main */}}
