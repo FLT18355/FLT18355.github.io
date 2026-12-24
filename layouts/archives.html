@@ -1,0 +1,62 @@
+{{- define "main" }}
+{{- /* 归档：和文章列表共用眉题页头，下面按年份分组喵~ */}}
+{{- $pages := partialCached "templates/_funcs/main-section-pages.html" . site.Language.Lang }}
+{{- if site.Params.ShowAllPagesInArchive }}
+{{- $pages = site.RegularPages }}
+{{- end }}
+
+<header class="list-hero">
+    <div class="list-hero-top">
+        <p class="list-eyebrow">
+            <span class="list-eyebrow-mark" aria-hidden="true"></span>
+            <span>共 {{ len $pages }} 篇</span>
+        </p>
+        <span class="list-eyebrow-page">按年份归档</span>
+    </div>
+
+    <h1 class="list-title">{{ .Title }}</h1>
+
+    {{- with .Description }}
+    <p class="list-lead">{{ . }}</p>
+    {{- end }}
+</header>
+
+{{- range $pages.GroupByPublishDate "2006" }}
+{{- if ne .Key "0001" }}
+{{- $year := replace .Key "0001" "" }}
+<div class="archive-year">
+    <h2 class="archive-year-header" id="{{ $year }}">
+        <a class="archive-header-link" href="#{{ $year }}">{{ $year }}</a>
+        <sup class="archive-count">&nbsp;{{ len .Pages }}</sup>
+    </h2>
+    {{- range .Pages.GroupByDate "January" }}
+    <div class="archive-month">
+        <h3 class="archive-month-header" id="{{ $year }}-{{ .Key }}">
+            <a class="archive-header-link" href="#{{ $year }}-{{ .Key }}">{{ .Key }}</a>
+            <sup class="archive-count">&nbsp;{{ len .Pages }}</sup>
+        </h3>
+        <div class="archive-posts">
+            {{- range .Pages }}
+            {{- if eq .Kind "page" }}
+            <div class="archive-entry">
+                <h3 class="archive-entry-title entry-hint-parent">
+                    {{- .Title | markdownify }}
+                    {{- if .Draft }}
+                    <span class="entry-hint" title="草稿">草稿</span>
+                    {{- end }}
+                </h3>
+                <div class="archive-meta">
+                    {{- partial "post_meta.html" . -}}
+                </div>
+                <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+            </div>
+            {{- end }}
+            {{- end }}
+        </div>
+    </div>
+    {{- end }}
+</div>
+{{- end }}
+{{- end }}
+
+{{- end }}{{/* end main */}}

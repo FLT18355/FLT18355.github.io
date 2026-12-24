@@ -1,0 +1,102 @@
+{{- define "main" }}
+{{- /* 列表页：不对称网格 + 编号索引，杂志式目录，喵~ */}}
+{{- $pages := union .RegularPages .Sections }}
+{{- if .IsHome }}
+{{- $pages = partialCached "templates/_funcs/main-section-pages.html" . site.Language.Lang }}
+{{- end }}
+{{- $paginator := .Paginate $pages }}
+{{- $total := len $pages }}
+{{- $offset := mul (sub $paginator.PageNumber 1) $paginator.PagerSize }}
+
+{{- $kindLabel := "" }}
+{{- if eq .Data.Singular "tag" }}{{ $kindLabel = "标签" }}{{ end }}
+{{- if eq .Data.Singular "category" }}{{ $kindLabel = "分类" }}{{ end }}
+{{- if and (not $kindLabel) .Data.Singular }}{{ $kindLabel = .Data.Singular }}{{ end }}
+
+<header class="list-hero">
+    <div class="list-hero-top">
+        <p class="list-eyebrow">
+            <span class="list-eyebrow-mark" aria-hidden="true"></span>
+            <span>{{ with $kindLabel }}{{ . }} · {{ end }}共 {{ $total }} 篇</span>
+            {{- if gt $paginator.TotalPages 1 }}
+            <span class="list-eyebrow-page">第 {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }} 页</span>
+            {{- end }}
+        </p>
+        {{- with .OutputFormats.Get "rss" }}
+        <a class="list-rss" href="{{ .RelPermalink }}" aria-label="RSS 订阅">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true">
+                <path d="M4 11a9 9 0 0 1 9 9" />
+                <path d="M4 4a16 16 0 0 1 16 16" />
+                <circle cx="5" cy="19" r="1" />
+            </svg>
+            RSS
+        </a>
+        {{- end }}
+    </div>
+
+    <h1 class="list-title">{{ .Title }}</h1>
+
+    {{- with .Description }}
+    <p class="list-lead">{{ . }}</p>
+    {{- end }}
+</header>
+
+{{- if .Content }}
+<div class="post-content md-content list-intro">
+    {{- if not (.Param "disableAnchoredHeadings") }}
+    {{- partial "anchored_headings.html" .Content -}}
+    {{- else }}{{ .Content }}{{ end }}
+</div>
+{{- end }}
+
+{{- if $paginator.Pages }}
+<ol class="feed">
+    {{- range $i, $page := $paginator.Pages }}
+    <li class="feed-item">
+        <span class="feed-index" aria-hidden="true">{{ printf "%02d" (add $offset $i | add 1) }}</span>
+        <div class="feed-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            <span class="feed-read">{{ .ReadingTime }} 分钟</span>
+        </div>
+        <div class="feed-body">
+            <h2 class="feed-title">
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                {{- if .Draft }}
+                <span class="entry-hint" title="草稿">草稿</span>
+                {{- end }}
+            </h2>
+            {{- if not (.Param "hideSummary") }}
+            <p class="feed-summary">{{ .Summary | plainify | htmlUnescape | truncate 150 }}</p>
+            {{- end }}
+            {{- with .Params.tags }}
+            <p class="feed-tags">{{ range . }}<span>#{{ . }}</span>{{ end }}</p>
+            {{- end }}
+        </div>
+    </li>
+    {{- end }}
+</ol>
+{{- else }}
+<p class="list-empty">这里还没有内容喵~</p>
+{{- end }}
+
+{{- if gt $paginator.TotalPages 1 }}
+<nav class="list-pagination" aria-label="分页">
+    {{- if $paginator.HasPrev }}
+    <a class="prev" href="{{ $paginator.Prev.URL | absURL }}" rel="prev">
+        <span class="arrow" aria-hidden="true">←</span>{{ i18n "prev_page" }}
+    </a>
+    {{- else }}
+    <span class="is-disabled"><span class="arrow" aria-hidden="true">←</span>{{ i18n "prev_page" }}</span>
+    {{- end }}
+    <span class="list-pagination-count">{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+    {{- if $paginator.HasNext }}
+    <a class="next" href="{{ $paginator.Next.URL | absURL }}" rel="next">
+        {{ i18n "next_page" }}<span class="arrow" aria-hidden="true">→</span>
+    </a>
+    {{- else }}
+    <span class="is-disabled">{{ i18n "next_page" }}<span class="arrow" aria-hidden="true">→</span></span>
+    {{- end }}
+</nav>
+{{- end }}
+{{- end }}{{/* end main */}}

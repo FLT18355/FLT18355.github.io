@@ -1,0 +1,33 @@
+{{- define "main" }}
+{{- /* 标签 / 分类索引：两列杂志目录，和文章列表同一套语气，喵~ */}}
+{{- $label := .Title }}
+{{- if eq .Data.Plural "tags" }}{{ $label = "标签" }}{{ end }}
+{{- if eq .Data.Plural "categories" }}{{ $label = "分类" }}{{ end }}
+
+<header class="list-hero">
+    <div class="list-hero-top">
+        <p class="list-eyebrow">
+            <span class="list-eyebrow-mark" aria-hidden="true"></span>
+            <span>共 {{ len .Data.Terms }} 个{{ $label }}</span>
+        </p>
+        <span class="list-eyebrow-page">按篇数排列</span>
+    </div>
+
+    <h1 class="list-title">{{ $label }}</h1>
+
+    {{- with .Description }}
+    <p class="list-lead">{{ . }}</p>
+    {{- end }}
+</header>
+
+<ul class="terms-list">
+    {{- range .Data.Terms.ByCount }}
+    <li>
+        <a href="{{ .Page.RelPermalink }}">
+            <span class="term-name">#{{ .Page.LinkTitle }}</span>
+            <span class="term-count">{{ .Count }}</span>
+        </a>
+    </li>
+    {{- end }}
+</ul>
+{{- end }}{{/* end main */}}
