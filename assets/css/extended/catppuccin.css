@@ -1709,15 +1709,39 @@ a {
     max-width: calc(1040px + var(--gap) * 2);
 }
 
+/* GitHub 页头部，和 about 页同一套语法，只是没有头像 */
+.page-hero {
+    padding-bottom: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+.page-hero-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2.1rem, 4.6vw, 3rem);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -0.015em;
+    color: var(--primary);
+}
+
+.page-hero-lead {
+    max-width: 34rem;
+    margin: 0.75rem 0 0;
+    font-size: 1.02rem;
+    line-height: 1.85;
+    color: var(--ctp-subtext1);
+    text-wrap: pretty;
+}
+
 .gh-page {
-    margin-top: 1.25rem;
+    margin-top: 0;
 }
 
 .gh-hero {
-    padding: clamp(1.5rem, 3.5vw, 2.25rem);
-    background: var(--entry);
-    border: 1px solid var(--border);
-    border-radius: 18px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
 }
 
 .gh-hero-top {
@@ -1733,8 +1757,13 @@ a {
     object-fit: cover;
     object-position: 55% 32%;
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 12px;
     background: var(--ctp-surface0);
+    transition: border-color var(--dur) var(--ease-out);
+}
+
+.gh-hero-top:hover .gh-avatar {
+    border-color: color-mix(in srgb, var(--ctp-mauve) 60%, var(--border));
 }
 
 .gh-hero-info {
@@ -1852,10 +1881,10 @@ a {
 }
 
 .gh-panel {
-    padding: clamp(1.25rem, 3vw, 1.65rem);
-    background: var(--entry);
-    border: 1px solid var(--border);
-    border-radius: 16px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
 }
 
 .gh-panel-head {
@@ -1884,7 +1913,8 @@ a {
 }
 
 .gh-contrib {
-    margin-top: 1rem;
+    margin-top: 0;
+    padding: clamp(1.5rem, 3vw, 2rem) 0 clamp(1.2rem, 2.5vw, 1.6rem);
 }
 
 .contrib-figures {
@@ -1970,9 +2000,19 @@ a {
 .gh-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 1rem;
-    margin-top: 1rem;
-    align-items: stretch;
+    gap: 0;
+    margin-top: clamp(0.5rem, 1.5vw, 0.75rem);
+    border-top: 1px solid var(--border);
+}
+
+/* 两栏像报纸分栏，靠一条竖线分开，不用卡片喵~ */
+.gh-grid > .gh-panel {
+    padding: clamp(1.4rem, 3vw, 1.9rem) 0;
+}
+
+.gh-grid > .gh-panel + .gh-panel {
+    padding-left: clamp(1.5rem, 3vw, 2.4rem);
+    border-left: 1px solid var(--border);
 }
 
 .lang-stack {
@@ -2103,7 +2143,9 @@ a {
     align-items: flex-end;
     justify-content: space-between;
     gap: 0.5rem 1rem;
-    margin-bottom: 1rem;
+    margin-bottom: 1.35rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border);
 }
 
 .gh-section-head h2 {
@@ -2267,6 +2309,16 @@ a {
     margin: 0;
     padding: 0.9rem 0;
     border-bottom: 1px solid var(--border);
+    transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+/* 整行扫过时轻轻提亮，描述也跟着亮一点 */
+.gh-repo-row:hover {
+    background: color-mix(in srgb, var(--ctp-mauve) 6%, transparent);
+}
+
+.gh-repo-row:hover .gh-repo-desc {
+    color: var(--ctp-subtext1);
 }
 
 .gh-repo-row[hidden],
@@ -2287,11 +2339,18 @@ a {
     font-size: 1.06rem;
     font-weight: 600;
     color: var(--primary);
-    transition: color 0.2s ease;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: color var(--dur) var(--ease-out),
+        text-decoration-color var(--dur) var(--ease-out);
 }
 
-.gh-repo-name:hover {
+.gh-repo-name:hover,
+.gh-repo-row:hover .gh-repo-name {
     color: var(--ctp-mauve);
+    text-decoration-color: currentColor;
 }
 
 .gh-tag {
@@ -2465,6 +2524,12 @@ footer.footer {
 @media screen and (max-width: 900px) {
     .gh-grid {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gh-grid > .gh-panel + .gh-panel {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid var(--border);
     }
 }
 
@@ -2969,39 +3034,8 @@ body.about-page .os-card {
     background: var(--entry);
 }
 
-/* 常用工具表：做成印刷表格，去外框和表头底色 */
-body.about-page .md-content .table-wrap {
-    width: 100%;
-    background: transparent;
-    border: 0;
-    border-top: 1px solid var(--border);
-    border-radius: 0;
-}
-
-body.about-page .md-content .table-wrap table {
-    width: 100%;
-}
-
-body.about-page .md-content .table-wrap th {
-    padding: 0.6rem 0.85rem 0.6rem 0;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    color: var(--ctp-overlay1);
-    background: transparent;
-}
-
-body.about-page .md-content .table-wrap td:first-child,
-body.about-page .md-content .table-wrap th:first-child {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    white-space: nowrap;
-}
-
-body.about-page .md-content .table-wrap td:last-child,
-body.about-page .md-content .table-wrap th:last-child {
-    padding-right: 0;
-}
+/* 表格直接用全局 markdown 渲染，别在这里另起一套喵~
+   自定义内边距会和全局 td 的 padding 打架，表头就错位了 */
 
 @media screen and (max-width: 760px) {
     .about-hero {

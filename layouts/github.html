@@ -1,0 +1,18 @@
+{{- define "main" }}
+{{- /* GitHub 页：页头和 about 用同一套编辑排版语法，喵~ */}}
+<article class="post-single gh-article">
+    <header class="page-hero">
+        <p class="hero-eyebrow">GitHub · {{ now.Year }}</p>
+        <h1 class="page-hero-title">{{ .Title }}</h1>
+        {{- with .Description }}
+        <p class="page-hero-lead">{{ . }}</p>
+        {{- end }}
+    </header>
+
+    {{- if .Content }}
+    <div class="post-content md-content gh-content">
+        {{- .Content }}
+    </div>
+    {{- end }}
+</article>
+{{- end }}{{/* end main */}}
