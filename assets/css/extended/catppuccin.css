@@ -72,6 +72,13 @@
     --footer-height: 72px;
     --nav-width: 1080px;
 
+    /* 页脚 opencode 徽章，喵~ */
+    --badge-frame: var(--ctp-mauve);
+    --badge-mark: var(--ctp-base);
+    --badge-plate: var(--ctp-surface1);
+    --badge-text: var(--ctp-text);
+    --badge-muted: var(--ctp-subtext0);
+
     color-scheme: light;
 }
 
@@ -122,6 +129,12 @@
     --inline-bg: var(--ctp-surface0);
     --inline-color: var(--ctp-peach);
     --header-bg: var(--ctp-base);
+
+    --badge-frame: var(--ctp-mauve);
+    --badge-mark: var(--ctp-crust);
+    --badge-plate: var(--ctp-surface0);
+    --badge-text: var(--ctp-text);
+    --badge-muted: var(--ctp-subtext0);
 
     color-scheme: dark;
 }
@@ -2543,10 +2556,32 @@ footer.footer {
     text-decoration: none;
 }
 
-.footer-badge img {
+.footer-badge svg {
     display: block;
     width: auto;
     height: 20px;
+}
+
+/* 徽章内部按角色换色，跟 Catppuccin 变量走喵~
+   1. 左边方块底  2. 右侧底板  3. 猫脸图标  4. 白字  5. 灰字 */
+.footer-badge svg > rect:first-of-type {
+    fill: var(--badge-frame);
+}
+
+.footer-badge svg > rect:last-of-type {
+    fill: var(--badge-plate);
+}
+
+.footer-badge svg > path[fill="#1F1F1F"] {
+    fill: var(--badge-mark);
+}
+
+.footer-badge svg path[fill="#EEEEEE"] {
+    fill: var(--badge-text);
+}
+
+.footer-badge svg path[fill="#AEAEAE"] {
+    fill: var(--badge-muted);
 }
 
 .footer-badge:hover {
