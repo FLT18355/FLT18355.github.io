@@ -18,6 +18,7 @@
 hugo server -D                 # 本地预览，含草稿
 hugo --gc --minify             # 生产构建，与 CI 一致
 hugo --destination /tmp/check  # 只验证能否构建，不污染 public/
+python3 scripts/gen-og.py      # 生成/更新 OG 卡片图（需要 rsvg-convert 和 Noto CJK 字体）
 ```
 
 构建产物 `public/`、`resources/_gen/`、`hugo_stats.json` 已在 `.gitignore`，不要提交。
@@ -37,6 +38,7 @@ layouts/_shortcodes/            btn、github、os、agents
 assets/css/extended/catppuccin.css  配色变量与全站样式（主要改动点）
 assets/css/extended/chroma-mocha.css 代码高亮，由 Hugo 生成
 data/                           github、contributions、stack、now 等 YAML 数据
+scripts/gen-og.py               生成 OG 卡片图，输出到 static/og/
 hugo.yaml                       站点、菜单、PaperMod 参数
 ```
 
