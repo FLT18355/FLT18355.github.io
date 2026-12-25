@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="fish" fill="currentColor">
+  <!-- 尾巴 -->
+  <path d="M15.6 12 22.4 7.2v9.6z"/>
+  <!-- 身体 + 眼睛（evenodd 挖空，不依赖任何颜色变量，喵~） -->
+  <path fill-rule="evenodd" d="M17.4 12a7.2 5.6 0 0 1-14.4 0 7.2 5.6 0 0 1 14.4 0ZM14.55 10.2a1.35 1.35 0 0 1-2.7 0 1.35 1.35 0 0 1 2.7 0Z"/>
+</svg>

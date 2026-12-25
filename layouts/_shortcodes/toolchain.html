@@ -1,0 +1,48 @@
+{{- /* 关于页的工具链：系统 / Shell / Agent 三列并排，喵~ */ -}}
+{{- $arch := resources.Get "images/os/arch.svg" -}}
+{{- $fish := resources.Get "images/shell/fish.svg" -}}
+{{- $pi := resources.Get "images/agents/pi.svg" -}}
+{{- $opencode := resources.Get "images/agents/opencode.svg" -}}
+<div class="toolchain">
+    <div class="toolchain-col">
+        <p class="toolchain-label">系统</p>
+        <div class="toolchain-item">
+            <span class="toolchain-logo toolchain-logo-os" aria-hidden="true">{{ $arch.Content | safeHTML }}</span>
+            <div class="toolchain-body">
+                <p class="toolchain-name">Arch Linux</p>
+                <p class="toolchain-desc">滚动更新的桌面与服务器系统，包管理器是 pacman，桌面环境按需组装。</p>
+                <p class="toolchain-meme">i use arch btw.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="toolchain-col">
+        <p class="toolchain-label">Shell</p>
+        <div class="toolchain-item">
+            <span class="toolchain-logo toolchain-logo-shell" aria-hidden="true">{{ $fish.Content | safeHTML }}</span>
+            <div class="toolchain-body">
+                <p class="toolchain-name">fish</p>
+                <p class="toolchain-desc">日常默认的交互 shell，语法高亮、自动建议和补全都开箱可用，配置写得少。</p>
+                <p class="toolchain-meme">语法高亮 · 自动建议 · 无需配置</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="toolchain-col">
+        <p class="toolchain-label">Agent</p>
+        <div class="toolchain-item">
+            <span class="toolchain-logo toolchain-logo-pi" aria-hidden="true">{{ $pi.Content | safeHTML }}</span>
+            <div class="toolchain-body">
+                <p class="toolchain-name"><a href="https://pi.dev" target="_blank" rel="noopener noreferrer">pi</a></p>
+                <p class="toolchain-desc">终端里的 AI 编程 Agent 与工具集。</p>
+            </div>
+        </div>
+        <div class="toolchain-item">
+            <span class="toolchain-logo toolchain-logo-opencode" aria-hidden="true">{{ $opencode.Content | safeHTML }}</span>
+            <div class="toolchain-body">
+                <p class="toolchain-name"><a href="https://opencode.ai" target="_blank" rel="noopener noreferrer">opencode</a></p>
+                <p class="toolchain-desc">开源编程 Agent，支持多家模型提供商。</p>
+            </div>
+        </div>
+    </div>
+</div>
