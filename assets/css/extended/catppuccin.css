@@ -469,7 +469,7 @@ a {
 }
 
 .hero-term-log {
-    max-height: 10.5rem;
+    max-height: 12rem;
     overflow-y: auto;
     scrollbar-width: thin;
 }
@@ -509,9 +509,15 @@ a {
     display: none;
 }
 
-.hero-term-input input {
+.term-field {
+    position: relative;
+    display: block;
     flex: 1;
     min-width: 0;
+}
+
+.term-field input {
+    width: 100%;
     padding: 0;
     font: inherit;
     color: var(--term-text);
@@ -521,8 +527,78 @@ a {
     caret-color: var(--term-prompt);
 }
 
-.hero-term-input input::placeholder {
+.term-field input::placeholder {
     color: var(--term-dim);
+}
+
+/* 量一下已输入文字的宽度，建议才能贴住光标，喵~ */
+.term-measure {
+    position: absolute;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+    white-space: pre;
+    pointer-events: none;
+}
+
+.term-suggest {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--term-dim);
+    white-space: pre;
+    pointer-events: none;
+}
+
+/* 输出里的链接要点得动 */
+.hero-term a {
+    color: var(--term-cmd);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.hero-term a:hover {
+    color: var(--term-prompt);
+}
+
+/* 窄屏给的快捷命令按钮，桌面不占地方，喵~ */
+.hero-term-chips {
+    display: none;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.7rem;
+}
+
+.hero-term-chips[hidden] {
+    display: none;
+}
+
+.hero-term-chips button {
+    padding: 0.08rem 0.5rem;
+    font: inherit;
+    font-size: 11.5px;
+    color: var(--term-muted);
+    background: transparent;
+    border: 1px solid var(--term-line);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-term-chips button:hover {
+    color: var(--term-text);
+    border-color: var(--term-prompt);
+}
+
+.hero-term-chips button:focus-visible {
+    outline: 2px solid var(--term-prompt);
+    outline-offset: 2px;
+}
+
+@media screen and (max-width: 720px) {
+    .hero-term-chips:not([hidden]) {
+        display: flex;
+    }
 }
 
 .hero-links a {
