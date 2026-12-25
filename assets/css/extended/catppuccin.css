@@ -75,9 +75,11 @@
     /* 页脚徽章：Works with ... 那两个小贴纸，喵~ */
     --badge-frame: var(--ctp-mauve);
     --badge-mark: var(--ctp-base);
-    --badge-plate: var(--ctp-surface1);
+    /* 浅色下底板要比页脚底（mantle）更亮，否则字就糊了喵~
+       实测：surface1 上主字只有 4.39:1、灰字 2.72:1，都过不了 AA */
+    --badge-plate: var(--ctp-base);      /* 主字 7.06:1 */
     --badge-text: var(--ctp-text);
-    --badge-muted: var(--ctp-subtext0);
+    --badge-muted: var(--ctp-subtext1);  /* 灰字 5.53:1 */
 
     color-scheme: light;
 }
@@ -2510,26 +2512,6 @@ footer.footer {
     color: var(--ctp-subtext0);
 }
 
-.footer-palette {
-    display: flex;
-    gap: 0.4rem;
-    margin: 1rem 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.footer-palette li {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-}
-
-.footer-palette .palette-mauve { background: var(--ctp-mauve); }
-.footer-palette .palette-lavender { background: var(--ctp-lavender); }
-.footer-palette .palette-pink { background: var(--ctp-pink); }
-.footer-palette .palette-peach { background: var(--ctp-peach); }
-.footer-palette .palette-teal { background: var(--ctp-teal); }
-.footer-palette .palette-sapphire { background: var(--ctp-sapphire); }
 
 .footer-nav {
     display: grid;
@@ -2585,7 +2567,9 @@ footer.footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 1.1rem;
+    /* 右组靠右收齐，徽章之间挨紧一点像同一组贴纸，喵~ */
+    justify-content: flex-end;
+    gap: 0.5rem 1rem;
 }
 
 /* 页脚右下的 opencode 徽章，像贴纸一样坐在版权行旁边喵~ */
@@ -2594,6 +2578,10 @@ footer.footer {
     flex-shrink: 0;
     border-radius: 4px;
     text-decoration: none;
+    /* 视觉高度还是 20px，但热区撑到 28px，好点又不破版喵~
+       （WCAG 2.5.8 要求 24×24） */
+    padding-block: 4px;
+    margin-block: -4px;
     transition: opacity var(--dur) var(--ease-out),
         transform var(--dur) var(--ease-out);
 }
