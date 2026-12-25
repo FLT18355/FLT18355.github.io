@@ -1,0 +1,11 @@
+{{- /* 外链自动新窗口打开，站内链接保持原样，喵~ */ -}}
+{{- $href := .Destination -}}
+{{- $baseHost := (urls.Parse site.BaseURL).Host -}}
+{{- $isExternal := false -}}
+{{- if or (hasPrefix $href "http://") (hasPrefix $href "https://") -}}
+{{- $isExternal = ne (urls.Parse $href).Host $baseHost -}}
+{{- end -}}
+<a href="{{ $href | safeURL }}"
+    {{- with .Title }} title="{{ . }}"{{ end }}
+    {{- if $isExternal }} target="_blank" rel="noopener noreferrer" class="md-external"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* 不留尾随换行，免得行内链接后面多空格 */ -}}

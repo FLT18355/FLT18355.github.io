@@ -72,6 +72,13 @@ params:
   author: "FLT18355"
   defaultTheme: dark
 
+  # 结构化数据用 Person，搜索引擎才能把站点和人对应起来，喵~
+  schema:
+    publisherType: Person
+    sameAs:
+      - "https://github.com/FLT18355"
+      - "https://flt18355.github.io/"
+
   ShowReadingTime: true
   ShowShareButtons: true
   ShowToc: true

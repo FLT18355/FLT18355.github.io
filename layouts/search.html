@@ -1,0 +1,50 @@
+{{- define "main" }}
+{{- /* 搜索页：编辑排版风格，只保留 fastsearch.js 认的那几个 id，喵~ */}}
+<div class="search-page">
+    <header class="search-hero">
+        <p class="hero-eyebrow">Search</p>
+        <h1 class="search-title">{{ .Title }}</h1>
+        {{- with .Description }}
+        <p class="search-lead">{{ . }}</p>
+        {{- end }}
+    </header>
+
+    <div id="searchbox" class="searchbox">
+        <label class="visually-hidden" for="searchInput">搜索文章</label>
+        <input id="searchInput" disabled type="search" autocomplete="off" maxlength="64"
+            placeholder="{{ .Params.placeholder | default "搜索文章、标签或关键词" }}" aria-label="搜索文章">
+        <ul id="searchResults" class="searchResults" aria-label="搜索结果"></ul>
+        <p class="search-hint" data-search-hint>
+            敲关键词开始搜；随时按 <kbd>/</kbd> 或 <kbd>Ctrl</kbd> + <kbd>K</kbd> 回到这里。
+        </p>
+        <p class="search-status" data-search-status role="status" aria-live="polite"></p>
+    </div>
+</div>
+
+<script>
+(function () {
+    /* 结果为空时留提示，出结果就换成计数，喵~ */
+    var list = document.getElementById("searchResults");
+    var input = document.getElementById("searchInput");
+    var hint = document.querySelector("[data-search-hint]");
+    var status = document.querySelector("[data-search-status]");
+    if (!list || !hint || !status) return;
+
+    function sync() {
+        var count = list.children.length;
+        var query = input ? input.value.trim() : "";
+        hint.hidden = count > 0;
+        if (!query) {
+            status.textContent = "";
+        } else if (count) {
+            status.textContent = "找到 " + count + " 篇";
+        } else {
+            status.textContent = "没有匹配的文章，换个词试试";
+        }
+    }
+
+    new MutationObserver(sync).observe(list, { childList: true });
+    sync();
+})();
+</script>
+{{- end }}{{/* end main */}}

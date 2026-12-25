@@ -1,0 +1,9 @@
+{{- /* 支持 GitHub 风格的 > [!NOTE] 提示框，喵~ */ -}}
+{{- with .AlertType -}}
+<div class="md-alert md-alert-{{ . }}">
+    <p class="md-alert-label">{{ $.AlertTitle | default (title .) }}</p>
+    <div class="md-alert-body">{{ $.Text }}</div>
+</div>
+{{- else -}}
+<blockquote>{{ .Text }}</blockquote>
+{{- end -}}

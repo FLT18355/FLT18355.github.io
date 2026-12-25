@@ -28,7 +28,9 @@
 <body id="top">
 {{- end }}
     {{ partialCached "header.html" . .Page -}}
-    <main class="main">
+    {{- /* 键盘用户能直接跳过导航到正文，喵~ */}}
+    <a class="skip-link" href="#main">跳到正文</a>
+    <main class="main" id="main">
         {{- block "main" . }}{{ end }}
     </main>
     {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}

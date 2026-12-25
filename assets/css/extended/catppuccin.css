@@ -81,6 +81,12 @@
     --badge-text: var(--ctp-text);
     --badge-muted: var(--ctp-subtext1);  /* 灰字 5.53:1 */
 
+    /* 搜索框的小放大镜，用 mask 上色，喵~ */
+    --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='16.5' y1='16.5' x2='21' y2='21'/%3E%3C/svg%3E");
+
+    /* 外链后面的小箭头 */
+    --icon-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7'/%3E%3Cpath d='M9 7h8v8'/%3E%3C/svg%3E");
+
     color-scheme: light;
 }
 
@@ -1042,6 +1048,59 @@ a {
     color: var(--ctp-subtext0);
 }
 
+/* GitHub 风格的 > [!NOTE] 提示框，颜色按类型分，喵~ */
+.md-alert {
+    --alert: var(--ctp-blue);
+    margin: 1.7rem 0;
+    padding: 0.9rem 1.15rem;
+    background: color-mix(in srgb, var(--alert) 9%, transparent);
+    border: 1px solid color-mix(in srgb, var(--alert) 26%, transparent);
+    border-inline-start: 3px solid var(--alert);
+    border-radius: 0 10px 10px 0;
+}
+
+.md-alert-label {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--alert);
+}
+
+.md-alert-body > p {
+    margin: 0.35rem 0 0;
+    color: var(--ctp-subtext1);
+}
+
+.md-alert-body > p:first-child {
+    margin-top: 0;
+}
+
+.md-alert-body > p:last-child {
+    margin-bottom: 0;
+}
+
+.md-alert-note { --alert: var(--ctp-blue); }
+.md-alert-tip { --alert: var(--ctp-green); }
+.md-alert-important { --alert: var(--ctp-mauve); }
+.md-alert-warning { --alert: var(--ctp-yellow); }
+.md-alert-caution { --alert: var(--ctp-red); }
+
+/* 外链尾巴上一个小箭头，用 mask 上色，不走 emoji 喵~ */
+.md-external::after {
+    content: "";
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-left: 0.16em;
+    background-color: currentColor;
+    -webkit-mask: var(--icon-external) center / contain no-repeat;
+    mask: var(--icon-external) center / contain no-repeat;
+    opacity: 0.7;
+    vertical-align: 0.02em;
+}
+
 .md-content blockquote p {
     margin: 0.3rem 0;
 }
@@ -1571,19 +1630,92 @@ a {
     text-underline-offset: 3px;
 }
 
+/* 键盘用户的跳过入口：平时藏在上面，聚焦才落下来，喵~ */
+.skip-link {
+    position: absolute;
+    top: 0.4rem;
+    left: 0.4rem;
+    z-index: 60;
+    padding: 0.5rem 0.95rem;
+    font-size: 13px;
+    color: var(--btn-text);
+    text-decoration: none;
+    background: var(--btn-bg);
+    border-radius: 7px;
+    transform: translateY(-200%);
+    transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
 /* ============================================================
    搜索页
    ============================================================ */
 
+.search-page {
+    margin-top: 0.5rem;
+}
+
+.search-hero {
+    padding-bottom: clamp(1.5rem, 3vw, 2.1rem);
+    border-bottom: 1px solid var(--border);
+}
+
+.search-title {
+    margin: 0.35rem 0 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4.2vw, 2.7rem);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    color: var(--primary);
+}
+
+.search-lead {
+    max-width: 30rem;
+    margin: 0.75rem 0 0;
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--ctp-subtext1);
+    text-wrap: pretty;
+}
+
+.search-page .searchbox {
+    position: relative;
+    margin-top: 1.6rem;
+}
+
+/* 输入框左边放一个小放大镜，纯图形不带 emoji，喵~ */
+.search-page .searchbox::before {
+    content: "";
+    position: absolute;
+    top: 1.15rem;
+    left: 1.05rem;
+    width: 15px;
+    height: 15px;
+    background-color: var(--ctp-overlay1);
+    -webkit-mask: var(--icon-search) center / contain no-repeat;
+    mask: var(--icon-search) center / contain no-repeat;
+    pointer-events: none;
+    transition: background-color 0.2s ease;
+}
+
+.search-page .searchbox:focus-within::before {
+    background-color: var(--ctp-mauve);
+}
+
 .searchbox input {
-    padding: 0.75rem 1rem;
+    width: 100%;
+    padding: 0.85rem 1rem 0.85rem 2.7rem;
     font-size: 15px;
     font-weight: 400;
     color: var(--primary);
-    background: var(--entry);
+    background: transparent;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    transition: border-color 0.2s ease;
+    border-radius: 10px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .searchbox input::placeholder {
@@ -1592,16 +1724,18 @@ a {
 
 .searchbox input:focus {
     border-color: var(--ctp-mauve);
+    background: var(--accent-soft);
     box-shadow: none;
+    outline: none;
 }
 
 .searchResults {
     gap: 0;
-    margin: 1.25rem 0;
+    margin: 1.25rem 0 0;
 }
 
 .searchResults li {
-    padding: 0.9rem 0;
+    padding: 0.95rem 0.2rem 0.95rem 0;
     font-size: 15px;
     font-weight: 400;
     color: var(--primary);
@@ -1609,7 +1743,7 @@ a {
     border: 0;
     border-bottom: 1px solid var(--border);
     border-radius: 0;
-    transition: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .searchResults li:first-child {
@@ -1620,14 +1754,54 @@ a {
 .searchResults li:focus-within {
     color: var(--ctp-mauve);
     background: transparent;
-    border-color: var(--border);
+    border-color: var(--ctp-mauve);
     transform: none;
 }
 
 .searchResults li svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     color: var(--ctp-overlay0);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.searchResults li:hover svg,
+.searchResults li:focus-within svg {
+    color: var(--ctp-mauve);
+    transform: translateX(2px);
+}
+
+/* 空状态提示与结果计数，喵~ */
+.search-hint {
+    margin: 1.4rem 0 0;
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: var(--ctp-overlay1);
+}
+
+.search-hint[hidden] {
+    display: none;
+}
+
+.search-hint kbd {
+    padding: 0.05rem 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--ctp-subtext1);
+    background: var(--ctp-surface0);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+}
+
+.search-status {
+    margin: 1rem 0 0;
+    font-size: 12.5px;
+    color: var(--ctp-overlay2);
+}
+
+.search-status:empty {
+    display: none;
 }
 
 /* ============================================================

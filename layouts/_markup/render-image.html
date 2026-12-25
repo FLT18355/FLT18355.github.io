@@ -1,0 +1,6 @@
+{{- /* 图片一律懒加载，避免首屏被长文章的图拖慢，喵~ */ -}}
+{{- $alt := .PlainText | plainify -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async"
+    {{- with .Title }} title="{{ . }}"{{ end }}
+    {{- with .Attributes.width }} width="{{ . }}"{{ end }}
+    {{- with .Attributes.height }} height="{{ . }}"{{ end }}>
