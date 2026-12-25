@@ -9,6 +9,7 @@
                 <div class="footer-col">
                     <h3>页面</h3>
                     <a href="{{ "posts/" | relURL }}">文章</a>
+                    <a href="{{ "now/" | relURL }}">现在</a>
                     <a href="{{ "archives/" | relURL }}">归档</a>
                     <a href="{{ "search/" | relURL }}">搜索</a>
                 </div>
@@ -269,3 +270,118 @@
 })();
 </script>
 
+
+<script>
+(function () {
+    /* 首页假终端：只有页面里有终端才跑，喵~ */
+    var root = document.querySelector("[data-term]");
+    if (!root) return;
+
+    var dataEl = root.querySelector("[data-term-data]");
+    var log = root.querySelector("[data-term-log]");
+    var form = root.querySelector("[data-term-form]");
+    var input = root.querySelector("[data-term-input]");
+    if (!log || !form || !input) return;
+
+    var data = {};
+    try { data = JSON.parse(dataEl.textContent); } catch (e) { data = {}; }
+
+    var history = [];
+    var cursor = 0;
+
+    function line(text, cls) {
+        var p = document.createElement("p");
+        if (cls) p.className = cls;
+        p.textContent = text;
+        log.appendChild(p);
+        log.scrollTop = log.scrollHeight;
+    }
+
+    function print(value, cls) {
+        if (!value) return;
+        (Array.isArray(value) ? value : [value]).forEach(function (row) {
+            line(row, cls || "term-out");
+        });
+    }
+
+    function setTheme(next) {
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem("pref-theme", next); } catch (e) {}
+    }
+
+    function run(raw) {
+        var text = raw.trim();
+        if (!text) return;
+
+        line("$ " + text, "term-cmd");
+        history.push(text);
+        cursor = history.length;
+
+        var parts = text.split(/\s+/);
+        var cmd = parts[0].toLowerCase();
+        var arg = parts.slice(1).join(" ").toLowerCase();
+
+        if (cmd === "clear") {
+            log.textContent = "";
+            return;
+        }
+        if (cmd === "theme") {
+            var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+            setTheme(next);
+            line("切到 " + next + " 模式了，喵~", "term-out");
+            return;
+        }
+        if (cmd === "date") {
+            line(new Date().toLocaleString("zh-CN"), "term-out");
+            return;
+        }
+        if (cmd === "echo") {
+            line(parts.slice(1).join(" "), "term-out");
+            return;
+        }
+        if (cmd === "cat") {
+            if (data[arg]) { print(data[arg]); }
+            else { line("cat: " + (arg || "?") + ": 没有这个文件", "term-err"); }
+            return;
+        }
+        if (data[cmd]) {
+            print(data[cmd]);
+            return;
+        }
+        line(cmd + ": 不认识的命令，敲 help 看看", "term-err");
+    }
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        run(input.value);
+        input.value = "";
+    });
+
+    input.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowUp") {
+            event.preventDefault();
+            if (!history.length) return;
+            cursor = Math.max(0, cursor - 1);
+            input.value = history[cursor] || "";
+            return;
+        }
+        if (event.key === "ArrowDown") {
+            event.preventDefault();
+            cursor = Math.min(history.length, cursor + 1);
+            input.value = history[cursor] || "";
+            return;
+        }
+        if (event.key === "Escape") {
+            input.value = "";
+            input.blur();
+        }
+    });
+
+    /* 点终端任意位置就聚焦输入，像真的终端一样，喵~ */
+    root.addEventListener("click", function (event) {
+        if (event.target.tagName !== "A") input.focus();
+    });
+
+    form.hidden = false;
+})();
+</script>

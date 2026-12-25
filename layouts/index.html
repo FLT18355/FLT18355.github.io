@@ -17,7 +17,51 @@
             <ul class="hero-links" aria-label="其他链接">
                 <li><a href="https://github.com/FLT18355" target="_blank" rel="noopener noreferrer">GitHub</a></li>
                 <li><a href="{{ "posts/" | relURL }}">全部文章</a></li>
+                <li><a href="{{ "now/" | relURL }}">现在</a></li>
             </ul>
+
+            {{- /* 假终端：命令数据在下面统一注入，喵~ */}}
+            {{- $postNames := slice }}
+            {{- range $posts }}{{ $postNames = $postNames | append .Title }}{{ end }}
+            {{- $nowLines := slice }}
+            {{- range hugo.Data.now.items }}{{ $nowLines = $nowLines | append (printf "%s：%s" .label .text) }}{{ end }}
+            {{- $term := dict
+                "whoami" (slice "FLT18355 — 用 Rust 写终端工具和小程序。")
+                "about" (slice "主要使用 Rust，关注终端里的工具：" "怎么让命令行程序更快、更顺手，也更好看。" "平时写 TUI 小工具、维护 dotfiles，把过程记在这个站里。")
+                "ls" (slice "about/    archives/    github/    now/    posts/    search/")
+                "posts" $postNames
+                "now" $nowLines
+                "github" (slice "https://github.com/FLT18355")
+                "help" (slice
+                    "可用命令"
+                    "  help          看这份清单"
+                    "  whoami        这站是谁的"
+                    "  now           现在在做什么"
+                    "  posts         最近写的文章"
+                    "  cat about     一段自我介绍"
+                    "  ls            站内页面"
+                    "  github        我的 GitHub"
+                    "  theme         切换明暗主题"
+                    "  date          当前时间"
+                    "  echo <文字>   原样吐回来"
+                    "  clear         清屏"
+                )
+            }}
+            <div class="hero-term" data-term>
+                <script type="application/json" data-term-data>{{ $term | jsonify | safeJS }}</script>
+                <div class="hero-term-bar"><span>fish</span><span>FLT18355</span></div>
+                <div class="hero-term-screen">
+                    <div class="hero-term-log" data-term-log role="log" aria-label="终端输出">
+                        <p><span class="term-prompt">$</span> whoami</p>
+                        <p class="term-out">FLT18355 — 用 Rust 写终端工具和小程序。</p>
+                    </div>
+                    <form class="hero-term-input" data-term-form hidden>
+                        <label class="visually-hidden" for="termInput">在终端里敲命令，回车执行</label>
+                        <span class="term-prompt" aria-hidden="true">$</span>
+                        <input id="termInput" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="敲 help 看看能干什么">
+                    </form>
+                </div>
+            </div>
         </div>
         <figure class="hero-figure">
             <img src="{{ "images/avatar.jpg" | relURL }}" alt="FLT18355 的头像" width="900" height="900">
@@ -43,7 +87,7 @@
     <section class="home-section" aria-labelledby="home-now-title">
         <header class="section-head">
             <h2 id="home-now-title">现在</h2>
-            <span class="section-note">更新于 {{ hugo.Data.now.updated }}</span>
+            <a class="section-more" href="{{ "now/" | relURL }}">/now</a>
         </header>
         <dl class="now-list">
             {{ range hugo.Data.now.items }}

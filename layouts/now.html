@@ -1,0 +1,34 @@
+{{- define "main" }}
+{{- /* Now 页：读 data/now.yaml，跟首页「现在」共用一份数据，喵~ */}}
+{{- $now := hugo.Data.now }}
+<article class="post-single now-page">
+    <header class="now-hero">
+        <p class="hero-eyebrow">Now · {{ now.Year }}</p>
+        <h1 class="now-title">{{ .Title }}</h1>
+        {{- with .Description }}
+        <p class="now-lead">{{ . }}</p>
+        {{- end }}
+        <p class="now-updated">更新于 {{ $now.updated }}</p>
+    </header>
+
+    {{- if .Content }}
+    <div class="post-content md-content now-content">
+        {{- .Content }}
+    </div>
+    {{- end }}
+
+    <dl class="now-board">
+        {{- range $now.items }}
+        <div class="now-board-item">
+            <dt>{{ .label }}</dt>
+            <dd>{{ .text }}</dd>
+        </div>
+        {{- end }}
+    </dl>
+
+    <div class="now-actions">
+        <a class="btn btn-primary" href="{{ "posts/" | relURL }}">看看文章</a>
+        <a class="btn btn-ghost" href="{{ "" | relURL }}">回首页</a>
+    </div>
+</article>
+{{- end }}{{/* end main */}}

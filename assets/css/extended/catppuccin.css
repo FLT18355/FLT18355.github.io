@@ -421,6 +421,110 @@ a {
     color: var(--ctp-overlay0);
 }
 
+/* ==========================================================
+   首页假终端：跟代码块一样两种主题都保持 Mocha 深底，
+   所以内部颜色写死，不能跟 --ctp-* 变，喵~
+   ========================================================== */
+.hero-term {
+    --term-text: #cdd6f4;
+    --term-muted: #a6adc8;
+    --term-dim: #6c7086;
+    --term-prompt: #cba6f7;
+    --term-cmd: #b4befe;
+    --term-err: #f38ba8;
+    --term-bar: #181825;
+    --term-line: #313244;
+
+    max-width: 34rem;
+    margin: 1.7rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: var(--term-text);
+    background: var(--code-block-bg);
+    border: 1px solid var(--term-line);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color var(--dur) var(--ease-out);
+}
+
+.hero-term:focus-within {
+    border-color: var(--term-prompt);
+}
+
+.hero-term-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.42rem 0.9rem;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: var(--term-dim);
+    background: var(--term-bar);
+    border-bottom: 1px solid var(--term-line);
+}
+
+.hero-term-screen {
+    padding: 0.8rem 1rem 0.9rem;
+}
+
+.hero-term-log {
+    max-height: 10.5rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.hero-term-log p {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+.term-cmd {
+    color: var(--term-cmd);
+}
+
+.term-out {
+    color: var(--term-muted);
+}
+
+.term-err {
+    color: var(--term-err);
+}
+
+.term-prompt {
+    color: var(--term-prompt);
+    user-select: none;
+}
+
+.hero-term-input {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+/* hidden 要能盖过 display: flex，喵~ */
+.hero-term-input[hidden] {
+    display: none;
+}
+
+.hero-term-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    font: inherit;
+    color: var(--term-text);
+    background: transparent;
+    border: 0;
+    outline: none;
+    caret-color: var(--term-prompt);
+}
+
+.hero-term-input input::placeholder {
+    color: var(--term-dim);
+}
+
 .hero-links a {
     color: var(--secondary);
     transition: color 0.2s ease;
@@ -3693,6 +3797,94 @@ body.about-page .md-content ul {
 body.about-page .agent-card,
 body.about-page .os-card {
     background: var(--entry);
+}
+
+/* Now 页：跟关于页同一套编辑排版，只是更短，喵~ */
+body.now-page .main {
+    max-width: calc(680px + var(--gap) * 2);
+}
+
+body.now-page .post-single {
+    margin-top: 1.5rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+.now-hero {
+    padding-bottom: clamp(1.5rem, 3vw, 2.1rem);
+    border-bottom: 1px solid var(--border);
+}
+
+.now-title {
+    margin: 0.4rem 0 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4.2vw, 2.7rem);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    color: var(--primary);
+}
+
+.now-lead {
+    max-width: 30rem;
+    margin: 0.8rem 0 0;
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--ctp-subtext1);
+    text-wrap: pretty;
+}
+
+.now-updated {
+    margin: 1.1rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--ctp-overlay1);
+}
+
+.now-content > p:first-of-type {
+    margin-top: 1.9rem;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--ctp-subtext1);
+}
+
+/* 三栏：在写 / 在读 / 在折腾，用横线分，不堆卡片 */
+.now-board {
+    margin: 1.9rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+}
+
+.now-board-item {
+    display: grid;
+    grid-template-columns: clamp(4.5rem, 12vw, 6.5rem) minmax(0, 1fr);
+    gap: 0.5rem 1.5rem;
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.now-board-item dt {
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+    color: var(--ctp-overlay2);
+}
+
+.now-board-item dd {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--ctp-subtext1);
+    text-wrap: pretty;
+}
+
+.now-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
 }
 
 /* 表格直接用全局 markdown 渲染，别在这里另起一套喵~
