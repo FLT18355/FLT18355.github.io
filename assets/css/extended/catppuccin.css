@@ -1582,18 +1582,36 @@ a {
    首页 GitHub 预览与工具栈
    ============================================================ */
 
-.github-preview {
+/* 首页 GitHub 一览：热力图当主图，统计和仓库在侧栏，喵~
+   以前拆成三个 section，视线找不到落点，现在收成一块 */
+.github-overview {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
     gap: clamp(1.5rem, 4vw, 3rem);
     align-items: start;
 }
 
-.github-preview-lead p {
+.github-overview-heat {
+    min-width: 0;
+}
+
+.github-overview-range {
+    margin: 0 0 0.7rem;
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+    color: var(--ctp-overlay2);
+    font-variant-numeric: tabular-nums;
+}
+
+.github-overview-summary {
     margin: 0;
-    font-size: 15px;
+    font-size: 14.5px;
     line-height: 1.85;
     color: var(--ctp-subtext1);
+}
+
+.github-overview-side .repo-mini-list {
+    margin-top: 1.15rem;
 }
 
 .github-preview-stats {
@@ -1715,10 +1733,6 @@ a {
 }
 
 @media screen and (max-width: 820px) {
-    .github-preview {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
     .stack-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -2473,7 +2487,8 @@ footer.footer {
     content: "";
     display: block;
     height: 2px;
-    background: linear-gradient(90deg, var(--ctp-mauve), var(--ctp-lavender) 40%, var(--ctp-pink) 70%, var(--ctp-teal));
+    /* 两色就够，四色太多显得阔，喵~ */
+    background: linear-gradient(90deg, var(--ctp-mauve), var(--ctp-lavender));
     opacity: 0.85;
 }
 
@@ -2519,7 +2534,7 @@ footer.footer {
     gap: 1.5rem;
 }
 
-.footer-col h2 {
+.footer-col h3 {
     margin: 0 0 0.75rem;
     font-family: var(--font-sans);
     font-size: 12.5px;
@@ -2547,7 +2562,8 @@ footer.footer {
     padding-top: 1.2rem;
     border-top: 1px solid var(--border);
     font-size: 12px;
-    color: var(--ctp-overlay1);
+    /* overlay1 在浅色底上只有 2.6:1，小字也得看得清，喵~ */
+    color: var(--ctp-subtext1);
 }
 
 .footer-bottom a {
@@ -2620,13 +2636,27 @@ footer.footer {
 }
 
 .footer-badge:hover {
-    opacity: 0.88;
+    /* 徽章字只有 11px，hover 别再降透明度了，提亮就好，喵~ */
+    filter: brightness(1.06);
     transform: translateY(-1px);
 }
 
 .footer-badge:focus-visible {
     outline: 2px solid var(--ctp-mauve);
     outline-offset: 3px;
+}
+
+@media screen and (max-width: 640px) {
+    /* 窄屏换行后靠右会跟左边的版权行错位，回左对齐，喵~ */
+    .footer-bottom-right {
+        justify-content: flex-start;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .footer-badge svg {
+        height: 18px;
+    }
 }
 
 @media screen and (max-width: 900px) {
@@ -2758,20 +2788,15 @@ footer.footer {
     font-size: clamp(1.45rem, 2.4vw, 1.75rem);
 }
 
-.github-preview {
-    padding: clamp(1.25rem, 3vw, 1.65rem);
-    background: var(--entry);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-}
-
-.github-preview-stats {
-    gap: 1rem 2.2rem;
-}
-
 .github-preview-stats dd {
     font-size: 1.5rem;
     line-height: 1.1;
+}
+
+@media screen and (max-width: 860px) {
+    .github-overview {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 .repo-mini-list li:first-child {
@@ -3720,12 +3745,9 @@ body.about-page .os-card {
 }
 
 .home-activity {
-    margin: 0;
-    padding: 0.3rem 1.5rem;
+    margin: 1.6rem 0 0;
+    padding: 0;
     list-style: none;
-    background: var(--entry);
-    border: 1px solid var(--border);
-    border-radius: 16px;
 }
 
 .home-activity li {
@@ -3827,13 +3849,6 @@ body.about-page .os-card {
     padding: 1.15rem 1.2rem;
 }
 
-.contrib-panel {
-    padding: 1.15rem 1.35rem 1.05rem;
-    background: var(--entry);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-}
-
 .heat-mini-scroll {
     padding-bottom: 0.3rem;
 }
@@ -3852,30 +3867,7 @@ body.about-page .os-card {
     border-radius: 2px;
 }
 
-.contrib-mini {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.85rem;
-    margin: 0.9rem 0 0;
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--border);
-}
 
-.contrib-mini dt {
-    margin-bottom: 0.1rem;
-    font-size: 12px;
-    color: var(--ctp-overlay2);
-}
-
-.contrib-mini dd {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: 1.18rem;
-    font-weight: 600;
-    line-height: 1.2;
-    color: var(--primary);
-    font-variant-numeric: tabular-nums;
-}
 
 @media screen and (max-width: 980px) {
     .home-projects {
@@ -4079,12 +4071,8 @@ details.toc a:focus-visible {
 }
 
 @media screen and (max-width: 760px) {
-    .contrib-panel {
-        padding: 1rem 1.15rem 0.95rem;
-    }
-
-    .contrib-mini {
-        gap: 0.7rem 1.4rem;
+    .github-overview {
+        gap: 1.4rem;
     }
 }
 

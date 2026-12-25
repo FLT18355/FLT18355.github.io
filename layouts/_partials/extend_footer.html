@@ -3,19 +3,20 @@
         <div class="footer-main">
             <div class="footer-brand">
                 <a class="footer-logo" href="{{ "" | absLangURL }}">FLT18355</a>
-                <p class="footer-desc">在终端里，做点好用的东西。这里记录 Rust、终端工具和项目进展。</p>
+                <p class="footer-desc">写终端里的小工具，也把过程记下来。</p>
             </div>
             <nav class="footer-nav" aria-label="页脚导航">
                 <div class="footer-col">
-                    <h2>页面</h2>
+                    <h3>页面</h3>
                     <a href="{{ "posts/" | relURL }}">文章</a>
                     <a href="{{ "archives/" | relURL }}">归档</a>
                     <a href="{{ "search/" | relURL }}">搜索</a>
                 </div>
                 <div class="footer-col">
-                    <h2>链接</h2>
+                    <h3>链接</h3>
                     <a href="{{ "github/" | relURL }}">GitHub 页面</a>
                     <a href="{{ "about/" | relURL }}">关于</a>
+                    <a href="{{ "index.xml" | relURL }}">RSS</a>
                     <a href="https://github.com/FLT18355" target="_blank" rel="noopener noreferrer">GitHub 主页</a>
                 </div>
             </nav>
@@ -25,16 +26,11 @@
             <div class="footer-bottom-right">
                 <span>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a> &amp; <a href="https://github.com/adityatelange/hugo-PaperMod/" target="_blank" rel="noopener noreferrer">PaperMod</a></span>
                 {{- /* 徽章都内联进来，颜色才能跟着 CSS 变量走喵~
-                       新徽章记得把图形和文字写成同样的占位色值，换色规则才认得出来 */}}
-                {{- $badges := slice
-                    (dict "svg" "badge/opencode-works-with-c-dark-20.svg" "href" "https://opencode.ai" "name" "OpenCode")
-                    (dict "svg" "badge/pi-works-with-dark-20.svg" "href" "https://pi.dev" "name" "Pi")
-                -}}
-                {{- range $badges }}
-                {{- $href := .href }}
-                {{- $name := .name }}
-                {{- with resources.Get .svg }}
-                <a class="footer-badge" href="{{ $href }}" target="_blank" rel="noopener noreferrer" aria-label="Works with {{ $name }}">
+                       清单在 data/badges.yaml，加徽章不用碰模板 */}}
+                {{- range hugo.Data.badges }}
+                {{- $badge := . }}
+                {{- with resources.Get $badge.svg }}
+                <a class="footer-badge" href="{{ $badge.href }}" target="_blank" rel="noopener noreferrer" title="{{ $badge.title }}" aria-label="Works with {{ $badge.name }}">
                     {{- /* 链接已经有名字了，里面的 svg 就退成纯图形，免得读屏读两遍喵~ */}}
                     {{- .Content | replaceRE `role="img" aria-label="[^"]*"` `aria-hidden="true" focusable="false"` | safeHTML }}
                 </a>

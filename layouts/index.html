@@ -88,10 +88,33 @@
             <h2 id="home-github-title">GitHub</h2>
             <a class="section-more" href="{{ "github/" | relURL }}">GitHub 页面</a>
         </header>
-        <div class="github-preview">
-            <div class="github-preview-lead">
-                <p>{{ $gh.profile.summary }}</p>
+        <div class="github-overview">
+            <div class="github-overview-heat">
+                <p class="github-overview-range">{{ $contrib.start }} — {{ $contrib.end }}</p>
+                <div class="heat-scroll heat-mini-scroll">
+                    <div class="heat-grid heat-mini" role="img" aria-label="过去一年共 {{ $contrib.total }} 次贡献">
+                        {{- range $contrib.weeks }}
+                        <div class="heat-week">
+                            {{- range .days }}
+                            <span class="heat-day" data-level="{{ index . 2 }}" title="{{ index . 0 }}：{{ index . 1 }} 次贡献"></span>
+                            {{- end }}
+                        </div>
+                        {{- end }}
+                    </div>
+                </div>
                 <dl class="github-preview-stats">
+                    <div>
+                        <dt>年度贡献</dt>
+                        <dd>{{ $contrib.total }}</dd>
+                    </div>
+                    <div>
+                        <dt>活跃天数</dt>
+                        <dd>{{ $contrib.active_days }}</dd>
+                    </div>
+                    <div>
+                        <dt>单日最高</dt>
+                        <dd>{{ $contrib.max }}</dd>
+                    </div>
                     <div>
                         <dt>公开仓库</dt>
                         <dd>{{ len $gh.repos }}</dd>
@@ -104,66 +127,24 @@
                         <dt>关注者</dt>
                         <dd>{{ $gh.profile.followers }}</dd>
                     </div>
-                    <div>
-                        <dt>年度贡献</dt>
-                        <dd>{{ hugo.Data.contributions.total }}</dd>
-                    </div>
                 </dl>
             </div>
-            <ul class="repo-mini-list" aria-label="最近更新的仓库">
-                {{ range $recentRepos }}
-                <li>
-                    <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
-                        <span class="repo-mini-name">{{ .name }}</span>
-                        <span class="repo-mini-meta">{{ with .language }}{{ . }} · {{ end }}Star {{ .stars }}</span>
-                    </a>
-                </li>
-                {{ end }}
-            </ul>
-        </div>
-    </section>
-
-    <section class="home-section" aria-labelledby="home-contrib-title">
-        <header class="section-head">
-            <h2 id="home-contrib-title">贡献</h2>
-            <span class="section-note">{{ $contrib.start }} — {{ $contrib.end }}</span>
-        </header>
-        <div class="contrib-panel">
-            <div class="heat-scroll heat-mini-scroll">
-                <div class="heat-grid heat-mini" role="img" aria-label="过去一年共 {{ $contrib.total }} 次贡献">
-                    {{- range $contrib.weeks }}
-                    <div class="heat-week">
-                        {{- range .days }}
-                        <span class="heat-day" data-level="{{ index . 2 }}" title="{{ index . 0 }}：{{ index . 1 }} 次贡献"></span>
-                        {{- end }}
-                    </div>
-                    {{- end }}
-                </div>
+            <div class="github-overview-side">
+                <p class="github-overview-summary">{{ $gh.profile.summary }}</p>
+                <ul class="repo-mini-list" aria-label="最近更新的仓库">
+                    {{ range $recentRepos }}
+                    <li>
+                        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+                            <span class="repo-mini-name">{{ .name }}</span>
+                            <span class="repo-mini-meta">{{ with .language }}{{ . }} · {{ end }}Star {{ .stars }}</span>
+                        </a>
+                    </li>
+                    {{ end }}
+                </ul>
             </div>
-            <dl class="contrib-mini">
-                <div>
-                    <dt>年度贡献</dt>
-                    <dd>{{ $contrib.total }}</dd>
-                </div>
-                <div>
-                    <dt>活跃天数</dt>
-                    <dd>{{ $contrib.active_days }}</dd>
-                </div>
-                <div>
-                    <dt>单日最高</dt>
-                    <dd>{{ $contrib.max }}</dd>
-                </div>
-            </dl>
         </div>
-    </section>
-
-    <section class="home-section" aria-labelledby="home-activity-title">
-        <header class="section-head">
-            <h2 id="home-activity-title">最近动态</h2>
-            <a class="section-more" href="{{ "github/" | relURL }}">全部在 GitHub</a>
-        </header>
         <ul class="home-activity" aria-label="GitHub 最近公开动态">
-            {{ range first 5 $gh.activity }}
+            {{ range first 3 $gh.activity }}
             <li>
                 <time datetime="{{ .date }}">{{ .date }}</time>
                 <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .text }}</a>

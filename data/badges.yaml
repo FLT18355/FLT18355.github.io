@@ -1,0 +1,12 @@
+# 页脚那排 "Works with ..." 小贴纸，喵~
+# svg 指向 assets/ 下的文件；内联进页面后靠 CSS 变量换色，
+# 所以 SVG 里要用占位色值（#EEEEEE / #1F1F1F / #AEAEAE），别写死主题色
+- name: OpenCode
+  svg: badge/opencode-works-with-c-dark-20.svg
+  href: https://opencode.ai
+  title: 在新窗口打开 opencode.ai
+
+- name: Pi
+  svg: badge/pi-works-with-dark-20.svg
+  href: https://pi.dev
+  title: 在新窗口打开 pi.dev
