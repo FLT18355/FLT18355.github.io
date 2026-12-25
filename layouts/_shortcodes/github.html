@@ -5,13 +5,23 @@
 {{- $total := len $repos -}}
 {{- $own := len (where $repos "fork" false) -}}
 {{- $forks := len (where $repos "fork" true) -}}
-{{- $rust := len (where $repos "language" "Rust") -}}
-{{- $ts := len (where $repos "language" "TypeScript") -}}
-{{- $py := len (where $repos "language" "Python") -}}
-{{- $other := sub $total (add $rust (add $ts $py)) -}}
+{{- /* “其他” = 不在具体语言列表里的仓库（包括没有主要语言的），
+       不再写死三种语言，喵~ */}}
+{{- $named := 0 -}}
+{{- range $g.languages }}{{ if ne .name "其他" }}{{ $named = add $named .count }}{{ end }}{{ end -}}
+{{- $other := sub $total $named -}}
 
 <div class="gh-page">
-    <section class="gh-hero" aria-label="GitHub 账号信息">
+    <nav class="gh-toc" aria-label="页面导航">
+        <a href="#overview">概况</a>
+        <a href="#contrib">热力图</a>
+        <a href="#langs">语言</a>
+        <a href="#activity">动态</a>
+        <a href="#repos">主要仓库</a>
+        <a href="#all-repos">全部仓库</a>
+    </nav>
+
+    <section class="gh-hero" id="overview" aria-label="GitHub 账号信息">
         <div class="gh-hero-top">
             <img class="gh-avatar" src="{{ "images/avatar.jpg" | relURL }}" alt="FLT18355 的头像" width="208" height="208">
             <div class="gh-hero-info">
@@ -51,7 +61,7 @@
         </dl>
     </section>
 
-    <section class="gh-panel gh-contrib" aria-labelledby="gh-contrib-title">
+    <section class="gh-panel gh-contrib" id="contrib" aria-labelledby="gh-contrib-title">
         <header class="gh-panel-head">
             <div>
                 <h2 id="gh-contrib-title">贡献热力图</h2>
@@ -101,30 +111,36 @@
     </section>
 
     <div class="gh-grid">
-        <section class="gh-panel" aria-labelledby="gh-langs-title">
+        <section class="gh-panel" id="langs" aria-labelledby="gh-langs-title">
             <header class="gh-panel-head">
                 <div>
                     <h2 id="gh-langs-title">语言分布</h2>
                     <p>按仓库主要语言统计</p>
                 </div>
             </header>
+            {{- /* 分母只算“有主要语言”的仓库，不然色条填不满，喵~
+                   29 个仓库里有 9 个没有主要语言 */}}
+            {{- $langTotal := 0 }}
+            {{- range $g.languages }}{{ $langTotal = add $langTotal .count }}{{ end }}
             <div class="lang-stack" role="img" aria-label="按仓库数量统计的语言分布">
                 {{- range $g.languages }}
-                <span class="lang-seg" style="width: {{ div (mul .count 100) $total }}%; background: {{ .color }};" title="{{ .name }}：{{ .count }} 个仓库"></span>
+                {{- $pct := div (mul (float .count) 100) (float $langTotal) }}
+                <span class="lang-seg" style="width: {{ printf "%.2f" $pct }}%; background: {{ .color }};" title="{{ .name }}：{{ .count }} 个仓库（{{ printf "%.0f" $pct }}%）"></span>
                 {{- end }}
             </div>
             <ul class="lang-legend">
                 {{- range $g.languages }}
+                {{- $pct := div (mul (float .count) 100) (float $langTotal) }}
                 <li>
                     <span class="lang-dot" style="background: {{ .color }};"></span>
                     <span class="lang-label">{{ .name }}</span>
-                    <span class="lang-num">{{ .count }} · {{ div (mul .count 100) $total }}%</span>
+                    <span class="lang-num">{{ .count }} · {{ printf "%.0f" $pct }}%</span>
                 </li>
                 {{- end }}
             </ul>
         </section>
 
-        <section class="gh-panel" aria-labelledby="gh-activity-title">
+        <section class="gh-panel" id="activity" aria-labelledby="gh-activity-title">
             <header class="gh-panel-head">
                 <div>
                     <h2 id="gh-activity-title">最近动态</h2>
@@ -178,21 +194,35 @@
         <div class="gh-section-head">
             <div>
                 <h2 id="gh-all-title">全部仓库</h2>
-                <p class="gh-count" data-repo-count>共 {{ $total }} 个仓库</p>
+                <p class="gh-count" data-repo-count aria-live="polite" aria-atomic="true">共 {{ $total }} 个仓库</p>
             </div>
         </div>
-        <div class="repo-filters" role="group" aria-label="筛选仓库" hidden>
-            <button class="repo-filter is-active" type="button" data-filter="all" aria-pressed="true">全部 <span>{{ $total }}</span></button>
-            <button class="repo-filter" type="button" data-filter="own" aria-pressed="false">原创 <span>{{ $own }}</span></button>
-            <button class="repo-filter" type="button" data-filter="fork" aria-pressed="false">Fork <span>{{ $forks }}</span></button>
-            <button class="repo-filter" type="button" data-filter="rust" aria-pressed="false">Rust <span>{{ $rust }}</span></button>
-            <button class="repo-filter" type="button" data-filter="typescript" aria-pressed="false">TypeScript <span>{{ $ts }}</span></button>
-            <button class="repo-filter" type="button" data-filter="python" aria-pressed="false">Python <span>{{ $py }}</span></button>
-            <button class="repo-filter" type="button" data-filter="other" aria-pressed="false">其他 <span>{{ $other }}</span></button>
+        <div class="repo-controls">
+            <label class="repo-search">
+                <span class="visually-hidden">搜索仓库名</span>
+                <input type="search" data-repo-search placeholder="搜索仓库名…" autocomplete="off" spellcheck="false">
+            </label>
+            <div class="repo-sort" role="group" aria-label="排序方式" hidden>
+                <button class="repo-filter repo-sort-btn is-active" type="button" data-sort="default" aria-pressed="true">默认</button>
+                <button class="repo-filter repo-sort-btn" type="button" data-sort="stars" aria-pressed="false">Star</button>
+                <button class="repo-filter repo-sort-btn" type="button" data-sort="updated" aria-pressed="false">最近更新</button>
+            </div>
+            <div class="repo-filters" role="group" aria-label="按类型筛选" hidden>
+                <button class="repo-filter is-active" type="button" data-filter="all" aria-pressed="true">全部 <span>{{ $total }}</span></button>
+                <button class="repo-filter" type="button" data-filter="own" aria-pressed="false">原创 <span>{{ $own }}</span></button>
+                <button class="repo-filter" type="button" data-filter="fork" aria-pressed="false">Fork <span>{{ $forks }}</span></button>
+                {{- /* 语言按钮跟 data 走，数据里加了新语言这里自动多一个，喵~ */}}
+                {{- range $g.languages }}
+                {{- if ne .name "其他" }}
+                <button class="repo-filter" type="button" data-filter="{{ lower .name }}" aria-pressed="false">{{ .name }} <span>{{ .count }}</span></button>
+                {{- end }}
+                {{- end }}
+                <button class="repo-filter" type="button" data-filter="other" aria-pressed="false">其他 <span>{{ $other }}</span></button>
+            </div>
         </div>
         <ul class="gh-repo-table">
             {{- range $repos }}
-            <li class="gh-repo-row" data-fork="{{ .fork }}" data-lang="{{ lower .language }}">
+            <li class="gh-repo-row" data-fork="{{ .fork }}" data-lang="{{ lower .language }}" data-name="{{ lower .name }}" data-stars="{{ .stars }}" data-updated="{{ .updated }}">
                 <div class="gh-repo-main">
                     <div class="gh-repo-title">
                         <a class="gh-repo-name" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
@@ -219,32 +249,74 @@
 (function () {
     var bar = document.querySelector(".repo-filters");
     if (!bar) return;
-    bar.hidden = false;
+
+    var search = document.querySelector("[data-repo-search]");
+    var sortBar = document.querySelector(".repo-sort");
+    var sortButtons = Array.prototype.slice.call(document.querySelectorAll(".repo-sort-btn"));
     var buttons = Array.prototype.slice.call(bar.querySelectorAll(".repo-filter"));
     var rows = Array.prototype.slice.call(document.querySelectorAll(".gh-repo-row"));
+    var list = document.querySelector(".gh-repo-table");
     var count = document.querySelector("[data-repo-count]");
     var empty = document.querySelector(".gh-empty");
 
-    function matches(row, filter) {
+    bar.hidden = false;
+    if (sortBar) sortBar.hidden = false;
+
+    /* 语言集合从按钮上收，data 里加语言就自动跟上，喵~ */
+    var known = buttons
+        .map(function (b) { return b.getAttribute("data-filter"); })
+        .filter(function (f) { return ["all", "own", "fork", "other"].indexOf(f) === -1; });
+
+    var state = { filter: "all", query: "", sort: "default" };
+    var original = rows.slice();
+
+    function matches(row) {
         var fork = row.getAttribute("data-fork") === "true";
-        var lang = row.getAttribute("data-lang");
-        if (filter === "all") return true;
-        if (filter === "own") return !fork;
-        if (filter === "fork") return fork;
-        if (filter === "rust" || filter === "typescript" || filter === "python") return lang === filter;
-        if (filter === "other") return ["rust", "typescript", "python"].indexOf(lang) === -1;
+        var lang = row.getAttribute("data-lang") || "";
+        var name = row.getAttribute("data-name") || "";
+        var f = state.filter;
+
+        if (f === "own" && fork) return false;
+        if (f === "fork" && !fork) return false;
+        if (f !== "all" && f !== "own" && f !== "fork") {
+            if (f === "other") {
+                if (known.indexOf(lang) !== -1) return false;
+            } else if (lang !== f) {
+                return false;
+            }
+        }
+        if (state.query && name.indexOf(state.query) === -1) return false;
         return true;
     }
 
-    function apply(filter) {
+    function sortRows() {
+        var sorted = original.slice();
+        if (state.sort === "stars") {
+            sorted.sort(function (a, b) {
+                return (+b.getAttribute("data-stars") || 0) - (+a.getAttribute("data-stars") || 0);
+            });
+        } else if (state.sort === "updated") {
+            sorted.sort(function (a, b) {
+                return (b.getAttribute("data-updated") || "").localeCompare(a.getAttribute("data-updated") || "");
+            });
+        }
+        sorted.forEach(function (row) { list.appendChild(row); });
+    }
+
+    function apply() {
         var shown = 0;
         rows.forEach(function (row) {
-            var ok = matches(row, filter);
+            var ok = matches(row);
             row.hidden = !ok;
             if (ok) shown++;
         });
         buttons.forEach(function (btn) {
-            var active = btn.getAttribute("data-filter") === filter;
+            var active = btn.getAttribute("data-filter") === state.filter;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        sortButtons.forEach(function (btn) {
+            var active = btn.getAttribute("data-sort") === state.sort;
             btn.classList.toggle("is-active", active);
             btn.setAttribute("aria-pressed", active ? "true" : "false");
         });
@@ -255,7 +327,60 @@
     bar.addEventListener("click", function (event) {
         var btn = event.target.closest ? event.target.closest(".repo-filter") : null;
         if (!btn) return;
-        apply(btn.getAttribute("data-filter"));
+        state.filter = btn.getAttribute("data-filter");
+        apply();
     });
+
+    if (sortBar) {
+        sortBar.addEventListener("click", function (event) {
+            var btn = event.target.closest ? event.target.closest(".repo-sort-btn") : null;
+            if (!btn) return;
+            state.sort = btn.getAttribute("data-sort");
+            sortRows();
+            apply();
+        });
+    }
+
+    if (search) {
+        search.addEventListener("input", function () {
+            state.query = search.value.trim().toLowerCase();
+            apply();
+        });
+    }
+})();
+</script>
+
+<script>
+(function () {
+    /* 锚点导航：当前区块高亮，喵~ */
+    var links = Array.prototype.slice.call(document.querySelectorAll(".gh-toc a"));
+    if (!links.length || !("IntersectionObserver" in window)) return;
+
+    var map = {};
+    links.forEach(function (a) {
+        var id = a.getAttribute("href").slice(1);
+        var el = document.getElementById(id);
+        if (el) map[id] = a;
+    });
+
+    function setCurrent(id) {
+        links.forEach(function (a) {
+            a.classList.remove("is-current");
+            a.removeAttribute("aria-current");
+        });
+        var a = map[id];
+        if (a) {
+            a.classList.add("is-current");
+            a.setAttribute("aria-current", "true");
+        }
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) setCurrent(entry.target.id);
+        });
+    }, { rootMargin: "-25% 0px -65% 0px" });
+
+    Object.keys(map).forEach(function (id) { observer.observe(document.getElementById(id)); });
 })();
 </script>
