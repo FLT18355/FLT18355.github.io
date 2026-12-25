@@ -32,11 +32,20 @@
             <span>© {{ now.Year }} FLT18355</span>
             <div class="footer-bottom-right">
                 <span>Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a> &amp; <a href="https://github.com/adityatelange/hugo-PaperMod/" target="_blank" rel="noopener noreferrer">PaperMod</a></span>
-                {{- with resources.Get "badge/opencode-works-with-c-dark-20.svg" }}
-                {{- /* 内联进来，颜色才能跟着 CSS 变量走喵~ */}}
-                <a class="footer-badge" href="https://opencode.ai" target="_blank" rel="noopener noreferrer">
+                {{- /* 徽章都内联进来，颜色才能跟着 CSS 变量走喵~
+                       新徽章记得把图形和文字写成同样的占位色值，换色规则才认得出来 */}}
+                {{- $badges := slice
+                    (dict "svg" "badge/opencode-works-with-c-dark-20.svg" "href" "https://opencode.ai" "name" "OpenCode")
+                    (dict "svg" "badge/pi-works-with-dark-20.svg" "href" "https://pi.dev" "name" "Pi")
+                -}}
+                {{- range $badges }}
+                {{- $href := .href }}
+                {{- $name := .name }}
+                {{- with resources.Get .svg }}
+                <a class="footer-badge" href="{{ $href }}" target="_blank" rel="noopener noreferrer" aria-label="Works with {{ $name }}">
                     {{- .Content | safeHTML }}
                 </a>
+                {{- end }}
                 {{- end }}
             </div>
         </div>

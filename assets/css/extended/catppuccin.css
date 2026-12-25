@@ -72,7 +72,7 @@
     --footer-height: 72px;
     --nav-width: 1080px;
 
-    /* 页脚 opencode 徽章，喵~ */
+    /* 页脚徽章：Works with ... 那两个小贴纸，喵~ */
     --badge-frame: var(--ctp-mauve);
     --badge-mark: var(--ctp-base);
     --badge-plate: var(--ctp-surface1);
