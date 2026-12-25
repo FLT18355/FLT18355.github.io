@@ -1,0 +1,90 @@
+# 手工维护的部分，喵~
+# scripts/sync-github.py 只改 data/github.yaml 里自动抓的字段，
+# 这个文件里的中文简介、「主要仓库」标记、语言颜色都会原样带过去。
+# 新仓库没写在这里也没关系，脚本会用 GitHub 上的介绍文字兜底。
+# 注意：只统计公开仓库，私有仓库不会出现在列表里。
+
+language_max = 5
+
+[profile]
+login = "FLT18355"
+name = "FLT"
+url = "https://github.com/FLT18355"
+summary = "主要使用 Rust 写终端工具，也维护一些 TypeScript、Python 和配置文件相关的项目。"
+focus = ["Rust", "终端界面", "命令行工具", "Catppuccin", "Neovim"]
+
+# 语言对应的颜色，统一走 Catppuccin；没列到的用默认色板轮着来
+[languages.colors]
+Rust = "#fab387"
+TypeScript = "#89b4fa"
+Python = "#f9e2af"
+Lua = "#94e2d5"
+HTML = "#f38ba8"
+Go = "#89dceb"
+Ruby = "#eba0ac"
+Just = "#cba6f7"
+CSS = "#74c7ec"
+"其他" = "#6c7086"
+
+# ---- 仓库的中文简介 ----
+# pinned = true 会出现在「主要仓库」，desc 留空就用 GitHub 上的原描述
+
+[repos."dsh-pet-inAndroid"]
+desc = "在 Android 上运行的桌面宠物工具。"
+pinned = true
+
+[repos."67"]
+desc = "双栏终端文件管理器，使用 Rust 与 ratatui 编写。"
+pinned = true
+
+[repos."tuios"]
+desc = "面向多 Agent 工作流的终端窗口管理器（Fork）。"
+
+[repos."nyako"]
+desc = "Catppuccin 风格的浏览器新标签页扩展。"
+pinned = true
+
+[repos."dotfiles"]
+desc = "个人终端与开发环境配置。"
+
+[repos."gitx-tui"]
+desc = "终端里的 GitHub 工作台，基于 ratatui 与 crossterm。"
+pinned = true
+
+[repos."gitx"]
+desc = "面向国内网络环境的 GitHub 加速下载与同步工具。"
+
+[repos."FLT18355.github.io"]
+desc = "GitHub Pages 个人主页源码。"
+
+[repos."homebrew-nekos"]
+desc = "个人 Homebrew tap。"
+
+[repos."nya"]
+desc = "终端工具箱，包含缓存、Bilibili、内容提取与音频处理。"
+pinned = true
+
+[repos."neko"]
+desc = "鼠标优先的本地终端音乐播放器。"
+pinned = true
+
+[repos."bili-tui-rs"]
+desc = "基于 Rust、ratatui 与 yt-dlp 的 Bilibili 音视频下载 TUI。"
+
+[repos."FLT18355"]
+desc = "GitHub 个人资料 README。"
+
+[repos."LXM"]
+desc = "本地音乐播放器与 Bilibili 音视频下载器。"
+
+[repos."Lumen"]
+desc = "SVG 渲染工作台与音乐播放器。"
+
+[repos."terminal"]
+desc = "终端相关配置与脚本。"
+
+[repos."My-Catppuccin-Userstyles"]
+desc = "个人收集与编写的 Catppuccin 用户样式。"
+
+[repos."mcskin"]
+desc = "Minecraft 皮肤包。"

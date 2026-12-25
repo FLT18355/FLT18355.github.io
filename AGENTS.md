@@ -97,6 +97,18 @@ hugo gen chromastyles --style=catppuccin-mocha > assets/css/extended/chroma-moch
 
 首页和 GitHub 页的统计、语言分布、贡献热力图都读 `data/*.yaml`，模板里用 `hugo.Data.github` 这类方式访问。改展示内容时先看 `data/` 里的字段，不要直接在模板里写死数值。
 
+GitHub 相关的数据是**抓下来的，不要手写**：
+
+```sh
+python3 scripts/sync-github.py   # 用本地 gh 的登录态抓一遍
+```
+
+- `data/github.yaml`、`data/contributions.yaml` 由脚本生成，星星数、更新时间、动态、贡献日历都在里面。
+- 中文简介、「主要仓库」标记、语言颜色写在 `data/manual/github.toml`，脚本会原样带过去。改介绍文字改这个文件。
+- 只统计公开仓库，私有仓库不会出现在列表里。
+- CI 在 `hugo --gc --minify` 之前会跑一次脚本（`.github/workflows/hugo.yml`），抓不到就沿用仓库里的旧数据，不会阻断部署。
+- 想让线上数据是最新的，本地改完数据文件要一并提交；否则部署时 CI 虽然会重新抓，但仓库里的快照还是旧的。
+
 ## 提交与协作
 
 - 提交信息用英文祈使句，和现有历史保持一致，例如 `Add Catppuccin introduction post`。
