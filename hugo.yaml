@@ -57,6 +57,10 @@ menu:
       name: 关于
       url: /about/
       weight: 30
+    - identifier: tools
+      name: 工具
+      url: /tools/
+      weight: 35
     - identifier: archives
       name: 归档
       url: /archives/

@@ -1,0 +1,31 @@
+# 在用工具清单：想加新工具就往 items 里加一条，页面自动多一张卡片，喵~
+updated: "2026-12-26"
+
+items:
+  - name: pi
+    category: Agent
+    summary: 终端里的 coding agent，核心只给 4 个工具，系统提示压到约 1000 token。
+    note: 主力
+    href: https://pi.dev
+    host: pi.dev
+
+  - name: opencode
+    category: Agent
+    summary: 开源编程 agent，换模型提供商不用改工作流。
+    note: 常用
+    href: https://opencode.ai
+    host: opencode.ai
+
+  - name: magpie
+    category: 模型
+    summary: 本地模型网关，把 DeepSeek、GLM、Qwen 和订阅账号统一成 pi 的一个 provider。
+    note: 模型路由
+    href: https://usemagpie.ai
+    host: usemagpie.ai
+
+  - name: lazygit
+    category: Git
+    summary: Git 的终端界面，暂存、提交、分支和 rebase 都不用背命令。
+    note: 日常
+    href: https://github.com/jesseduffield/lazygit
+    host: github.com

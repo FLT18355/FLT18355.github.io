@@ -24,6 +24,8 @@
 <body class="about-page" id="top">
 {{- else if and .IsPage .File (eq .File.ContentBaseName "now") }}
 <body class="now-page" id="top">
+{{- else if and .IsPage .File (eq .File.ContentBaseName "tools") }}
+<body class="tools-page" id="top">
 {{- else }}
 <body id="top">
 {{- end }}
