@@ -4163,7 +4163,7 @@ body.now-page .post-single {
 }
 
 /* ============================================================
-   工具页：一个工具一张卡片，细边框、没阴影，喵~
+   工具页：两列大卡片，顶上一根分类色细线，喵~
    ============================================================ */
 
 body.tools-page .main {
@@ -4210,42 +4210,80 @@ body.tools-page .post-single {
     color: var(--text-muted);
 }
 
-.tools-content > p:first-of-type {
-    margin-top: 1.9rem;
-    font-size: 1rem;
-    line-height: 1.9;
-    color: var(--ctp-subtext1);
-}
-
 .tools-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
-    gap: 1rem;
-    margin: 2rem 0 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin: 2.2rem 0 0;
     padding: 0;
     list-style: none;
 }
 
 .tool-card {
     display: flex;
+    --tool-accent: var(--ctp-mauve);
+    animation: tool-rise 420ms var(--ease-out) both;
+}
+
+.tool-card[data-accent="lavender"] {
+    --tool-accent: var(--ctp-lavender);
+}
+
+.tool-card[data-accent="peach"] {
+    --tool-accent: var(--ctp-peach);
+}
+
+.tool-card[data-accent="teal"] {
+    --tool-accent: var(--ctp-teal);
+}
+
+/* 卡片一张张冒出来，错开一点点，喵~ */
+.tool-card:nth-child(1) { animation-delay: 40ms; }
+.tool-card:nth-child(2) { animation-delay: 90ms; }
+.tool-card:nth-child(3) { animation-delay: 140ms; }
+.tool-card:nth-child(4) { animation-delay: 190ms; }
+
+@keyframes tool-rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 .tool-card-link {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 0.75rem;
     width: 100%;
-    padding: 1.3rem 1.4rem;
+    padding: 1.55rem 1.6rem 1.35rem;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 14px;
     background: var(--entry);
+    overflow: hidden;
     transition: border-color var(--dur) var(--ease-out),
-        background var(--dur) var(--ease-out);
+        background var(--dur) var(--ease-out),
+        transform var(--dur) var(--ease-out);
+}
+
+/* 顶上一根分类色细线：装饰用的，不承担信息 */
+.tool-card-link::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--tool-accent);
 }
 
 .tool-card-link:hover {
-    border-color: color-mix(in srgb, var(--ctp-mauve) 60%, var(--border));
-    background: color-mix(in srgb, var(--ctp-mauve) 4%, var(--entry));
+    border-color: color-mix(in srgb, var(--tool-accent) 55%, var(--border));
+    background: color-mix(in srgb, var(--tool-accent) 5%, var(--entry));
+    transform: translateY(-3px);
 }
 
 .tool-card-top {
@@ -4267,21 +4305,22 @@ body.tools-page .post-single {
     border-radius: 999px;
     font-size: 11px;
     letter-spacing: 0.02em;
-    color: var(--ctp-mauve);
+    color: var(--text-muted);
 }
 
 .tool-card-name {
-    font-family: var(--font-mono);
-    font-size: 1.25rem;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.012em;
     color: var(--primary);
 }
 
 .tool-card-desc {
     flex: 1;
-    font-size: 0.92rem;
-    line-height: 1.75;
+    font-size: 0.94rem;
+    line-height: 1.8;
     color: var(--ctp-subtext1);
     text-wrap: pretty;
 }
@@ -4291,8 +4330,8 @@ body.tools-page .post-single {
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    margin-top: 0.3rem;
-    padding-top: 0.85rem;
+    margin-top: 0.4rem;
+    padding-top: 0.95rem;
     border-top: 1px solid var(--border);
     font-family: var(--font-mono);
     font-size: 12px;
@@ -4307,6 +4346,36 @@ body.tools-page .post-single {
 .tool-card-link:hover .tool-card-arrow {
     transform: translate(2px, -2px);
     color: var(--ctp-mauve);
+}
+
+@media screen and (max-width: 720px) {
+    .tools-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.85rem;
+    }
+
+    .tool-card-link {
+        padding: 1.3rem 1.35rem 1.15rem;
+    }
+
+    .tool-card-name {
+        font-size: 1.35rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tool-card {
+        animation: none;
+    }
+
+    .tool-card-link {
+        transition: border-color var(--dur) var(--ease-out),
+            background var(--dur) var(--ease-out);
+    }
+
+    .tool-card-link:hover {
+        transform: none;
+    }
 }
 
 /* 表格直接用全局 markdown 渲染，别在这里另起一套喵~

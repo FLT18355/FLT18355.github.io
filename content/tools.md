@@ -9,5 +9,3 @@ ShowReadingTime: false
 ShowShareButtons: false
 ShowToc: false
 ---
-
-数据都在 `data/tools.yaml`，加新工具往里面写一条，页面自己会长出一张卡片喵~

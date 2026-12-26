@@ -1,6 +1,12 @@
 {{- define "main" }}
 {{- /* 工具页：读 data/tools.yaml，一个工具一张卡片，喵~ */}}
 {{- $tools := hugo.Data.tools }}
+{{- $cats := slice }}
+{{- $keys := slice }}
+{{- range $tools.items }}{{ $keys = $keys | append .category }}{{ end }}
+{{- range ($keys | uniq) }}
+    {{- $cats = $cats | append (printf "%s %d" . (len (where $tools.items "category" .))) }}
+{{- end }}
 <article class="post-single tools-page">
     <header class="tools-hero">
         <p class="hero-eyebrow">Tools · {{ now.Year }}</p>
@@ -8,7 +14,7 @@
         {{- with .Description }}
         <p class="tools-lead">{{ . }}</p>
         {{- end }}
-        <p class="tools-updated">更新于 {{ $tools.updated }} · 共 {{ len $tools.items }} 个</p>
+        <p class="tools-updated">{{ len $tools.items }} 个工具 · {{ delimit $cats " · " }} · 更新于 {{ $tools.updated }}</p>
     </header>
 
     {{- if .Content }}
@@ -19,7 +25,7 @@
 
     <ul class="tools-grid">
         {{- range $tools.items }}
-        <li class="tool-card">
+        <li class="tool-card" data-accent="{{ .accent }}">
             <a class="tool-card-link" href="{{ .href }}" target="_blank" rel="noopener noreferrer">
                 <span class="tool-card-top">
                     <span class="tool-card-category">{{ .category }}</span>

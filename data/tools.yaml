@@ -1,9 +1,11 @@
 # 在用工具清单：想加新工具就往 items 里加一条，页面自动多一张卡片，喵~
+# accent 决定卡片顶部那条线的颜色：mauve / lavender / peach / teal
 updated: "2026-12-26"
 
 items:
   - name: pi
     category: Agent
+    accent: mauve
     summary: 终端里的 coding agent，核心只给 4 个工具，系统提示压到约 1000 token。
     note: 主力
     href: https://pi.dev
@@ -11,6 +13,7 @@ items:
 
   - name: opencode
     category: Agent
+    accent: lavender
     summary: 开源编程 agent，换模型提供商不用改工作流。
     note: 常用
     href: https://opencode.ai
@@ -18,6 +21,7 @@ items:
 
   - name: magpie
     category: 模型
+    accent: peach
     summary: 本地模型网关，把 DeepSeek、GLM、Qwen 和订阅账号统一成 pi 的一个 provider。
     note: 模型路由
     href: https://usemagpie.ai
@@ -25,6 +29,7 @@ items:
 
   - name: lazygit
     category: Git
+    accent: teal
     summary: Git 的终端界面，暂存、提交、分支和 rebase 都不用背命令。
     note: 日常
     href: https://github.com/jesseduffield/lazygit
