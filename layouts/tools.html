@@ -23,6 +23,14 @@
     </div>
     {{- end }}
 
+    <div class="tools-controls">
+        <label class="tools-search">
+            <span class="visually-hidden">搜索工具</span>
+            <input type="search" data-tool-search placeholder="搜索工具名、分类或描述…" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="tools-count" data-tool-count aria-live="polite" aria-atomic="true">共 {{ len $tools.items }} 个工具</p>
+    </div>
+
     <ul class="tools-grid">
         {{- range $i, $t := $tools.items }}
         <li class="tool-card" data-accent="{{ $t.accent }}" style="--i: {{ $i }}">
@@ -42,5 +50,52 @@
         </li>
         {{- end }}
     </ul>
+    <p class="tools-empty" hidden>没有找到符合条件的工具。</p>
 </article>
+
+<script>
+(function () {
+    var input = document.querySelector("[data-tool-search]");
+    if (!input) return;
+
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".tool-card"));
+    var count = document.querySelector("[data-tool-count]");
+    var empty = document.querySelector(".tools-empty");
+    var total = cards.length;
+
+    /* 把卡片上的字全拼一遍，以后加字段不用改这里，喵~ */
+    var haystack = cards.map(function (card) {
+        return (card.textContent || "").toLowerCase();
+    });
+
+    function apply() {
+        var q = input.value.trim().toLowerCase();
+        var shown = 0;
+
+        cards.forEach(function (card, i) {
+            var hit = !q || haystack[i].indexOf(q) !== -1;
+            card.hidden = !hit;
+            if (hit) shown++;
+        });
+
+        if (count) {
+            count.textContent = q ? "找到 " + shown + " 个" : "共 " + total + " 个工具";
+        }
+        if (empty) {
+            empty.hidden = !(q && shown === 0);
+        }
+    }
+
+    input.addEventListener("input", apply);
+
+    /* "/" 已经被全站搜索占了，这里只留 Esc 清空，喵~ */
+    input.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            input.value = "";
+            apply();
+            input.blur();
+        }
+    });
+})();
+</script>
 {{- end }}{{/* end main */}}
