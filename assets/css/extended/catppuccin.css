@@ -2661,7 +2661,7 @@ a {
 
 .contrib-figures {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1rem;
     margin: 0 0 1.1rem;
     padding: 0.85rem 0;
@@ -2685,7 +2685,49 @@ a {
     font-variant-numeric: tabular-nums;
 }
 
+/* 热力图外面套一层：左边固定星期，右边可横向滚，喵~ */
+.heat-body {
+    display: flex;
+    gap: 6px;
+}
+
+.heat-days {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: 4px;
+    /* 让出上面月份行的高度（12 + 4）再加 grid 自己的 2px 内边距 */
+    padding-top: 18px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    line-height: 11px;
+    color: var(--text-muted);
+}
+
+.heat-days span {
+    height: 11px;
+}
+
+.heat-months {
+    display: flex;
+    width: max-content;
+    height: 12px;
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    line-height: 12px;
+    color: var(--text-muted);
+}
+
+/* 每格 11px 加 4px 间距，月份字溢出到右边空白处正好 */
+.heat-months span {
+    flex: 0 0 15px;
+    white-space: nowrap;
+}
+
 .heat-scroll {
+    flex: 1;
+    min-width: 0;
     overflow-x: auto;
     padding-bottom: 0.25rem;
     scrollbar-width: thin;
@@ -2737,6 +2779,98 @@ a {
 .heat-legend .heat-day {
     width: 10px;
     height: 10px;
+}
+
+/* ---------- 一周节奏 ---------- */
+
+.rhythm {
+    margin-top: 1.7rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border);
+}
+
+.rhythm-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.9rem;
+    margin-bottom: 1.15rem;
+}
+
+.rhythm-head h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.rhythm-head p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+.rhythm-bars {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.6rem;
+    align-items: stretch;
+    height: 108px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rhythm-bars li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    height: 100%;
+    min-width: 0;
+}
+
+.rhythm-track {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+}
+
+.rhythm-bar {
+    width: 100%;
+    max-width: 30px;
+    margin: 0 auto;
+    min-height: 4px;
+    border-radius: 5px 5px 3px 3px;
+    background: color-mix(in srgb, var(--ctp-mauve) 30%, transparent);
+    transition: filter var(--dur-fast) var(--ease-out),
+        background-color var(--dur-fast) var(--ease-out);
+}
+
+.rhythm-bar[data-heat="2"] {
+    background: color-mix(in srgb, var(--ctp-mauve) 56%, transparent);
+}
+
+.rhythm-bar[data-heat="3"] {
+    background: color-mix(in srgb, var(--ctp-mauve) 80%, transparent);
+}
+
+.rhythm-bar[data-heat="4"] {
+    background: var(--ctp-mauve);
+}
+
+.rhythm-bars li:hover .rhythm-bar {
+    filter: brightness(1.18);
+}
+
+.rhythm-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--text-muted);
 }
 
 .gh-grid {
@@ -3061,15 +3195,36 @@ a {
 }
 
 .gh-toc a {
+    position: relative;
+    padding: 0.2rem 0;
     font-size: 13px;
     color: var(--ctp-subtext0);
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
+.gh-toc a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 1.5px;
+    background: var(--ctp-mauve);
+    border-radius: 1px;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur) var(--ease-out);
+}
+
 .gh-toc a:hover,
 .gh-toc a.is-current {
     color: var(--ctp-mauve);
+}
+
+.gh-toc a:hover::after,
+.gh-toc a.is-current::after {
+    transform: scaleX(1);
 }
 
 /* 仓库搜索 + 排序 + 筛选：搜索和排序一行，筛选另起一行，喵~ */
@@ -5430,6 +5585,20 @@ body.colors-page .post-single {
 }
 
 @media screen and (max-width: 760px) {
+    .contrib-figures {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.85rem;
+    }
+
+    .rhythm-bars {
+        height: 88px;
+        gap: 0.4rem;
+    }
+
+    .rhythm-label {
+        font-size: 10.5px;
+    }
+
     .gh-stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0;
