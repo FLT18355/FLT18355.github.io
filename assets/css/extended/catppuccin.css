@@ -36,9 +36,12 @@
     --theme: var(--ctp-base);
     --entry: var(--ctp-mantle);
     --primary: var(--ctp-text);
-    --secondary: var(--ctp-subtext0);
+    /* 浅色下 subtext0 只有 4.37:1，导航和日期这类次要文字得往上提一档喵~ */
+    --secondary: var(--ctp-subtext1);
     --tertiary: var(--ctp-surface1);
     --content: var(--ctp-subtext1);
+    /* 小字号灰字统一走这个：浅色 subtext1 5.53:1，深色 overlay2 5.81:1 */
+    --text-muted: var(--ctp-subtext1);
     --border: var(--ctp-surface1);
     --code-block-bg: #1e1e2e; /* 两种模式下代码块都保持 Mocha */
     --code-bg: var(--ctp-surface0);
@@ -59,7 +62,8 @@
 
     /* 交互色 */
     --link: var(--ctp-mauve);
-    --link-hover: var(--ctp-pink);
+    /* 浅色的 pink #ea76cb 只有 2.34:1，悬停后基本糊了，换深一档的紫喵~ */
+    --link-hover: #7629dd;
     --accent-soft: rgba(136, 57, 239, 0.09);
     --btn-bg: var(--ctp-mauve);
     --btn-bg-hover: #7629dd;
@@ -125,6 +129,7 @@
     --secondary: var(--ctp-subtext0);
     --tertiary: var(--ctp-surface1);
     --content: var(--ctp-subtext1);
+    --text-muted: var(--ctp-overlay2);
     --border: var(--ctp-surface0);
     --code-bg: var(--ctp-surface0);
 
@@ -273,9 +278,14 @@ a {
 }
 
 .menu a {
-    font-size: 14.5px;
+    font-size: 16px;
     color: var(--secondary);
     transition: color 0.2s ease;
+}
+
+/* 主题切换图标是 2px 描边，外链箭头也统一成 2px，省得粗细不一样喵~ */
+.menu a svg {
+    stroke-width: 2;
 }
 
 .menu a:hover {
@@ -658,7 +668,7 @@ a {
     margin-top: 0.7rem;
     font-size: 12.5px;
     line-height: 1.6;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 /* 首页近况条 */
@@ -676,7 +686,7 @@ a {
 .home-facts dt {
     margin-bottom: 0.3rem;
     font-size: 12.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .home-facts dd {
@@ -757,7 +767,7 @@ a {
 .post-row time {
     padding-top: 0.35rem;
     font-size: 13px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
     font-variant-numeric: tabular-nums;
     transition: color var(--dur) var(--ease-out);
 }
@@ -800,7 +810,7 @@ a {
 .post-row .post-row-tags {
     margin-top: 0.5rem;
     font-size: 12.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 /* 首页结尾 */
@@ -921,13 +931,13 @@ a {
 
 .post-meta,
 .breadcrumbs {
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
     font-size: 13px;
 }
 
 .post-meta a,
 .breadcrumbs a {
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
     text-decoration-color: transparent;
 }
 
@@ -1190,7 +1200,7 @@ a {
     margin-top: 0.6rem;
     font-size: 13px;
     line-height: 1.7;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
     text-align: center;
 }
 
@@ -1467,7 +1477,7 @@ a {
     font-weight: 400;
     letter-spacing: 0;
     text-transform: none;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .paginav a:hover span:not(.title) {
@@ -1519,7 +1529,7 @@ a {
 .post-entry .entry-footer {
     margin-top: 0.6rem;
     font-size: 13px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .pagination {
@@ -1572,11 +1582,11 @@ a {
     margin: 0.2rem 0;
     font-size: 13px;
     font-weight: 500;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .archive-month-header a {
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .archive-entry {
@@ -1604,7 +1614,7 @@ a {
 .archive-meta,
 .archive-count {
     font-size: 12.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 /* ============================================================
@@ -1812,7 +1822,7 @@ a {
 .search-status {
     margin: 1rem 0 0;
     font-size: 12.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .search-status:empty {
@@ -1921,7 +1931,7 @@ a {
     }
 
     .menu a {
-        font-size: 14px;
+        font-size: 15px;
     }
 
     .archive-month {
@@ -1968,7 +1978,7 @@ a {
     margin: 0 0 0.7rem;
     font-size: 12.5px;
     letter-spacing: 0.02em;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
     font-variant-numeric: tabular-nums;
 }
 
@@ -1993,7 +2003,7 @@ a {
 .github-preview-stats dt {
     margin-bottom: 0.15rem;
     font-size: 12.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .github-preview-stats dd {
@@ -2045,7 +2055,7 @@ a {
 .repo-mini-meta {
     flex-shrink: 0;
     font-size: 12.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
     font-variant-numeric: tabular-nums;
 }
 
@@ -2070,7 +2080,7 @@ a {
     font-size: 12.5px;
     font-weight: 500;
     letter-spacing: 0;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .stack-group ul {
@@ -2284,7 +2294,7 @@ a {
 .gh-joined {
     margin: 0.8rem 0 0;
     font-size: 12.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .gh-stats {
@@ -2311,7 +2321,7 @@ a {
     margin-bottom: 0.35rem;
     font-size: 12px;
     letter-spacing: 0;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .gh-stat dd {
@@ -2360,7 +2370,7 @@ a {
     margin: 0.25rem 0 0;
     font-size: 12.5px;
     line-height: 1.6;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .gh-contrib {
@@ -2381,7 +2391,7 @@ a {
 .contrib-figures dt {
     margin-bottom: 0.15rem;
     font-size: 12px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .contrib-figures dd {
@@ -2434,7 +2444,7 @@ a {
     gap: 0.5rem 1rem;
     margin-top: 0.85rem;
     font-size: 12px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .heat-legend {
@@ -2514,7 +2524,7 @@ a {
 
 .lang-legend .lang-num {
     font-size: 12px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
     font-variant-numeric: tabular-nums;
 }
 
@@ -2568,7 +2578,7 @@ a {
     display: block;
     margin-bottom: 0.1rem;
     font-size: 11.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
     font-variant-numeric: tabular-nums;
 }
 
@@ -2611,7 +2621,7 @@ a {
 .gh-section-head p {
     margin: 0.25rem 0 0;
     font-size: 13px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .repo-card-grid {
@@ -2667,7 +2677,7 @@ a {
     align-items: center;
     gap: 0.4rem;
     font-size: 12.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .repo-card-desc {
@@ -2685,7 +2695,7 @@ a {
     gap: 0.35rem 0.9rem;
     margin-top: 0.2rem;
     font-size: 12.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
     font-variant-numeric: tabular-nums;
 }
 
@@ -2813,7 +2823,7 @@ a {
 
 .repo-filter span {
     font-size: 11.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
     font-variant-numeric: tabular-nums;
 }
 
@@ -2896,7 +2906,7 @@ a {
     padding: 0 0.35rem;
     font-size: 10.5px;
     line-height: 1.6;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
     border: 1px solid var(--border);
     border-radius: 4px;
 }
@@ -2914,7 +2924,7 @@ a {
     align-items: center;
     gap: 0.25rem 0.85rem;
     font-size: 12.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
@@ -2929,7 +2939,7 @@ a {
 .gh-empty {
     margin: 1rem 0 0;
     font-size: 13.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 /* ============================================================
@@ -3002,7 +3012,7 @@ footer.footer {
     font-family: var(--font-sans);
     font-size: 12.5px;
     font-weight: 500;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .footer-col a {
@@ -3594,7 +3604,7 @@ body.article-page .post-footer {
 .list-empty {
     margin: 2.5rem 0;
     font-size: 14.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 /* 分页：小圆角胶囊，跟标签页的按钮一个语言 */
@@ -3735,7 +3745,7 @@ body.article-page .post-footer {
     margin: 0 0 0.85rem;
     font-size: 12.5px;
     letter-spacing: 0.02em;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .toolchain-item {
@@ -4014,7 +4024,7 @@ body.about-page .post-single {
     margin-top: 0.6rem;
     font-size: 12px;
     line-height: 1.6;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 /* 概况条，和首页近况条同一套语法 */
@@ -4030,7 +4040,7 @@ body.about-page .post-single {
 .about-facts dt {
     margin-bottom: 0.3rem;
     font-size: 12.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .about-facts dd {
@@ -4134,7 +4144,7 @@ body.now-page .post-single {
 .now-board-item dt {
     font-size: 12.5px;
     letter-spacing: 0.02em;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .now-board-item dd {
@@ -4389,7 +4399,7 @@ body.now-page .post-single {
 .section-note {
     flex-shrink: 0;
     font-size: 12.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
     font-variant-numeric: tabular-nums;
 }
 
@@ -4416,7 +4426,7 @@ body.now-page .post-single {
 .now-list dt {
     padding-top: 0.15rem;
     font-size: 12.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 .now-list dd {
@@ -4449,7 +4459,7 @@ body.now-page .post-single {
 .home-activity time {
     padding-top: 0.1rem;
     font-size: 12.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
     font-variant-numeric: tabular-nums;
 }
 
@@ -4496,7 +4506,7 @@ body.now-page .post-single {
 
 .home-tags .tag-count {
     font-size: 11.5px;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
     font-variant-numeric: tabular-nums;
 }
 
@@ -5022,7 +5032,7 @@ details.toc a:focus-visible {
     margin-top: 0.6rem;
     font-size: 13px;
     line-height: 1.7;
-    color: var(--ctp-overlay2);
+    color: var(--text-muted);
 }
 
 /* 草稿标记，别让它跟标题抢戏喵~ */
