@@ -219,6 +219,8 @@ a {
     z-index: 50;
     background: var(--header-bg);
     border-bottom: 1px solid var(--border);
+    /* 底部两角圆一下，看着像一张横条，喵~ */
+    border-radius: 0 0 16px 16px;
     transition: border-color var(--dur) var(--ease-out);
 }
 
@@ -231,6 +233,7 @@ a {
 }
 
 .header-nav {
+    position: relative;
     max-width: calc(var(--nav-width) + var(--gap) * 2);
 }
 
@@ -274,7 +277,14 @@ a {
 }
 
 .menu {
+    /* 导航文字在顶栏里居中，喵~ */
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 100%;
+    align-items: center;
     gap: 1.6rem;
+    transform: translateX(-50%);
 }
 
 .menu a {
@@ -303,6 +313,167 @@ a {
 
 .lang-menu a {
     font-size: 14px;
+}
+
+/* ============================================================
+   顶栏搜索框：桌面直接显示，窄屏收成一个小按钮，喵~
+   ============================================================ */
+
+.header-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+.search-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--secondary);
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.search-toggle:hover {
+    color: var(--ctp-mauve);
+    background: var(--accent-soft);
+}
+
+.search-panel {
+    position: relative;
+}
+
+.search-panel input {
+    width: 210px;
+    padding: 0.4rem 0.75rem;
+    font-size: 13.5px;
+    color: var(--primary);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.2s ease;
+}
+
+.search-panel input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-panel input:focus {
+    border-color: var(--ctp-mauve);
+}
+
+.search-results {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 320px;
+    max-height: 340px;
+    overflow: auto;
+    margin: 0;
+    padding: 0.35rem;
+    list-style: none;
+    background: var(--header-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    z-index: 60;
+}
+
+.search-results[hidden] {
+    display: none;
+}
+
+.search-results li {
+    border-radius: 8px;
+}
+
+.search-results a {
+    display: block;
+    padding: 0.55rem 0.65rem;
+    border-radius: 8px;
+}
+
+.search-results li[aria-selected="true"] a,
+.search-results a:hover {
+    background: var(--accent-soft);
+}
+
+.search-results .sr-title {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--primary);
+}
+
+.search-results .sr-snippet {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.search-results mark {
+    background: none;
+    color: var(--ctp-mauve);
+    font-weight: 600;
+}
+
+.search-status {
+    margin: 0;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.search-status[hidden] {
+    display: none;
+}
+
+@media screen and (max-width: 860px) {
+    .menu {
+        position: static;
+        height: auto;
+        margin-left: auto;
+        transform: none;
+    }
+
+    .search-toggle {
+        display: inline-flex;
+    }
+
+    .search-panel {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        width: min(90vw, 340px);
+        padding: 0.7rem;
+        background: var(--header-bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+    }
+
+    .header-search.is-open .search-panel {
+        display: block;
+    }
+
+    .search-panel input {
+        width: 100%;
+    }
+
+    .search-results {
+        position: static;
+        width: auto;
+        margin-top: 0.6rem;
+        border: 0;
+        padding: 0;
+    }
 }
 
 /* ============================================================
@@ -1675,159 +1846,6 @@ a {
     transform: translateY(0);
 }
 
-/* ============================================================
-   搜索页
-   ============================================================ */
-
-.search-page {
-    margin-top: 0.5rem;
-}
-
-.search-hero {
-    padding-bottom: clamp(1.5rem, 3vw, 2.1rem);
-    border-bottom: 1px solid var(--border);
-}
-
-.search-title {
-    margin: 0.35rem 0 0;
-    font-family: var(--font-serif);
-    font-size: clamp(2rem, 4.2vw, 2.7rem);
-    font-weight: 600;
-    line-height: 1.18;
-    letter-spacing: -0.015em;
-    color: var(--primary);
-}
-
-.search-lead {
-    max-width: 30rem;
-    margin: 0.75rem 0 0;
-    font-size: 1rem;
-    line-height: 1.85;
-    color: var(--ctp-subtext1);
-    text-wrap: pretty;
-}
-
-.search-page .searchbox {
-    position: relative;
-    margin-top: 1.6rem;
-}
-
-/* 输入框左边放一个小放大镜，纯图形不带 emoji，喵~ */
-.search-page .searchbox::before {
-    content: "";
-    position: absolute;
-    top: 1.15rem;
-    left: 1.05rem;
-    width: 15px;
-    height: 15px;
-    background-color: var(--ctp-overlay1);
-    -webkit-mask: var(--icon-search) center / contain no-repeat;
-    mask: var(--icon-search) center / contain no-repeat;
-    pointer-events: none;
-    transition: background-color 0.2s ease;
-}
-
-.search-page .searchbox:focus-within::before {
-    background-color: var(--ctp-mauve);
-}
-
-.searchbox input {
-    width: 100%;
-    padding: 0.85rem 1rem 0.85rem 2.7rem;
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--primary);
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.searchbox input::placeholder {
-    color: var(--ctp-overlay1);
-}
-
-.searchbox input:focus {
-    border-color: var(--ctp-mauve);
-    background: var(--accent-soft);
-    box-shadow: none;
-    outline: none;
-}
-
-.searchResults {
-    gap: 0;
-    margin: 1.25rem 0 0;
-}
-
-.searchResults li {
-    padding: 0.95rem 0.2rem 0.95rem 0;
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--primary);
-    background: transparent;
-    border: 0;
-    border-bottom: 1px solid var(--border);
-    border-radius: 0;
-    transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.searchResults li:first-child {
-    border-top: 1px solid var(--border);
-}
-
-.searchResults li:hover,
-.searchResults li:focus-within {
-    color: var(--ctp-mauve);
-    background: transparent;
-    border-color: var(--ctp-mauve);
-    transform: none;
-}
-
-.searchResults li svg {
-    width: 16px;
-    height: 16px;
-    color: var(--ctp-overlay0);
-    transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.searchResults li:hover svg,
-.searchResults li:focus-within svg {
-    color: var(--ctp-mauve);
-    transform: translateX(2px);
-}
-
-/* 空状态提示与结果计数，喵~ */
-.search-hint {
-    margin: 1.4rem 0 0;
-    font-size: 13.5px;
-    line-height: 1.9;
-    color: var(--ctp-overlay1);
-}
-
-.search-hint[hidden] {
-    display: none;
-}
-
-.search-hint kbd {
-    padding: 0.05rem 0.35rem;
-    font-family: var(--font-mono);
-    font-size: 0.85em;
-    color: var(--ctp-subtext1);
-    background: var(--ctp-surface0);
-    border: 1px solid var(--border);
-    border-bottom-width: 2px;
-    border-radius: 5px;
-}
-
-.search-status {
-    margin: 1rem 0 0;
-    font-size: 12.5px;
-    color: var(--text-muted);
-}
-
-.search-status:empty {
-    display: none;
-}
 
 /* ============================================================
    页脚与回到顶部
@@ -4277,6 +4295,11 @@ body.tools-page .post-single {
     animation: tool-rise 420ms var(--ease-out) both;
 }
 
+/* hidden 得自己声明，不然 display:flex 会把它压回去，喵~ */
+.tool-card[hidden] {
+    display: none;
+}
+
 .tool-card[data-accent="lavender"] {
     --tool-accent: var(--ctp-lavender);
 }
@@ -5276,14 +5299,6 @@ details.toc a:focus-visible {
     overflow-x: auto;
     overflow-y: hidden;
     padding-bottom: 0.2rem;
-}
-
-/* 搜索结果关键词高亮 */
-.searchResults mark {
-    padding: 0 1px;
-    color: var(--ctp-mauve);
-    background: color-mix(in srgb, var(--ctp-mauve) 16%, transparent);
-    border-radius: 2px;
 }
 
 /* ============================================================

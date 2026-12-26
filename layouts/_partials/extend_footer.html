@@ -11,7 +11,7 @@
                     <a href="{{ "posts/" | relURL }}">文章</a>
                     <a href="{{ "now/" | relURL }}">现在</a>
                     <a href="{{ "archives/" | relURL }}">归档</a>
-                    <a href="{{ "search/" | relURL }}">搜索</a>
+                    <a href="{{ "tools/" | relURL }}">工具</a>
                 </div>
                 <div class="footer-col">
                     <h3>链接</h3>
@@ -66,19 +66,16 @@
 
 <script>
 (function () {
-    /* 搜索快捷键：Ctrl+K 或 / 唤起搜索，喵~ */
-    var searchURL = "{{ "search/" | relURL }}";
-
+    /* 搜索快捷键：Ctrl+K 或 / 唤起顶栏搜索框，喵~ */
     function focusSearch() {
-        var input = document.getElementById("searchInput");
-        if (!input || input.disabled) return false;
+        if (typeof window.focusHeaderSearch === "function") {
+            window.focusHeaderSearch();
+            return true;
+        }
+        var input = document.getElementById("headerSearchInput");
+        if (!input) return false;
         input.focus();
         return true;
-    }
-
-    function jumpToSearch() {
-        if (focusSearch()) return;
-        location.href = searchURL + "#search";
     }
 
     document.addEventListener("keydown", function (event) {
@@ -87,98 +84,15 @@
 
         if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
             event.preventDefault();
-            jumpToSearch();
+            focusSearch();
             return;
         }
 
         if (event.key === "/" && !typing) {
             event.preventDefault();
-            jumpToSearch();
+            focusSearch();
         }
     });
-
-    if (location.hash === "#search") {
-        var tries = 40;
-        (function retry() {
-            if (focusSearch()) return;
-            if (--tries > 0) setTimeout(retry, 100);
-        })();
-    }
-
-    /* 搜索结果里的关键词高亮 */
-    var input = document.getElementById("searchInput");
-    var list = document.getElementById("searchResults");
-
-    if (input && list) {
-        var busy = false;
-
-        function highlight(node, terms) {
-            var text = node.nodeValue || "";
-            var lower = text.toLowerCase();
-            var ranges = [];
-
-            terms.forEach(function (term) {
-                var at = lower.indexOf(term.toLowerCase());
-                while (at !== -1) {
-                    ranges.push([at, at + term.length]);
-                    at = lower.indexOf(term.toLowerCase(), at + term.length);
-                }
-            });
-
-            if (!ranges.length) return;
-
-            ranges.sort(function (a, b) { return a[0] - b[0]; });
-            var merged = [];
-            ranges.forEach(function (range) {
-                var last = merged[merged.length - 1];
-                if (last && range[0] <= last[1]) {
-                    last[1] = Math.max(last[1], range[1]);
-                } else {
-                    merged.push([range[0], range[1]]);
-                }
-            });
-
-            var fragment = document.createDocumentFragment();
-            var pos = 0;
-
-            merged.forEach(function (range) {
-                if (range[0] > pos) fragment.appendChild(document.createTextNode(text.slice(pos, range[0])));
-                var mark = document.createElement("mark");
-                mark.textContent = text.slice(range[0], range[1]);
-                fragment.appendChild(mark);
-                pos = range[1];
-            });
-
-            if (pos < text.length) fragment.appendChild(document.createTextNode(text.slice(pos)));
-            node.parentNode.replaceChild(fragment, node);
-        }
-
-        function paint() {
-            var query = input.value.trim();
-            if (!query) return;
-            var terms = query.split(/\s+/).filter(Boolean);
-            var nodes = [];
-
-            Array.prototype.forEach.call(list.children, function (item) {
-                Array.prototype.forEach.call(item.childNodes, function (node) {
-                    if (node.nodeType === 3) nodes.push(node);
-                });
-            });
-
-            nodes.forEach(function (node) { highlight(node, terms); });
-        }
-
-        var observer = new MutationObserver(function () {
-            if (busy) return;
-            busy = true;
-            observer.disconnect();
-            paint();
-            observer.observe(list, { childList: true });
-            busy = false;
-        });
-
-        observer.observe(list, { childList: true });
-    }
 })();
 </script>
 

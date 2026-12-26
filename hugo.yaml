@@ -65,10 +65,6 @@ menu:
       name: 归档
       url: /archives/
       weight: 40
-    - identifier: search
-      name: 搜索
-      url: /search/
-      weight: 50
 
 params:
   env: production

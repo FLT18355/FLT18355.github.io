@@ -1,0 +1,355 @@
+<header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            {{- $label_text := (site.Params.label.text | default site.Title) }}
+            {{- if site.Title }}
+            <a href="{{ "" | absLangURL }}" accesskey="h" title="{{ $label_text }} (Alt + H)">
+                {{- if site.Params.label.icon }}
+                {{- $img := resources.Get site.Params.label.icon }}
+                {{- if $img }}
+                    {{- $processableFormats := (slice "jpg" "jpeg" "png" "tif" "bmp" "gif" "webp") -}}
+                    {{- $prod := (hugo.IsProduction | or (eq site.Params.env "production")) }}
+                    {{- if and (in $processableFormats $img.MediaType.SubType) (eq $prod true)}}
+                        {{- if site.Params.label.iconHeight }}
+                            {{- $img = $img.Resize (printf "x%d" site.Params.label.iconHeight) }}
+                        {{ else }}
+                            {{- $img = $img.Resize "x30" }}
+                        {{- end }}
+                    {{- end }}
+                    <img src="{{ $img.Permalink }}" alt=""
+                        height="{{- site.Params.label.iconHeight | default "30" -}}">
+                {{- else }}
+                <img src="{{- site.Params.label.icon | absURL -}}" alt=""
+                    height="{{- site.Params.label.iconHeight | default "30" -}}">
+                {{- end -}}
+                {{- else if hasPrefix site.Params.label.iconSVG "<svg" }}
+                    {{ site.Params.label.iconSVG | safeHTML }}
+                {{- end -}}
+                {{- $label_text -}}
+            </a>
+            {{- end }}
+
+            {{- $lsenabled := (or (not site.Params.disableThemeToggle) (and (not site.Params.disableLangToggle) (hugo.IsMultilingual))) }}
+            {{- if $lsenabled }}
+            <div class="logo-switches">
+                {{- if (not site.Params.disableThemeToggle) }}
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                {{- end }}
+                
+                {{- if (not site.Params.disableLangToggle) }}
+                    {{- $lang := .Lang}}
+                    {{- with site.Home.Translations }}
+                    {{- $separator := or $label_text (not site.Params.disableThemeToggle)}}
+                    {{- if $separator }}<span class="nav-sep">|</span>{{ end }}
+                    <ul class="lang-menu">
+                        {{- range . -}}
+                        {{- if ne $lang .Lang }}
+                        <li>
+                            <a href="{{- .Permalink -}}" title="{{ .Language.Params.languageAltTitle | default (.Language.Label | emojify) | default (.Lang | title) }}"
+                                aria-label="{{ .Language.Label | default (.Lang | title) }}">
+                                {{- if (and site.Params.displayFullLangName (.Language.Label)) }}
+                                {{- .Language.Label | emojify -}}
+                                {{- else }}
+                                {{- .Lang | title -}}
+                                {{- end -}}
+                            </a>
+                        </li>
+                        {{- end -}}
+                        {{- end}}
+                    </ul>
+                    {{- end }}
+                {{- end }}
+            </div>
+            {{- end }}
+        </div>
+        {{- $page_url:= .Permalink | absLangURL }}
+        <ul id="menu" class="menu">
+            {{- range site.Menus.main }}
+            {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL) ) | absLangURL }}
+            {{- $is_search := eq (site.GetPage .KeyName).Layout `search` }}
+            <li>
+                <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
+                {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}>
+                    <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
+                        {{- .Pre }}
+                        {{- .Name -}}
+                        {{ .Post -}}
+                    </span>
+                    {{- if (strings.Contains .URL "://") }}&nbsp;
+                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                        <path d="M15 3h6v6"></path>
+                        <path d="M10 14L21 3"></path>
+                    </svg>
+                    {{- end }}
+                </a>
+            </li>
+            {{- end }}
+        </ul>
+
+        {{- /* 顶栏搜索框：桌面常显，窄屏收成一个放大镜按钮，喵~ */}}
+        <div class="header-search" data-search>
+            <button class="search-toggle" type="button" aria-label="打开搜索" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                </svg>
+            </button>
+            <div class="search-panel" data-search-panel>
+                <label class="visually-hidden" for="headerSearchInput">搜索文章</label>
+                <input id="headerSearchInput" type="search" data-search-input autocomplete="off" spellcheck="false"
+                    maxlength="64" placeholder="搜索文章…" aria-label="搜索文章">
+                <ul class="search-results" data-search-results role="listbox" aria-label="搜索结果" hidden></ul>
+                <p class="search-status" data-search-status role="status" aria-live="polite" hidden></p>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<script>
+(function () {
+    var root = document.querySelector("[data-search]");
+    if (!root) return;
+
+    var toggle = root.querySelector(".search-toggle");
+    var input = root.querySelector("[data-search-input]");
+    var list = root.querySelector("[data-search-results]");
+    var status = root.querySelector("[data-search-status]");
+    var indexURL = {{ "index.json" | relURL | jsonify | safeJS }};
+
+    var pages = null;
+    var loading = false;
+    var items = [];
+    var active = -1;
+
+    function openPanel() {
+        root.classList.add("is-open");
+        toggle.setAttribute("aria-expanded", "true");
+        input.focus();
+    }
+
+    function closePanel() {
+        root.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+    }
+
+    toggle.addEventListener("click", function () {
+        if (root.classList.contains("is-open")) {
+            closePanel();
+        } else {
+            openPanel();
+        }
+    });
+
+    /* 全站快捷键（/ 和 Ctrl+K）都指到这里，喵~ */
+    window.focusHeaderSearch = function () {
+        openPanel();
+        input.select();
+    };
+
+    function snippet(text, terms) {
+        var lower = text.toLowerCase();
+        var at = -1;
+        terms.forEach(function (term) {
+            var hit = lower.indexOf(term);
+            if (hit !== -1 && (at === -1 || hit < at)) at = hit;
+        });
+        if (at === -1) at = 0;
+        var start = Math.max(0, at - 40);
+        var end = Math.min(text.length, at + 90);
+        return (start > 0 ? "…" : "") + text.slice(start, end).trim() + (end < text.length ? "…" : "");
+    }
+
+    /* 把命中的词包成 <mark>，顺便拼好整段 DOM */
+    function mark(text, terms) {
+        var out = document.createElement("span");
+        var lower = text.toLowerCase();
+        var ranges = [];
+
+        terms.forEach(function (term) {
+            var at = lower.indexOf(term);
+            while (at !== -1) {
+                ranges.push([at, at + term.length]);
+                at = lower.indexOf(term, at + term.length);
+            }
+        });
+
+        ranges.sort(function (a, b) { return a[0] - b[0]; });
+
+        var merged = [];
+        ranges.forEach(function (r) {
+            var last = merged[merged.length - 1];
+            if (last && r[0] <= last[1]) {
+                last[1] = Math.max(last[1], r[1]);
+            } else {
+                merged.push([r[0], r[1]]);
+            }
+        });
+
+        var pos = 0;
+        merged.forEach(function (r) {
+            if (r[0] > pos) out.appendChild(document.createTextNode(text.slice(pos, r[0])));
+            var m = document.createElement("mark");
+            m.textContent = text.slice(r[0], r[1]);
+            out.appendChild(m);
+            pos = r[1];
+        });
+        if (pos < text.length) out.appendChild(document.createTextNode(text.slice(pos)));
+        return out;
+    }
+
+    function fill() {
+        var terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        var hits = pages.filter(function (p) {
+            var hay = ((p.title || "") + " " + ((p.tags || []).join(" ")) + " " + (p.content || "")).toLowerCase();
+            return terms.every(function (t) { return hay.indexOf(t) !== -1; });
+        });
+
+        /* 标题命中的排前面，喵~ */
+        hits.sort(function (a, b) {
+            var at = (a.title || "").toLowerCase().indexOf(terms[0]);
+            var bt = (b.title || "").toLowerCase().indexOf(terms[0]);
+            if ((at !== -1) !== (bt !== -1)) return at !== -1 ? -1 : 1;
+            return 0;
+        });
+
+        items = hits.slice(0, 8);
+        active = -1;
+        list.innerHTML = "";
+
+        items.forEach(function (p) {
+            var li = document.createElement("li");
+            li.setAttribute("role", "option");
+            li.setAttribute("aria-selected", "false");
+
+            var a = document.createElement("a");
+            a.href = p.permalink;
+            a.tabIndex = -1;
+
+            var title = document.createElement("span");
+            title.className = "sr-title";
+            title.appendChild(mark(p.title || "", terms));
+            a.appendChild(title);
+
+            if (p.content) {
+                var snip = document.createElement("span");
+                snip.className = "sr-snippet";
+                snip.appendChild(mark(snippet(p.content, terms), terms));
+                a.appendChild(snip);
+            }
+
+            li.appendChild(a);
+            list.appendChild(li);
+        });
+
+        if (items.length) {
+            list.hidden = false;
+            status.hidden = true;
+            status.textContent = "找到 " + items.length + " 篇";
+        } else {
+            list.hidden = true;
+            status.hidden = false;
+            status.textContent = "没有找到相关文章";
+        }
+    }
+
+    function render() {
+        var q = input.value.trim();
+        list.innerHTML = "";
+        items = [];
+        active = -1;
+
+        if (!q) {
+            list.hidden = true;
+            status.hidden = true;
+            status.textContent = "";
+            return;
+        }
+
+        if (pages) {
+            fill();
+            return;
+        }
+
+        if (!loading) {
+            loading = true;
+            status.hidden = false;
+            status.textContent = "正在加载索引…";
+            fetch(indexURL)
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    pages = data;
+                    loading = false;
+                    fill();
+                })
+                .catch(function () {
+                    loading = false;
+                    status.textContent = "索引加载失败";
+                });
+        }
+    }
+
+    function move(step) {
+        if (!items.length) return;
+        active = (active + step + items.length) % items.length;
+        var lis = list.children;
+        for (var i = 0; i < lis.length; i++) {
+            lis[i].setAttribute("aria-selected", i === active ? "true" : "false");
+        }
+        lis[active].scrollIntoView({ block: "nearest" });
+    }
+
+    input.addEventListener("input", render);
+
+    input.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            move(1);
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            move(-1);
+        } else if (e.key === "Enter") {
+            if (active >= 0 && items[active]) {
+                e.preventDefault();
+                location.href = items[active].permalink;
+            }
+        } else if (e.key === "Escape") {
+            closePanel();
+            input.value = "";
+            render();
+            input.blur();
+        }
+    });
+
+    document.addEventListener("click", function (e) {
+        if (!root.contains(e.target)) closePanel();
+    });
+
+    root.addEventListener("focusout", function () {
+        setTimeout(function () {
+            if (!root.contains(document.activeElement)) closePanel();
+        }, 120);
+    });
+})();
+</script>
