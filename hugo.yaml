@@ -79,6 +79,10 @@ params:
       - "https://github.com/FLT18355"
       - "https://flt18355.github.io/"
 
+  # 没有 cover 的页面分享时统一用这张头像，喵~
+  images:
+    - "/images/avatar.jpg"
+
   ShowReadingTime: true
   ShowShareButtons: true
   ShowToc: true

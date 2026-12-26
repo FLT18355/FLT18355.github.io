@@ -23,7 +23,7 @@
 
     <section class="gh-hero" id="overview" aria-label="GitHub 账号信息">
         <div class="gh-hero-top">
-            <img class="gh-avatar" src="{{ "images/avatar.jpg" | relURL }}" alt="FLT18355 的头像" width="208" height="208">
+            {{ partial "avatar.html" (dict "width" 104 "sizes" "104px" "class" "gh-avatar") }}
             <div class="gh-hero-info">
                 <p class="gh-handle"><a href="{{ $g.profile.url }}" target="_blank" rel="noopener noreferrer">@{{ $g.profile.login }}</a></p>
                 <p class="gh-summary">{{ $g.profile.summary }}</p>

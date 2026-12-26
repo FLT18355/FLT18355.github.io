@@ -14,7 +14,7 @@
             </div>
         </div>
         <figure class="about-figure">
-            <img src="{{ "images/avatar.jpg" | relURL }}" alt="FLT18355 的头像" width="400" height="400">
+            {{ partial "avatar.html" (dict "width" 200 "sizes" "(max-width: 640px) 100vw, 200px") }}
             <figcaption><span>FLT18355</span><span>Rust · TUI · Linux</span></figcaption>
         </figure>
     </header>

@@ -69,8 +69,7 @@
             </div>
         </div>
         <figure class="hero-figure">
-            <img src="{{ "images/avatar.jpg" | relURL }}" alt="FLT18355 的头像" width="900" height="900">
-            <figcaption><span>FLT18355</span><span>Rust · TUI · Linux</span></figcaption>
+            {{ partial "avatar.html" (dict "width" 330 "sizes" "(max-width: 860px) 240px, 330px" "loading" "eager") }}            <figcaption><span>FLT18355</span><span>Rust · TUI · Linux</span></figcaption>
         </figure>
     </section>
 

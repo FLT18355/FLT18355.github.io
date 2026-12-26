@@ -1,0 +1,12 @@
+{{- /* 头像图片：只输出真正用得到的大小，喵~
+      以前是直接甩 900×900 / 140KB 的原图，手机上白等好几帧。
+      现在按显示宽度出 WebP：1.5x 和 2x 两档 srcset，浏览器自己挑。 */ -}}
+{{- $src := resources.Get "images/avatar.jpg" -}}
+{{- $w := int (.width | default 330) -}}
+{{- $alt := .alt | default "FLT18355 的头像" -}}
+{{- $sizes := .sizes | default (printf "%dpx" $w) -}}
+{{- $loading := .loading | default "lazy" -}}
+{{- $class := .class | default "" -}}
+{{- $img2x := $src.Resize (printf "%dx webp q88" (mul $w 2)) -}}
+{{- $img15x := $src.Resize (printf "%dx webp q82" (int (math.Round (mul $w 1.5)))) -}}
+<img src="{{ $img2x.RelPermalink }}" srcset="{{ $img15x.RelPermalink }} {{ $img15x.Width }}w, {{ $img2x.RelPermalink }} {{ $img2x.Width }}w" sizes="{{ $sizes }}" width="{{ $w }}" height="{{ $w }}" alt="{{ $alt }}" loading="{{ $loading }}" decoding="async"{{ with $class }} class="{{ . }}"{{ end }}>
