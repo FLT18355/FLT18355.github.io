@@ -34,3 +34,11 @@ items:
     note: 日常
     href: https://github.com/jesseduffield/lazygit
     host: github.com
+
+  - name: yazi
+    category: 文件
+    accent: sky
+    summary: 终端里的文件管理器，带图片预览、模糊搜索和批量重命名。
+    note: 文件管理
+    href: https://yazi-rs.github.io
+    host: yazi-rs.github.io

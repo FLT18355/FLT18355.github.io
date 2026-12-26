@@ -4163,7 +4163,7 @@ body.now-page .post-single {
 }
 
 /* ============================================================
-   工具页：两列大卡片，顶上一根分类色细线，喵~
+   工具页：两列大卡片，细边框、没阴影，喵~
    ============================================================ */
 
 body.tools-page .main {
@@ -4237,11 +4237,15 @@ body.tools-page .post-single {
     --tool-accent: var(--ctp-teal);
 }
 
-/* 卡片一张张冒出来，错开一点点，喵~ */
-.tool-card:nth-child(1) { animation-delay: 40ms; }
-.tool-card:nth-child(2) { animation-delay: 90ms; }
-.tool-card:nth-child(3) { animation-delay: 140ms; }
-.tool-card:nth-child(4) { animation-delay: 190ms; }
+.tool-card[data-accent="sky"] {
+    --tool-accent: var(--ctp-sky);
+}
+
+/* 卡片一张张冒出来，错开一点点，喵~
+   延迟用 --i 算，加多少张都不用改这里 */
+.tool-card {
+    animation-delay: calc(var(--i, 0) * 50ms);
+}
 
 @keyframes tool-rise {
     from {
@@ -4265,19 +4269,9 @@ body.tools-page .post-single {
     border: 1px solid var(--border);
     border-radius: 14px;
     background: var(--entry);
-    overflow: hidden;
     transition: border-color var(--dur) var(--ease-out),
         background var(--dur) var(--ease-out),
         transform var(--dur) var(--ease-out);
-}
-
-/* 顶上一根分类色细线：装饰用的，不承担信息 */
-.tool-card-link::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
-    background: var(--tool-accent);
 }
 
 .tool-card-link:hover {
