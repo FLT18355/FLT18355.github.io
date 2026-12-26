@@ -76,10 +76,10 @@
                     </svg>
                     <label class="visually-hidden" for="headerSearchInput">搜索文章</label>
                     <input id="headerSearchInput" type="search" data-search-input autocomplete="off" spellcheck="false"
-                        maxlength="64" placeholder="搜索" aria-label="搜索文章">
+                        maxlength="64" placeholder="搜索文章" aria-label="搜索文章">
                 </div>
                 <div class="search-panel" data-search-panel>
-                    <ul class="search-results" data-search-results role="listbox" aria-label="搜索结果" hidden></ul>
+                    <ul class="search-results" data-search-results aria-label="搜索结果" hidden></ul>
                     <p class="search-status" data-search-status role="status" aria-live="polite" hidden></p>
                 </div>
             </div>
@@ -250,8 +250,6 @@
 
         items.forEach(function (p) {
             var li = document.createElement("li");
-            li.setAttribute("role", "option");
-            li.setAttribute("aria-selected", "false");
 
             var a = document.createElement("a");
             a.href = p.permalink;
@@ -325,7 +323,7 @@
         active = (active + step + items.length) % items.length;
         var lis = list.children;
         for (var i = 0; i < lis.length; i++) {
-            lis[i].setAttribute("aria-selected", i === active ? "true" : "false");
+            lis[i].classList.toggle("is-active", i === active);
         }
         lis[active].scrollIntoView({ block: "nearest" });
     }
@@ -344,9 +342,10 @@
             e.preventDefault();
             move(-1);
         } else if (e.key === "Enter") {
-            if (active >= 0 && items[active]) {
+            var pick = active >= 0 ? items[active] : items[0];
+            if (pick) {
                 e.preventDefault();
-                location.href = items[active].permalink;
+                location.href = pick.permalink;
             }
         } else if (e.key === "Escape") {
             closePanel();
