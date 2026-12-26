@@ -2752,6 +2752,46 @@ a {
     padding: clamp(1.4rem, 3vw, 1.9rem) 0;
 }
 
+/* 动态一多就把左边语言栏也给撑长了。
+   桌面双栏时让列表高度跟着左栏走：height: 0 让它不参与行高计算，
+   再 flex: 1 把剩下的空间吃掉，多的部分自己滚，喵~ */
+@media screen and (min-width: 901px) {
+    .gh-grid > .gh-panel {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    #activity .activity-list {
+        height: 0;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border) transparent;
+        padding-right: 0.6rem;
+        margin-right: -0.6rem;
+    }
+
+    #activity .activity-list::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    #activity .activity-list::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    #activity .activity-list::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 3px;
+    }
+
+    #activity .activity-list::-webkit-scrollbar-thumb:hover {
+        background: var(--ctp-surface2);
+    }
+}
+
 .gh-grid > .gh-panel + .gh-panel {
     padding-left: clamp(1.5rem, 3vw, 2.4rem);
     border-left: 1px solid var(--border);
