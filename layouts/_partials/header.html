@@ -1,5 +1,6 @@
 <header class="header">
-    <nav class="header-nav">
+    <nav class="header-nav" aria-label="主导航">
+        {{- /* 左边：头像 + 站名，喵~ */}}
         <div class="logo">
             {{- $label_text := (site.Params.label.text | default site.Title) }}
             {{- if site.Title }}
@@ -25,21 +26,75 @@
                 {{- else if hasPrefix site.Params.label.iconSVG "<svg" }}
                     {{ site.Params.label.iconSVG | safeHTML }}
                 {{- end -}}
-                {{- $label_text -}}
+                <span class="logo-text">{{- $label_text -}}</span>
             </a>
             {{- end }}
+        </div>
+
+        {{- /* 中间：菜单，grid 中间列严格居中 */}}
+        {{- $page_url:= .Permalink | absLangURL }}
+        <ul id="menu" class="menu">
+            {{- range site.Menus.main }}
+            {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL) ) | absLangURL }}
+            <li>
+                <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }}">
+                    <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
+                        {{- .Pre }}
+                        {{- .Name -}}
+                        {{ .Post -}}
+                    </span>
+                    {{- if (strings.Contains .URL "://") }}&nbsp;
+                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" height="11" width="11"
+                        aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                        <path d="M15 3h6v6"></path>
+                        <path d="M10 14L21 3"></path>
+                    </svg>
+                    {{- end }}
+                </a>
+            </li>
+            {{- end }}
+        </ul>
+
+        {{- /* 右边：搜索框 + 主题切换，喵~ */}}
+        <div class="header-tools">
+            <div class="header-search" data-search>
+                <button class="search-toggle" type="button" aria-label="打开搜索" aria-expanded="false">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                    </svg>
+                </button>
+                <div class="search-field">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                    </svg>
+                    <label class="visually-hidden" for="headerSearchInput">搜索文章</label>
+                    <input id="headerSearchInput" type="search" data-search-input autocomplete="off" spellcheck="false"
+                        maxlength="64" placeholder="搜索" aria-label="搜索文章">
+                </div>
+                <div class="search-panel" data-search-panel>
+                    <ul class="search-results" data-search-results role="listbox" aria-label="搜索结果" hidden></ul>
+                    <p class="search-status" data-search-status role="status" aria-live="polite" hidden></p>
+                </div>
+            </div>
 
             {{- $lsenabled := (or (not site.Params.disableThemeToggle) (and (not site.Params.disableLangToggle) (hugo.IsMultilingual))) }}
             {{- if $lsenabled }}
             <div class="logo-switches">
                 {{- if (not site.Params.disableThemeToggle) }}
-                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
-                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="切换主题">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
@@ -54,12 +109,10 @@
                     </svg>
                 </button>
                 {{- end }}
-                
+
                 {{- if (not site.Params.disableLangToggle) }}
                     {{- $lang := .Lang}}
                     {{- with site.Home.Translations }}
-                    {{- $separator := or $label_text (not site.Params.disableThemeToggle)}}
-                    {{- if $separator }}<span class="nav-sep">|</span>{{ end }}
                     <ul class="lang-menu">
                         {{- range . -}}
                         {{- if ne $lang .Lang }}
@@ -70,7 +123,7 @@
                                 {{- .Language.Label | emojify -}}
                                 {{- else }}
                                 {{- .Lang | title -}}
-                                {{- end -}}
+                                {{- end }}
                             </a>
                         </li>
                         {{- end -}}
@@ -80,49 +133,6 @@
                 {{- end }}
             </div>
             {{- end }}
-        </div>
-        {{- $page_url:= .Permalink | absLangURL }}
-        <ul id="menu" class="menu">
-            {{- range site.Menus.main }}
-            {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL) ) | absLangURL }}
-            {{- $is_search := eq (site.GetPage .KeyName).Layout `search` }}
-            <li>
-                <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
-                {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}>
-                    <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
-                        {{- .Pre }}
-                        {{- .Name -}}
-                        {{ .Post -}}
-                    </span>
-                    {{- if (strings.Contains .URL "://") }}&nbsp;
-                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
-                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
-                        <path d="M15 3h6v6"></path>
-                        <path d="M10 14L21 3"></path>
-                    </svg>
-                    {{- end }}
-                </a>
-            </li>
-            {{- end }}
-        </ul>
-
-        {{- /* 顶栏搜索框：桌面常显，窄屏收成一个放大镜按钮，喵~ */}}
-        <div class="header-search" data-search>
-            <button class="search-toggle" type="button" aria-label="打开搜索" aria-expanded="false">
-                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
-                </svg>
-            </button>
-            <div class="search-panel" data-search-panel>
-                <label class="visually-hidden" for="headerSearchInput">搜索文章</label>
-                <input id="headerSearchInput" type="search" data-search-input autocomplete="off" spellcheck="false"
-                    maxlength="64" placeholder="搜索文章…" aria-label="搜索文章">
-                <ul class="search-results" data-search-results role="listbox" aria-label="搜索结果" hidden></ul>
-                <p class="search-status" data-search-status role="status" aria-live="polite" hidden></p>
-            </div>
         </div>
     </nav>
 </header>
@@ -321,6 +331,10 @@
     }
 
     input.addEventListener("input", render);
+    input.addEventListener("focus", function () {
+        root.classList.add("is-open");
+        toggle.setAttribute("aria-expanded", "true");
+    });
 
     input.addEventListener("keydown", function (e) {
         if (e.key === "ArrowDown") {
