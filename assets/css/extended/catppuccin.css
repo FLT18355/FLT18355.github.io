@@ -2616,6 +2616,15 @@ a {
     font-variant-numeric: tabular-nums;
 }
 
+/* 数字底下补一句人话，光四个数太干 */
+.gh-stat-note {
+    margin: 0.35rem 0 0;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
 /* 最近一次推送：一条左侧带竖线的小行，不堆卡片，喵~ */
 .gh-latest {
     display: grid;
@@ -2704,7 +2713,7 @@ a {
 
 .contrib-figures {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
     margin: 0 0 1.1rem;
     padding: 0.85rem 0;
@@ -2726,6 +2735,16 @@ a {
     line-height: 1.2;
     color: var(--primary);
     font-variant-numeric: tabular-nums;
+}
+
+/* 单位用小一号的无衬线，别跟数字抢 */
+.contrib-figures .unit {
+    margin-left: 0.18em;
+    font-family: var(--font-sans);
+    font-size: 0.5em;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--text-muted);
 }
 
 /* 热力图外面套一层：左边固定星期，右边可横向滚，喵~ */
@@ -2974,25 +2993,53 @@ a {
     border-left: 1px solid var(--border);
 }
 
-.lang-stack {
-    display: flex;
-    height: 10px;
-    margin: 0.25rem 0 1rem;
-    overflow: hidden;
-    background: var(--ctp-surface0);
-    border-radius: 999px;
+/* 语言分布：左边一个甜甜圈，右边单列图例 */
+.lang-split {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
 }
 
-.lang-seg {
-    display: block;
-    height: 100%;
-    min-width: 2px;
+.lang-donut {
+    position: relative;
+    flex-shrink: 0;
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+}
+
+/* 中间挖个洞，环厚 24px，洞里的数字才放得下 */
+.lang-donut-hole {
+    position: absolute;
+    inset: 24px;
+    display: grid;
+    place-content: center;
+    gap: 0.08rem;
+    text-align: center;
+    background: var(--theme);
+    border-radius: 50%;
+}
+
+.lang-donut-hole b {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.lang-donut-hole span {
+    font-size: 10.5px;
+    line-height: 1.2;
+    color: var(--text-muted);
 }
 
 .lang-legend {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.45rem 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.18rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -5688,8 +5735,29 @@ body.colors-page .post-single {
 
 @media screen and (max-width: 760px) {
     .contrib-figures {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.85rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem;
+    }
+
+    .lang-split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.2rem;
+        justify-items: start;
+    }
+
+    .lang-donut {
+        width: 132px;
+        height: 132px;
+    }
+
+    .lang-donut-hole {
+        inset: 22px;
+    }
+
+    .lang-legend {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.2rem 1rem;
+        width: 100%;
     }
 
     .rhythm-bars {

@@ -97,18 +97,22 @@
             <div class="gh-stat">
                 <dt>公开仓库</dt>
                 <dd>{{ $total }}</dd>
+                <p class="gh-stat-note">原创 {{ $own }} · Fork {{ $forks }}</p>
             </div>
             <div class="gh-stat">
                 <dt>Star</dt>
                 <dd>{{ $g.profile.stars }}</dd>
+                <p class="gh-stat-note">所有仓库加起来</p>
             </div>
             <div class="gh-stat">
                 <dt>关注者</dt>
                 <dd>{{ $g.profile.followers }}</dd>
+                <p class="gh-stat-note">关注中 {{ $g.profile.following }}</p>
             </div>
             <div class="gh-stat">
                 <dt>年度贡献</dt>
                 <dd>{{ $contrib.total }}</dd>
+                <p class="gh-stat-note">日均 {{ printf "%.1f" (div (float $contrib.total) 365.0) }} 次</p>
             </div>
         </dl>
         {{- with $latestPush }}
@@ -124,29 +128,25 @@
         <header class="gh-panel-head">
             <div>
                 <h2 id="gh-contrib-title">贡献热力图</h2>
-                <p>过去一年共 {{ $contrib.total }} 次贡献，{{ $contrib.active_days }} 个活跃日，单日最高 {{ $contrib.max }} 次。</p>
+                <p>一天一格，颜色越深代表当天提交越多。</p>
             </div>
         </header>
         <dl class="contrib-figures">
             <div>
-                <dt>年度贡献</dt>
-                <dd>{{ $contrib.total }}</dd>
-            </div>
-            <div>
                 <dt>活跃天数</dt>
-                <dd>{{ $contrib.active_days }}</dd>
+                <dd>{{ $contrib.active_days }}<span class="unit">天</span></dd>
             </div>
             <div>
                 <dt>单日最高</dt>
-                <dd>{{ $contrib.max }}</dd>
+                <dd>{{ $contrib.max }}<span class="unit">次</span></dd>
             </div>
             <div>
                 <dt>最长连续</dt>
-                <dd>{{ $best }}</dd>
+                <dd>{{ $best }}<span class="unit">天</span></dd>
             </div>
             <div>
                 <dt>当前连续</dt>
-                <dd>{{ $tail }}</dd>
+                <dd>{{ $tail }}<span class="unit">天</span></dd>
             </div>
         </dl>
         <div class="heat-body">
@@ -223,26 +223,39 @@
                     <p>按仓库主要语言统计</p>
                 </div>
             </header>
-            {{- /* 分母只算“有主要语言”的仓库，不然色条填不满，喵~
+            {{- /* 分母只算“有主要语言”的仓库，不然圆环填不满，喵~
                    29 个仓库里有 9 个没有主要语言 */}}
             {{- $langTotal := 0 }}
             {{- range $g.languages }}{{ $langTotal = add $langTotal .count }}{{ end }}
-            <div class="lang-stack" role="img" aria-label="按仓库数量统计的语言分布">
-                {{- range $g.languages }}
-                {{- $pct := div (mul (float .count) 100) (float $langTotal) }}
-                <span class="lang-seg" style="width: {{ printf "%.2f" $pct }}%; background: {{ .color }};" title="{{ .name }}：{{ .count }} 个仓库（{{ printf "%.0f" $pct }}%）"></span>
-                {{- end }}
+            {{- /* 把每个语言的起止角度算成 conic-gradient 的色标 */}}
+            {{- $stopped := 0.0 }}
+            {{- $stops := slice }}
+            {{- range $g.languages }}
+            {{- $pct := mul (div (float .count) (float $langTotal)) 100 }}
+            {{- $from := $stopped }}
+            {{- $stopped = add $stopped $pct }}
+            {{- $stops = $stops | append (printf "%s %.2f%% %.2f%%" .color $from $stopped) }}
+            {{- end }}
+            <div class="lang-split">
+                <div class="lang-donut" role="img"
+                    aria-label="按仓库数量统计的语言分布：{{ range $g.languages }}{{ .name }} {{ .count }} 个，{{ end }}共 {{ $langTotal }} 个仓库"
+                    style="background: conic-gradient({{ delimit $stops ", " }});">
+                    <span class="lang-donut-hole" aria-hidden="true">
+                        <b>{{ len $g.languages }}</b>
+                        <span>种语言</span>
+                    </span>
+                </div>
+                <ul class="lang-legend">
+                    {{- range $g.languages }}
+                    {{- $pct := div (mul (float .count) 100) (float $langTotal) }}
+                    <li>
+                        <span class="lang-dot" style="background: {{ .color }};"></span>
+                        <span class="lang-label">{{ .name }}</span>
+                        <span class="lang-num">{{ .count }} · {{ printf "%.0f" $pct }}%</span>
+                    </li>
+                    {{- end }}
+                </ul>
             </div>
-            <ul class="lang-legend">
-                {{- range $g.languages }}
-                {{- $pct := div (mul (float .count) 100) (float $langTotal) }}
-                <li>
-                    <span class="lang-dot" style="background: {{ .color }};"></span>
-                    <span class="lang-label">{{ .name }}</span>
-                    <span class="lang-num">{{ .count }} · {{ printf "%.0f" $pct }}%</span>
-                </li>
-                {{- end }}
-            </ul>
         </section>
 
         <section class="gh-panel" id="activity" aria-labelledby="gh-activity-title">
