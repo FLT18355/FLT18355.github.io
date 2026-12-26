@@ -230,12 +230,27 @@ a {
 }
 
 .logo a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     font-family: var(--font-serif);
     font-size: 1.32rem;
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--primary);
     transition: color 0.2s ease;
+}
+
+/* 顶栏头像是圆形的，边框跟着主题走，喵~ */
+.logo a img {
+    border-radius: 50%;
+    border: 1.5px solid color-mix(in srgb, var(--ctp-mauve) 55%, transparent);
+    object-fit: cover;
+    transition: border-color 0.2s ease;
+}
+
+.logo a:hover img {
+    border-color: var(--ctp-mauve);
 }
 
 .logo a:hover {

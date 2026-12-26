@@ -100,6 +100,9 @@ params:
 
   label:
     text: "FLT18355"
+    # 顶栏站点图标用头像，喵~ Hugo 会自动缩到 iconHeight 高度
+    icon: "images/avatar.jpg"
+    iconHeight: 28
 
   search:
     fields: ["title", "tags", "content"]
