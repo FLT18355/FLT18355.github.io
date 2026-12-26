@@ -87,6 +87,28 @@ def level_for(count, peak):
     return 1
 
 
+def event_kind(event):
+    """归一化成短名字，页面统计活动类型要用，喵~"""
+    kind = event.get("type") or ""
+    payload = event.get("payload") or {}
+    if kind == "CreateEvent":
+        return {
+            "repository": "repo",
+            "branch": "branch",
+            "tag": "tag",
+        }.get(payload.get("ref_type"), "create")
+    return {
+        "PushEvent": "push",
+        "WatchEvent": "star",
+        "ForkEvent": "fork",
+        "DeleteEvent": "delete",
+        "ReleaseEvent": "release",
+        "IssuesEvent": "issue",
+        "PullRequestEvent": "pr",
+        "PublicEvent": "public",
+    }.get(kind, "other")
+
+
 def describe_event(event):
     """把 GitHub 的事件翻译成人话，喵~"""
     kind = event["type"]
@@ -180,6 +202,7 @@ def build_github(repos, events, manual):
         activity.append({
             "date": date,
             "text": text,
+            "type": event_kind(event),
             "url": f"https://github.com/{event['repo']['name']}",
         })
         if len(activity) >= 12:
@@ -227,6 +250,7 @@ def build_github(repos, events, manual):
     for item in activity:
         lines.append(f"  - date: {q(item['date'])}")
         lines.append(f"    text: {q(item['text'])}")
+        lines.append(f"    type: {item['type']}")
         lines.append(f"    url: {q(item['url'])}")
     lines.append("")
 

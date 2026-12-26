@@ -2616,6 +2616,49 @@ a {
     font-variant-numeric: tabular-nums;
 }
 
+/* 最近一次推送：一条左侧带竖线的小行，不堆卡片，喵~ */
+.gh-latest {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.35rem 1.1rem;
+    margin-top: 1.5rem;
+    padding: 0.2rem 0 0.2rem 0.95rem;
+    border-left: 2px solid var(--ctp-mauve);
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+.gh-latest-kicker {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    color: var(--ctp-mauve);
+    white-space: nowrap;
+}
+
+.gh-latest-text {
+    min-width: 0;
+    color: var(--ctp-subtext1);
+    text-decoration: none;
+    transition: color var(--dur) var(--ease-out);
+}
+
+.gh-latest-text:hover {
+    color: var(--ctp-mauve);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.gh-latest-date {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
 .gh-panel {
     padding: 0;
     background: transparent;
@@ -2991,6 +3034,55 @@ a {
 .lang-dot.lang-go { background: var(--ctp-sky); }
 .lang-dot.lang-ruby { background: var(--ctp-maroon); }
 .lang-dot.lang-just { background: var(--ctp-mauve); }
+
+/* 最近动态的类型占比：一排小点 + 名字 + 计数 */
+.activity-kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.95rem;
+    margin: 0 0 0.9rem;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+}
+
+.activity-kinds li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0;
+}
+
+.kind-dot {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    background: var(--ctp-overlay1);
+    border-radius: 50%;
+}
+
+.kind-name {
+    color: var(--ctp-subtext0);
+}
+
+.kind-n {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.kind-dot[data-kind="push"] { background: var(--ctp-mauve); }
+.kind-dot[data-kind="star"] { background: var(--ctp-yellow); }
+.kind-dot[data-kind="branch"] { background: var(--ctp-teal); }
+.kind-dot[data-kind="tag"] { background: var(--ctp-peach); }
+.kind-dot[data-kind="repo"] { background: var(--ctp-green); }
+.kind-dot[data-kind="delete"] { background: var(--ctp-red); }
+.kind-dot[data-kind="release"] { background: var(--ctp-pink); }
+.kind-dot[data-kind="issue"] { background: var(--ctp-sky); }
+.kind-dot[data-kind="pr"] { background: var(--ctp-blue); }
+.kind-dot[data-kind="fork"] { background: var(--ctp-maroon); }
+.kind-dot[data-kind="public"] { background: var(--ctp-sapphire); }
 
 .activity-list {
     display: flex;
@@ -5581,6 +5673,16 @@ body.colors-page .post-single {
     .stack-group:nth-child(n + 3) {
         padding-top: 1.1rem;
         border-top: 1px solid var(--border);
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .gh-latest {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .gh-latest-kicker {
+        grid-column: 1 / -1;
     }
 }
 

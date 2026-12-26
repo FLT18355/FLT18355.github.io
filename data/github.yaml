@@ -197,37 +197,49 @@ repos:
 activity:
   - date: "2026-12-24"
     text: "更新了 FLT18355.github.io 仓库"
+    type: push
     url: "https://github.com/FLT18355/FLT18355.github.io"
   - date: "2026-12-24"
     text: "更新了 gitx-tui 仓库"
+    type: push
     url: "https://github.com/FLT18355/gitx-tui"
   - date: "2026-12-24"
     text: "更新了 dotfiles 仓库"
+    type: push
     url: "https://github.com/FLT18355/dotfiles"
   - date: "2026-12-24"
     text: "Star 了 nextlevelbuilder/ui-ux-pro-max-skill"
+    type: star
     url: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
   - date: "2026-12-23"
     text: "更新了 dotfiles 仓库"
+    type: push
     url: "https://github.com/FLT18355/dotfiles"
   - date: "2026-12-23"
     text: "更新了 FLT18355.github.io 仓库"
+    type: push
     url: "https://github.com/FLT18355/FLT18355.github.io"
   - date: "2026-12-23"
     text: "在 gitx-tui 删除了 tag"
+    type: delete
     url: "https://github.com/FLT18355/gitx-tui"
   - date: "2026-12-23"
     text: "在 FLT18355.github.io 新建了分支 main"
+    type: branch
     url: "https://github.com/FLT18355/FLT18355.github.io"
   - date: "2026-12-23"
     text: "Star 了 gohugoio/hugo"
+    type: star
     url: "https://github.com/gohugoio/hugo"
   - date: "2026-12-22"
     text: "更新了 dotfiles 仓库"
+    type: push
     url: "https://github.com/FLT18355/dotfiles"
   - date: "2026-12-22"
     text: "Star 了 eugenioenko/ttt"
+    type: star
     url: "https://github.com/eugenioenko/ttt"
   - date: "2026-12-22"
     text: "Star 了 jdx/mise"
+    type: star
     url: "https://github.com/jdx/mise"

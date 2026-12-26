@@ -41,6 +41,24 @@
     {{- if gt $v $dowMax }}{{ $dowMax = $v }}{{ end }}
 {{- end }}
 
+{{- /* 活动类型占比：从 type 字段统计，缺字段的算“其他” */}}
+{{- $kindOrder := slice "push" "star" "branch" "tag" "repo" "delete" "release" "issue" "pr" "fork" "public" "other" }}
+{{- $kindLabels := dict "push" "推送" "star" "Star" "branch" "分支" "tag" "标签" "repo" "建仓" "delete" "删除" "release" "发布" "issue" "Issue" "pr" "PR" "fork" "Fork" "public" "公开" "other" "其他" }}
+{{- $kindCount := dict }}
+{{- range $kindOrder }}{{ $kindCount = merge $kindCount (dict . 0) }}{{ end }}
+{{- $activityTotal := len $g.activity }}
+{{- range $g.activity }}
+    {{- $k := .type | default "other" }}
+    {{- if not (isset $kindCount $k) }}{{ $k = "other" }}{{ end }}
+    {{- $kindCount = merge $kindCount (dict $k (add (index $kindCount $k) 1)) }}
+{{- end }}
+
+{{- /* 最近一次推送，单独拎出来做一条小卡 */}}
+{{- $latestPush := false }}
+{{- range $g.activity }}
+    {{- if and (not $latestPush) (eq (.type | default "") "push") }}{{ $latestPush = . }}{{ end }}
+{{- end }}
+
 {{- /* 加入 GitHub 多少天了 */}}
 {{- $joined := time.AsTime $g.profile.joined }}
 {{- $days := int (div (now.Sub $joined).Hours 24) }}
@@ -93,6 +111,13 @@
                 <dd>{{ $contrib.total }}</dd>
             </div>
         </dl>
+        {{- with $latestPush }}
+        <div class="gh-latest">
+            <span class="gh-latest-kicker">最近一次推送</span>
+            <a class="gh-latest-text" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .text }}</a>
+            <time class="gh-latest-date" datetime="{{ .date }}">{{ .date }}</time>
+        </div>
+        {{- end }}
     </section>
 
     <section class="gh-panel gh-contrib" id="contrib" aria-labelledby="gh-contrib-title">
@@ -228,6 +253,21 @@
                 </div>
                 <a class="text-link" href="{{ $g.profile.url }}" target="_blank" rel="noopener noreferrer">全部动态</a>
             </header>
+            {{- with $activityTotal }}
+            <ul class="activity-kinds" aria-label="最近 {{ . }} 条活动的类型占比">
+                {{- range $kindOrder }}
+                {{- $n := index $kindCount . }}
+                {{- if gt $n 0 }}
+                <li>
+                    <span class="kind-dot" data-kind="{{ . }}" aria-hidden="true"></span>
+                    <span class="kind-name">{{ index $kindLabels . }}</span>
+                    <span class="kind-n">{{ $n }}</span>
+                    <span class="visually-hidden">，占 {{ printf "%.0f" (mul (div (float $n) (float $activityTotal)) 100) }}%</span>
+                </li>
+                {{- end }}
+                {{- end }}
+            </ul>
+            {{- end }}
             <ul class="activity-list">
                 {{- range $g.activity }}
                 <li>
