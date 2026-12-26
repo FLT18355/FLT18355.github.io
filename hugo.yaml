@@ -114,7 +114,7 @@ params:
 
   assets:
     theme_color: "#1e1e2e"
-    favicon: "/favicon.ico"
-    favicon16x16: "/favicon-16x16.png"
-    favicon32x32: "/favicon-32x32.png"
-    apple_touch_icon: "/apple-touch-icon.png"
+    favicon: "/favicon.ico?v=2"
+    favicon16x16: "/favicon-16x16.png?v=2"
+    favicon32x32: "/favicon-32x32.png?v=2"
+    apple_touch_icon: "/apple-touch-icon.png?v=2"
