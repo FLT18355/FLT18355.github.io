@@ -1,11 +1,13 @@
 # 在用工具清单：想加新工具就往 items 里加一条，页面自动多一张卡片，喵~
-# accent 决定卡片顶部那条线的颜色：mauve / lavender / peach / teal
+# accent 决定卡片悬停时的染色：mauve / lavender / peach / teal / sky
+# featured: true 的会横跨整行做成大卡，一般只给最常用的那个
 updated: "2026-12-26"
 
 items:
   - name: pi
     category: Agent
     accent: mauve
+    featured: true
     summary: 终端里的 coding agent，核心只给 4 个工具，系统提示压到约 1000 token。
     note: 主力
     href: https://pi.dev
