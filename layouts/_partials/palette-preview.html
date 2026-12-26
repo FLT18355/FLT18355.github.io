@@ -1,0 +1,39 @@
+{{- /* 预览用的色值表：把当前 flavor 的颜色转成 CSS 变量，喵~ */ -}}
+{{- $get := dict -}}
+{{- range .colors }}{{ $get = merge $get (dict .name .hex) }}{{ end -}}
+<div class="pv" style="--pv-base: {{ $get.base }}; --pv-mantle: {{ $get.mantle }}; --pv-crust: {{ $get.crust }}; --pv-surface0: {{ $get.surface0 }}; --pv-surface1: {{ $get.surface1 }}; --pv-surface2: {{ $get.surface2 }}; --pv-text: {{ $get.text }}; --pv-subtext1: {{ $get.subtext1 }}; --pv-subtext0: {{ $get.subtext0 }}; --pv-overlay1: {{ $get.overlay1 }}; --pv-overlay0: {{ $get.overlay0 }}; --pv-mauve: {{ $get.mauve }}; --pv-lavender: {{ $get.lavender }}; --pv-green: {{ $get.green }}; --pv-peach: {{ $get.peach }}; --pv-yellow: {{ $get.yellow }}; --pv-blue: {{ $get.blue }}; --pv-red: {{ $get.red }};">
+
+    <div class="pv-term">
+        <div class="pv-term-bar">
+            <span class="pv-term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pv-term-title">fish — FLT18355</span>
+        </div>
+        <div class="pv-term-body">
+            <p><span class="pv-prompt">~ ❯</span> <span class="pv-cmd">cat ~/.config/catppuccin.toml</span></p>
+            <p><span class="pv-key">flavor</span> = <span class="pv-str">"{{ .slug }}"</span></p>
+            <p><span class="pv-key">accent</span> = <span class="pv-str">"mauve"</span> <span class="pv-com"># 主色</span></p>
+            <p class="pv-gap"><span class="pv-prompt">~ ❯</span> <span class="pv-cmd">git log --oneline -3</span></p>
+            <p><span class="pv-hash">a1b2c3d</span> 给顶栏加上磨砂玻璃</p>
+            <p><span class="pv-hash">9f8e7d6</span> 修掉浅色下太淡的灰字</p>
+            <p><span class="pv-hash">1c2b3a4</span> 补一份配色速查</p>
+            <p class="pv-gap"><span class="pv-prompt">~ ❯</span> <span class="pv-cursor" aria-hidden="true"></span></p>
+        </div>
+    </div>
+
+    <div class="pv-ui">
+        <p class="pv-ui-label">界面元素</p>
+        <div class="pv-ui-row">
+            <span class="pv-btn">主要按钮</span>
+            <span class="pv-btn-ghost">次要</span>
+        </div>
+        <div class="pv-ui-row">
+            <span class="pv-chip">Catppuccin</span>
+            <span class="pv-chip">配色</span>
+            <span class="pv-chip">终端</span>
+        </div>
+        <p class="pv-h">标题用 text</p>
+        <p class="pv-p">正文走 subtext1，辅助说明压到 overlay1，层级一眼就分得出来。</p>
+        <div class="pv-field">粘一段色号进来试试</div>
+        <div class="pv-link">一个链接长这样</div>
+    </div>
+</div>

@@ -1,0 +1,203 @@
+{{- define "main" }}
+{{- /* 配色页：读 data/catppuccin.yaml，四套 flavor 一次都渲染出来，切 tab 只是显隐，喵~ */}}
+{{- $data := hugo.Data.catppuccin }}
+{{- $flavors := $data.flavors }}
+{{- $groups := slice
+    (dict "key" "accent" "label" "强调色" "note" "界面里最先被眼睛抓到的那些")
+    (dict "key" "text" "label" "文字" "note" "正文到最弱的注释，四级层次")
+    (dict "key" "surface" "label" "表面" "note" "背景从浅到深，搭出层次")
+}}
+<article class="post-single colors-page">
+    <header class="colors-hero">
+        <p class="hero-eyebrow">Palette · {{ now.Year }}</p>
+        <h1 class="colors-title">{{ .Title }}</h1>
+        {{- with .Description }}
+        <p class="colors-lead">{{ . }}</p>
+        {{- end }}
+        <p class="colors-meta">
+            4 套 flavor · 104 个色号 ·
+            <a href="{{ $data.source }}" target="_blank" rel="noopener noreferrer">官方调色板</a>
+        </p>
+    </header>
+
+    <div class="colors-toolbar">
+        <div class="flavor-tabs" role="tablist" aria-label="选择 flavor">
+            {{- range $i, $f := $flavors }}
+            <button class="flavor-tab{{ if eq $f.slug "mocha" }} is-active{{ end }}" type="button" role="tab"
+                id="flavor-tab-{{ $f.slug }}" aria-controls="flavor-panel-{{ $f.slug }}"
+                data-flavor="{{ $f.slug }}" aria-selected="{{ if eq $f.slug "mocha" }}true{{ else }}false{{ end }}"
+                style="--tab-base: {{ $f.base }}; --tab-accent: {{ $f.accent }};">
+                <span class="flavor-dot" aria-hidden="true"></span>
+                <span class="flavor-name">{{ $f.name }}</span>
+                <span class="flavor-tag">{{ $f.tag }}</span>
+            </button>
+            {{- end }}
+        </div>
+        <button class="colors-copy" type="button" data-copy-all>复制全部变量</button>
+    </div>
+
+    {{- range $f := $flavors }}
+    <div class="palette{{ if eq $f.slug "mocha" }} is-active{{ end }}" data-palette="{{ $f.slug }}"
+        id="flavor-panel-{{ $f.slug }}" role="tabpanel" aria-labelledby="flavor-tab-{{ $f.slug }}"
+        {{- if ne $f.slug "mocha" }} hidden{{ end }}>
+        <p class="palette-note">{{ $f.note }}</p>
+
+        {{- range $g := $groups }}
+        {{- $list := where $f.colors "group" $g.key }}
+        <section class="palette-group">
+            <div class="palette-group-head">
+                <h2>{{ $g.label }}</h2>
+                <span class="palette-group-count">{{ len $list }}</span>
+                <p>{{ $g.note }}</p>
+            </div>
+            <ul class="swatches">
+                {{- range $list }}
+                <li>
+                    <button class="swatch" type="button" data-hex="{{ .hex }}" aria-label="复制 {{ .name }} {{ .hex }}">
+                        <span class="swatch-chip" style="background: {{ .hex }};"></span>
+                        <span class="swatch-body">
+                            <span class="swatch-name">{{ .name }}</span>
+                            <span class="swatch-hex">{{ .hex }}</span>
+                            {{- with .contrast }}
+                            <span class="swatch-ratio{{ if lt . 4.5 }} is-low{{ end }}"
+                                title="对 base 的对比度">{{ . }}:1</span>
+                            {{- end }}
+                        </span>
+                        <span class="swatch-done" aria-hidden="true">已复制</span>
+                    </button>
+                </li>
+                {{- end }}
+            </ul>
+        </section>
+        {{- end }}
+    </div>
+    {{- end }}
+
+    <p class="visually-hidden" role="status" aria-live="polite" data-copy-status></p>
+
+    <section class="colors-preview">
+        <div class="colors-preview-head">
+            <h2>拿去用是什么样</h2>
+            <p>切上面的 flavor，这里会一起换。</p>
+        </div>
+        {{- range $f := $flavors }}
+        <div class="preview{{ if eq $f.slug "mocha" }} is-active{{ end }}" data-preview="{{ $f.slug }}"
+            {{- if ne $f.slug "mocha" }} hidden{{ end }}>
+            {{ partial "palette-preview.html" $f }}
+        </div>
+        {{- end }}
+    </section>
+</article>
+
+<script>
+(function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".flavor-tab"));
+    var palettes = Array.prototype.slice.call(document.querySelectorAll("[data-palette]"));
+    var previews = Array.prototype.slice.call(document.querySelectorAll("[data-preview]"));
+    var copyAll = document.querySelector("[data-copy-all]");
+    var current = "mocha";
+
+    function select(slug) {
+        current = slug;
+
+        tabs.forEach(function (tab) {
+            var on = tab.getAttribute("data-flavor") === slug;
+            tab.classList.toggle("is-active", on);
+            tab.setAttribute("aria-selected", on ? "true" : "false");
+        });
+
+        palettes.forEach(function (box) {
+            var on = box.getAttribute("data-palette") === slug;
+            box.classList.toggle("is-active", on);
+            box.hidden = !on;
+        });
+
+        previews.forEach(function (box) {
+            var on = box.getAttribute("data-preview") === slug;
+            box.classList.toggle("is-active", on);
+            box.hidden = !on;
+        });
+    }
+
+    tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+            select(tab.getAttribute("data-flavor"));
+        });
+    });
+
+    /* tab 之间用左右箭头走，键盘用户也顺，喵~ */
+    tabs.forEach(function (tab, i) {
+        tab.addEventListener("keydown", function (e) {
+            if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+            e.preventDefault();
+            var step = e.key === "ArrowRight" ? 1 : -1;
+            var next = tabs[(i + step + tabs.length) % tabs.length];
+            next.focus();
+            select(next.getAttribute("data-flavor"));
+        });
+    });
+
+    var status = document.querySelector("[data-copy-status]");
+
+    function flash(btn, text) {
+        btn.classList.add("is-copied");
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () {
+            btn.classList.remove("is-copied");
+        }, 1100);
+        if (status && text) status.textContent = "已复制 " + text;
+    }
+
+    function put(text, btn) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+                if (btn) flash(btn, text);
+            }).catch(function () {
+                fallback(text, btn);
+            });
+        } else {
+            fallback(text, btn);
+        }
+    }
+
+    /* 老浏览器 / 非安全上下文里 clipboard 是空的，拿 textarea 兜一下 */
+    function fallback(text, btn) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (err) { /* 算了，喵~ */ }
+        document.body.removeChild(ta);
+        if (btn) flash(btn, text);
+    }
+
+    document.querySelectorAll(".swatch").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            put(btn.getAttribute("data-hex"), btn);
+        });
+    });
+
+    if (copyAll) {
+        copyAll.addEventListener("click", function () {
+            var box = document.querySelector('[data-palette="' + current + '"]');
+            if (!box) return;
+            var lines = [":root {"];
+            box.querySelectorAll(".swatch").forEach(function (btn) {
+                var name = btn.querySelector(".swatch-name").textContent.trim();
+                var hex = btn.getAttribute("data-hex");
+                lines.push("    --ctp-" + name + ": " + hex + ";");
+            });
+            lines.push("}");
+            var label = copyAll.textContent;
+            put(lines.join("\n"), null);
+            copyAll.textContent = "已复制 " + current;
+            if (status) status.textContent = "已复制 " + current + " 的全部变量";
+            setTimeout(function () { copyAll.textContent = label; }, 1200);
+        });
+    }
+})();
+</script>
+{{- end }}{{/* end main */}}

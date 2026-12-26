@@ -61,6 +61,10 @@ menu:
       name: 工具
       url: /tools/
       weight: 35
+    - identifier: colors
+      name: 配色
+      url: /colors/
+      weight: 38
     - identifier: archives
       name: 归档
       url: /archives/

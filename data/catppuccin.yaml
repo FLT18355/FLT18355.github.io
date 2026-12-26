@@ -1,0 +1,145 @@
+# Catppuccin 四套官方调色板，色值来自 catppuccin/palette 的 palette.json，喵~
+# contrast 是对同 flavor 的 base 算的对比度，surface 组不参与就没写
+source: "https://catppuccin.com/palette"
+updated: "2026-12-26"
+
+flavors:
+  - slug: latte
+    name: Latte
+    dark: false
+    tag: 浅色
+    note: "纸一样的白，白天写东西用"
+    base: "#eff1f5"
+    accent: "#8839ef"
+    colors:
+      - { name: rosewater, hex: "#dc8a78", group: accent, contrast: 2.34 }
+      - { name: flamingo, hex: "#dd7878", group: accent, contrast: 2.64 }
+      - { name: pink, hex: "#ea76cb", group: accent, contrast: 2.34 }
+      - { name: mauve, hex: "#8839ef", group: accent, contrast: 4.79 }
+      - { name: red, hex: "#d20f39", group: accent, contrast: 4.8 }
+      - { name: maroon, hex: "#e64553", group: accent, contrast: 3.48 }
+      - { name: peach, hex: "#fe640b", group: accent, contrast: 2.64 }
+      - { name: yellow, hex: "#df8e1d", group: accent, contrast: 2.31 }
+      - { name: green, hex: "#40a02b", group: accent, contrast: 2.96 }
+      - { name: teal, hex: "#179299", group: accent, contrast: 3.31 }
+      - { name: sky, hex: "#04a5e5", group: accent, contrast: 2.47 }
+      - { name: sapphire, hex: "#209fb5", group: accent, contrast: 2.78 }
+      - { name: blue, hex: "#1e66f5", group: accent, contrast: 4.34 }
+      - { name: lavender, hex: "#7287fd", group: accent, contrast: 2.81 }
+      - { name: text, hex: "#4c4f69", group: text, contrast: 7.06 }
+      - { name: subtext1, hex: "#5c5f77", group: text, contrast: 5.53 }
+      - { name: subtext0, hex: "#6c6f85", group: text, contrast: 4.37 }
+      - { name: overlay2, hex: "#7c7f93", group: text, contrast: 3.49 }
+      - { name: overlay1, hex: "#8c8fa1", group: text, contrast: 2.83 }
+      - { name: overlay0, hex: "#9ca0b0", group: text, contrast: 2.3 }
+      - { name: surface2, hex: "#acb0be", group: surface }
+      - { name: surface1, hex: "#bcc0cc", group: surface }
+      - { name: surface0, hex: "#ccd0da", group: surface }
+      - { name: base, hex: "#eff1f5", group: surface }
+      - { name: mantle, hex: "#e6e9ef", group: surface }
+      - { name: crust, hex: "#dce0e8", group: surface }
+
+  - slug: frappe
+    name: Frappé
+    dark: true
+    tag: 柔和
+    note: "比浅色沉一点，黄昏那种光"
+    base: "#303446"
+    accent: "#ca9ee6"
+    colors:
+      - { name: rosewater, hex: "#f2d5cf", group: accent, contrast: 8.91 }
+      - { name: flamingo, hex: "#eebebe", group: accent, contrast: 7.47 }
+      - { name: pink, hex: "#f4b8e4", group: accent, contrast: 7.52 }
+      - { name: mauve, hex: "#ca9ee6", group: accent, contrast: 5.6 }
+      - { name: red, hex: "#e78284", group: accent, contrast: 4.65 }
+      - { name: maroon, hex: "#ea999c", group: accent, contrast: 5.59 }
+      - { name: peach, hex: "#ef9f76", group: accent, contrast: 5.8 }
+      - { name: yellow, hex: "#e5c890", group: accent, contrast: 7.62 }
+      - { name: green, hex: "#a6d189", group: accent, contrast: 7.1 }
+      - { name: teal, hex: "#81c8be", group: accent, contrast: 6.41 }
+      - { name: sky, hex: "#99d1db", group: accent, contrast: 7.33 }
+      - { name: sapphire, hex: "#85c1dc", group: accent, contrast: 6.25 }
+      - { name: blue, hex: "#8caaee", group: accent, contrast: 5.34 }
+      - { name: lavender, hex: "#babbf1", group: accent, contrast: 6.72 }
+      - { name: text, hex: "#c6d0f5", group: text, contrast: 8.06 }
+      - { name: subtext1, hex: "#b5bfe2", group: text, contrast: 6.75 }
+      - { name: subtext0, hex: "#a5adce", group: text, contrast: 5.55 }
+      - { name: overlay2, hex: "#949cbb", group: text, contrast: 4.53 }
+      - { name: overlay1, hex: "#838ba7", group: text, contrast: 3.65 }
+      - { name: overlay0, hex: "#737994", group: text, contrast: 2.87 }
+      - { name: surface2, hex: "#626880", group: surface }
+      - { name: surface1, hex: "#51576d", group: surface }
+      - { name: surface0, hex: "#414559", group: surface }
+      - { name: base, hex: "#303446", group: surface }
+      - { name: mantle, hex: "#292c3c", group: surface }
+      - { name: crust, hex: "#232634", group: surface }
+
+  - slug: macchiato
+    name: Macchiato
+    dark: true
+    tag: 偏深
+    note: "深色和浅色之间那档"
+    base: "#24273a"
+    accent: "#c6a0f6"
+    colors:
+      - { name: rosewater, hex: "#f4dbd6", group: accent, contrast: 11.18 }
+      - { name: flamingo, hex: "#f0c6c6", group: accent, contrast: 9.53 }
+      - { name: pink, hex: "#f5bde6", group: accent, contrast: 9.33 }
+      - { name: mauve, hex: "#c6a0f6", group: accent, contrast: 6.84 }
+      - { name: red, hex: "#ed8796", group: accent, contrast: 5.96 }
+      - { name: maroon, hex: "#ee99a0", group: accent, contrast: 6.8 }
+      - { name: peach, hex: "#f5a97f", group: accent, contrast: 7.62 }
+      - { name: yellow, hex: "#eed49f", group: accent, contrast: 10.2 }
+      - { name: green, hex: "#a6da95", group: accent, contrast: 9.17 }
+      - { name: teal, hex: "#8bd5ca", group: accent, contrast: 8.74 }
+      - { name: sky, hex: "#91d7e3", group: accent, contrast: 9.14 }
+      - { name: sapphire, hex: "#7dc4e4", group: accent, contrast: 7.63 }
+      - { name: blue, hex: "#8aadf4", group: accent, contrast: 6.57 }
+      - { name: lavender, hex: "#b7bdf8", group: accent, contrast: 8.17 }
+      - { name: text, hex: "#cad3f5", group: text, contrast: 9.92 }
+      - { name: subtext1, hex: "#b8c0e0", group: text, contrast: 8.17 }
+      - { name: subtext0, hex: "#a5adcb", group: text, contrast: 6.62 }
+      - { name: overlay2, hex: "#939ab7", group: text, contrast: 5.29 }
+      - { name: overlay1, hex: "#8087a2", group: text, contrast: 4.14 }
+      - { name: overlay0, hex: "#6e738d", group: text, contrast: 3.15 }
+      - { name: surface2, hex: "#5b6078", group: surface }
+      - { name: surface1, hex: "#494d64", group: surface }
+      - { name: surface0, hex: "#363a4f", group: surface }
+      - { name: base, hex: "#24273a", group: surface }
+      - { name: mantle, hex: "#1e2030", group: surface }
+      - { name: crust, hex: "#181926", group: surface }
+
+  - slug: mocha
+    name: Mocha
+    dark: true
+    tag: 默认
+    note: "最常用的深色，站点就是它"
+    base: "#1e1e2e"
+    accent: "#cba6f7"
+    colors:
+      - { name: rosewater, hex: "#f5e0dc", group: accent, contrast: 12.95 }
+      - { name: flamingo, hex: "#f2cdcd", group: accent, contrast: 11.24 }
+      - { name: pink, hex: "#f5c2e7", group: accent, contrast: 10.74 }
+      - { name: mauve, hex: "#cba6f7", group: accent, contrast: 8.07 }
+      - { name: red, hex: "#f38ba8", group: accent, contrast: 7.08 }
+      - { name: maroon, hex: "#eba0ac", group: accent, contrast: 7.93 }
+      - { name: peach, hex: "#fab387", group: accent, contrast: 9.27 }
+      - { name: yellow, hex: "#f9e2af", group: accent, contrast: 12.91 }
+      - { name: green, hex: "#a6e3a1", group: accent, contrast: 11.03 }
+      - { name: teal, hex: "#94e2d5", group: accent, contrast: 11.01 }
+      - { name: sky, hex: "#89dceb", group: accent, contrast: 10.54 }
+      - { name: sapphire, hex: "#74c7ec", group: accent, contrast: 8.69 }
+      - { name: blue, hex: "#89b4fa", group: accent, contrast: 7.79 }
+      - { name: lavender, hex: "#b4befe", group: accent, contrast: 9.17 }
+      - { name: text, hex: "#cdd6f4", group: text, contrast: 11.34 }
+      - { name: subtext1, hex: "#bac2de", group: text, contrast: 9.26 }
+      - { name: subtext0, hex: "#a6adc8", group: text, contrast: 7.37 }
+      - { name: overlay2, hex: "#9399b2", group: text, contrast: 5.81 }
+      - { name: overlay1, hex: "#7f849c", group: text, contrast: 4.44 }
+      - { name: overlay0, hex: "#6c7086", group: text, contrast: 3.36 }
+      - { name: surface2, hex: "#585b70", group: surface }
+      - { name: surface1, hex: "#45475a", group: surface }
+      - { name: surface0, hex: "#313244", group: surface }
+      - { name: base, hex: "#1e1e2e", group: surface }
+      - { name: mantle, hex: "#181825", group: surface }
+      - { name: crust, hex: "#11111b", group: surface }
