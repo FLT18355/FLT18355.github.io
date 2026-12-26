@@ -44,15 +44,19 @@
             }}
             <div class="hero-term" data-term>
                 <script type="application/json" data-term-data>{{ $term | jsonify | safeJS }}</script>
-                <div class="hero-term-bar"><span>fish</span><span>FLT18355</span></div>
+                <div class="hero-term-bar">
+                    <span class="hero-term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="hero-term-title">fish</span>
+                    <span class="hero-term-host">FLT18355</span>
+                </div>
                 <div class="hero-term-screen">
                     <div class="hero-term-log" data-term-log role="log" aria-label="终端输出">
-                        <p><span class="term-prompt">$</span> whoami</p>
+                        <p class="term-echo"><span class="term-prompt">&#10095;</span> whoami</p>
                         <p class="term-out">FLT18355 — 用 Rust 写终端工具和小程序。</p>
                     </div>
                     <form class="hero-term-input" data-term-form hidden>
                         <label class="visually-hidden" for="termInput">在终端里敲命令，回车执行，Tab 补全，上下箭头翻历史</label>
-                        <span class="term-prompt" aria-hidden="true">$</span>
+                        <span class="term-prompt" aria-hidden="true">&#10095;</span>
                         <span class="term-field">
                             <span class="term-measure" data-term-measure aria-hidden="true"></span>
                             <input id="termInput" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="敲 help，Tab 补全">

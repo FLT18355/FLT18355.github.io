@@ -337,12 +337,25 @@
         suggestEl.style.left = textWidth(value) + "px";
     }
 
+    /* 回显：提示符和命令分开上色，折行时缩进也对得上，喵~ */
+    function echo(text) {
+        var p = document.createElement("p");
+        p.className = "term-echo";
+        var mark = document.createElement("span");
+        mark.className = "term-prompt";
+        mark.textContent = "\u276F";
+        p.appendChild(mark);
+        p.appendChild(document.createTextNode(" " + text));
+        log.appendChild(p);
+        stamp();
+    }
+
     /* ---------- 执行 ---------- */
     function run(raw) {
         var text = String(raw).trim();
         if (!text) return;
 
-        line("$ " + text, "term-cmd");
+        echo(text);
         remember(text);
 
         var parts = text.split(/\s+/);
@@ -378,6 +391,22 @@
                 if (data[name]) print(data[name]);
                 else line("cat: " + name + ": 没有这个文件", "term-err");
             });
+            return;
+        }
+        /* ls 的目录名单独上色，跟真终端一个样，喵~ */
+        if (cmd === "ls") {
+            var dirs = String((data.ls || [])[0] || "").split(/\s+/).filter(Boolean);
+            var row = document.createElement("p");
+            row.className = "term-out";
+            dirs.forEach(function (name, i) {
+                if (i) row.appendChild(document.createTextNode("   "));
+                var span = document.createElement("span");
+                span.className = "term-dir";
+                span.textContent = name;
+                row.appendChild(span);
+            });
+            log.appendChild(row);
+            stamp();
             return;
         }
         if (data[cmd]) {
