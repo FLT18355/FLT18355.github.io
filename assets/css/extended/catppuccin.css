@@ -859,18 +859,19 @@ a {
 }
 
 /* ==========================================================
-   首页假终端：跟代码块一样两种主题都保持 Mocha 深底，
-   所以内部颜色写死，不能跟 --ctp-* 变，喵~
+   首页假终端：跟配色页那台演示是同一套外观。
+       · 底色走 --ctp-base，深色下是 Mocha 的 #1e1e2e，浅色下跟 Latte 一起变浅
+       · 圆角、边框都对齐 .pv-term，两处看起来是同一个东西，喵~
    ========================================================== */
 .hero-term {
-    --term-text: #cdd6f4;
-    --term-muted: #a6adc8;
-    --term-dim: #6c7086;
-    --term-prompt: #cba6f7;
-    --term-link: #b4befe;
-    --term-err: #f38ba8;
-    --term-bar: #181825;
-    --term-line: #313244;
+    --term-text: var(--ctp-text);
+    --term-muted: var(--ctp-subtext1);
+    --term-dim: var(--ctp-subtext0);
+    --term-prompt: var(--ctp-mauve);
+    --term-link: var(--ctp-blue);
+    --term-err: var(--ctp-red);
+    --term-bar: var(--ctp-mantle);
+    --term-line: var(--ctp-surface0);
 
     max-width: 34rem;
     margin: 1.75rem 0 0;
@@ -878,27 +879,22 @@ a {
     font-size: 13px;
     line-height: 1.85;
     color: var(--term-text);
-    background: var(--code-block-bg);
+    background: var(--ctp-base);
     border: 1px solid var(--term-line);
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.045),
-        0 18px 40px -30px rgba(0, 0, 0, 0.85);
     transition: border-color var(--dur) var(--ease-out),
         box-shadow var(--dur) var(--ease-out);
 }
 
 .hero-term:hover {
-    border-color: #414458;
+    border-color: var(--ctp-surface1);
 }
 
+/* 聚焦时给一圈紫色柔光，键盘用户才看得见焦点在哪，喵~ */
 .hero-term:focus-within {
     border-color: var(--term-prompt);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.06),
-        0 18px 40px -30px rgba(0, 0, 0, 0.85),
-        0 0 0 3px color-mix(in srgb, var(--term-prompt) 16%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--term-prompt) 16%, transparent);
 }
 
 /* 窗口栏：左边三个圆点，中间标题，右边主机名，喵~ */
@@ -928,9 +924,9 @@ a {
     background: var(--term-line);
 }
 
-.hero-term-dots i:nth-child(1) { background: #f38ba8; }
-.hero-term-dots i:nth-child(2) { background: #f9e2af; }
-.hero-term-dots i:nth-child(3) { background: #a6e3a1; }
+.hero-term-dots i:nth-child(1) { background: var(--ctp-red); }
+.hero-term-dots i:nth-child(2) { background: var(--ctp-yellow); }
+.hero-term-dots i:nth-child(3) { background: var(--ctp-green); }
 
 .hero-term-title {
     justify-self: center;
@@ -968,7 +964,7 @@ a {
 }
 
 .hero-term-log::-webkit-scrollbar-thumb:hover {
-    background: #45475a;
+    background: var(--ctp-surface1);
 }
 
 .hero-term-log p {
@@ -996,9 +992,9 @@ a {
     user-select: none;
 }
 
-/* ls 里的目录名，跟着 Mocha 的 blue 走 */
+/* ls 里的目录名，跟 ls --color 一个色 */
 .term-dir {
-    color: #89b4fa;
+    color: var(--ctp-blue);
 }
 
 .hero-term-input {
@@ -1083,7 +1079,7 @@ a {
     font: inherit;
     font-size: 11.5px;
     color: var(--term-muted);
-    background: #23243a;
+    background: color-mix(in srgb, var(--ctp-surface0) 55%, transparent);
     border: 1px solid var(--term-line);
     border-radius: 6px;
     cursor: pointer;
