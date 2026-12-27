@@ -45,6 +45,14 @@ items:
     href: https://atuin.sh
     host: atuin.sh
 
+  - name: fzf
+    category: Shell
+    accent: mauve
+    summary: 通用命令行模糊查找器，从历史、文件到任意列表都能交互筛选，还带 shell 补全。
+    note: 模糊查找
+    href: https://github.com/junegunn/fzf
+    host: github.com
+
   - name: yazi
     category: 文件
     accent: sky
@@ -52,3 +60,27 @@ items:
     note: 文件管理
     href: https://yazi-rs.github.io
     host: yazi-rs.github.io
+
+  - name: uv
+    category: Python
+    accent: peach
+    summary: Astral 的 Python 包与项目管理器，用 Rust 写成，装包和锁文件都快。
+    note: 包管理
+    href: https://docs.astral.sh/uv/
+    host: docs.astral.sh
+
+  - name: bun
+    category: JavaScript
+    accent: lavender
+    summary: 一体化 JS/TS 运行时，自带包管理、打包和测试。
+    note: 运行时
+    href: https://bun.sh
+    host: bun.sh
+
+  - name: mise
+    category: 环境
+    accent: sky
+    summary: 统一的开发环境管理器，一个配置文件管住语言运行时、工具版本和环境变量。
+    note: 版本管理
+    href: https://mise.jdx.dev
+    host: mise.jdx.dev
