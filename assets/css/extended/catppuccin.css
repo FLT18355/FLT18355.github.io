@@ -74,6 +74,12 @@
     --heading-5: #22702a;
     --heading-6: #1559d1;
 
+    /* 工具卡文字用的 accent 色：浅色下原色太淡，压深一档才读得清喵~ */
+    --ink-lavender: #4a5fdb;
+    --ink-peach: #a64b00;
+    --ink-teal: #0e7490;
+    --ink-sky: #086a9f;
+
     /* 交互色：紫打底、悬停转粉，喵~ */
     --link: var(--accent);
     --link-hover: var(--pink-deep);
@@ -160,6 +166,11 @@
     --heading-4: var(--ctp-peach);
     --heading-5: var(--ctp-green);
     --heading-6: var(--ctp-blue);
+
+    --ink-lavender: var(--ctp-lavender);
+    --ink-peach: var(--ctp-peach);
+    --ink-teal: var(--ctp-teal);
+    --ink-sky: var(--ctp-sky);
 
     --link: var(--accent);
     --link-hover: var(--ctp-pink);
@@ -4855,6 +4866,18 @@ body.tools-page .post-single {
     color: var(--text-muted);
 }
 
+/* 更新信息前点一颗紫粉小糖豆，喵~ */
+.tools-updated::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ctp-mauve), var(--ctp-pink));
+    vertical-align: 0.08em;
+}
+
 .tools-controls {
     display: flex;
     align-items: center;
@@ -4909,13 +4932,13 @@ body.tools-page .post-single {
 }
 
 .tools-search:focus-within input {
-    border-color: var(--accent);
+    border-color: var(--link-hover);
     background: color-mix(in srgb, var(--header-bg) 92%, transparent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-pink) 22%, transparent);
 }
 
 .tools-search:focus-within .tools-search-icon {
-    color: var(--accent);
+    color: var(--link-hover);
 }
 
 .tools-count {
@@ -4924,7 +4947,7 @@ body.tools-page .post-single {
     font-family: var(--font-mono);
     font-size: 12px;
     letter-spacing: 0.02em;
-    color: var(--text-muted);
+    color: var(--accent);
 }
 
 .tools-empty {
@@ -4950,6 +4973,7 @@ body.tools-page .post-single {
 .tool-card {
     display: flex;
     --tool-accent: var(--accent);
+    --tool-ink: var(--ctp-mauve);
     animation: tool-rise 420ms var(--ease-out) both;
 }
 
@@ -4960,18 +4984,22 @@ body.tools-page .post-single {
 
 .tool-card[data-accent="lavender"] {
     --tool-accent: var(--ctp-lavender);
+    --tool-ink: var(--ink-lavender);
 }
 
 .tool-card[data-accent="peach"] {
     --tool-accent: var(--ctp-peach);
+    --tool-ink: var(--ink-peach);
 }
 
 .tool-card[data-accent="teal"] {
     --tool-accent: var(--ctp-teal);
+    --tool-ink: var(--ink-teal);
 }
 
 .tool-card[data-accent="sky"] {
     --tool-accent: var(--ctp-sky);
+    --tool-ink: var(--ink-sky);
 }
 
 /* 卡片一张张冒出来，错开一点点，喵~
@@ -4999,17 +5027,39 @@ body.tools-page .post-single {
     gap: 0.8rem;
     width: 100%;
     padding: 1.6rem 1.65rem 1.4rem;
-    border: 1px solid var(--border);
+    border: 1px solid color-mix(in srgb, var(--tool-accent) 26%, var(--border));
     border-radius: 14px;
-    background: var(--entry);
+    background: color-mix(in srgb, var(--tool-accent) 3.5%, var(--entry));
     transition: border-color var(--dur) var(--ease-out),
         background-color var(--dur) var(--ease-out),
         transform var(--dur) var(--ease-out);
 }
 
+/* 卡片左边一条自己的强调色，不用悬停也认得出是哪张卡，喵~ */
+.tool-card-link::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 1.3rem;
+    bottom: 1.3rem;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(
+        180deg,
+        var(--tool-ink),
+        color-mix(in srgb, var(--tool-ink) 35%, transparent)
+    );
+    opacity: 0.85;
+    transition: opacity var(--dur) var(--ease-out);
+}
+
+.tool-card-link:hover::before {
+    opacity: 1;
+}
+
 .tool-card-link:hover {
     border-color: color-mix(in srgb, var(--tool-accent) 52%, var(--border));
-    background-color: color-mix(in srgb, var(--tool-accent) 5%, var(--entry));
+    background-color: color-mix(in srgb, var(--tool-accent) 6%, var(--entry));
     transform: translateY(-3px);
 }
 
@@ -5017,13 +5067,19 @@ body.tools-page .post-single {
 .tool-card.is-featured .tool-card-link {
     gap: 0.95rem;
     padding: 2rem 2.1rem 1.6rem;
-    background-color: color-mix(in srgb, var(--tool-accent) 4%, var(--entry));
-    border-color: color-mix(in srgb, var(--tool-accent) 22%, var(--border));
+    background-color: color-mix(in srgb, var(--tool-accent) 5%, var(--entry));
+    border-color: color-mix(in srgb, var(--tool-accent) 26%, var(--border));
+}
+
+/* 主力卡竖条走紫到粉，和全站双主色接上，喵~ */
+.tool-card.is-featured .tool-card-link::before {
+    background: linear-gradient(180deg, var(--tool-accent), var(--pink-deep));
+    opacity: 1;
 }
 
 .tool-card.is-featured .tool-card-link:hover {
     border-color: color-mix(in srgb, var(--tool-accent) 60%, var(--border));
-    background-color: color-mix(in srgb, var(--tool-accent) 7%, var(--entry));
+    background-color: color-mix(in srgb, var(--tool-accent) 8%, var(--entry));
 }
 
 .tool-card-top {
@@ -5039,9 +5095,14 @@ body.tools-page .post-single {
     transition: color var(--dur) var(--ease-out);
 }
 
-/* 悬停时分类字跟着染色，一眼看出这张卡是哪一类，喵~ */
+/* 分类字默认就染上每张卡自己的颜色，悬停再亮一点，喵~ */
+.tool-card-category {
+    color: color-mix(in srgb, var(--tool-ink) 82%, var(--ctp-text));
+    transition: color var(--dur) var(--ease-out);
+}
+
 .tool-card-link:hover .tool-card-category {
-    color: color-mix(in srgb, var(--tool-accent) 78%, var(--text-muted));
+    color: var(--tool-ink);
 }
 
 /* 小标签：主力 / 常用 / 日常，就一个描边胶囊 */
@@ -5052,14 +5113,15 @@ body.tools-page .post-single {
     font-size: 11px;
     letter-spacing: 0.02em;
     text-transform: none;
-    color: var(--text-muted);
+    background: color-mix(in srgb, var(--tool-accent) 9%, transparent);
+    color: color-mix(in srgb, var(--tool-ink) 82%, var(--ctp-text));
 }
 
 /* 主力那张的标签给一点点底色，才压得住大卡的分量 */
 .tool-card.is-featured .tool-card-note {
     border-color: color-mix(in srgb, var(--tool-accent) 48%, transparent);
     background: color-mix(in srgb, var(--tool-accent) 14%, transparent);
-    color: color-mix(in srgb, var(--tool-accent) 82%, var(--text-muted));
+    color: var(--tool-ink);
 }
 
 /* 工具名就是终端里的命令，用等宽体才说得通 */
@@ -5070,11 +5132,17 @@ body.tools-page .post-single {
     line-height: 1.25;
     letter-spacing: -0.015em;
     color: var(--primary);
+    transition: color var(--dur) var(--ease-out);
+}
+
+.tool-card-link:hover .tool-card-name {
+    color: var(--tool-ink);
 }
 
 .tool-card.is-featured .tool-card-name {
     font-size: clamp(1.7rem, 3.2vw, 2.15rem);
     font-weight: 500;
+    color: var(--tool-ink);
 }
 
 .tool-card-desc {
@@ -5098,7 +5166,7 @@ body.tools-page .post-single {
     gap: 0.75rem;
     margin-top: 0.45rem;
     padding-top: 0.95rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid color-mix(in srgb, var(--tool-accent) 22%, var(--border));
     font-family: var(--font-mono);
     font-size: 12px;
     color: var(--text-muted);
@@ -5106,13 +5174,14 @@ body.tools-page .post-single {
 
 .tool-card-arrow {
     display: inline-flex;
+    color: var(--tool-ink);
     transition: transform var(--dur) var(--ease-out),
         color var(--dur) var(--ease-out);
 }
 
 .tool-card-link:hover .tool-card-arrow {
     transform: translate(2px, -2px);
-    color: color-mix(in srgb, var(--tool-accent) 85%, var(--text-muted));
+    color: var(--tool-ink);
 }
 
 @media screen and (max-width: 720px) {
