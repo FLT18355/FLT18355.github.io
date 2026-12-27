@@ -37,6 +37,14 @@ items:
     href: https://github.com/jesseduffield/lazygit
     host: github.com
 
+  - name: gxc
+    category: Git
+    accent: mauve
+    summary: 带加速镜像的 git / GitHub 命令行小帮手，日常提交、推送、工作流和发布版本都能搞定。
+    note: 自己写的
+    href: https://github.com/FLT18355/gitx-tui
+    host: github.com
+
   - name: atuin
     category: Shell
     accent: mauve
