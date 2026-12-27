@@ -60,14 +60,21 @@
     --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Menlo,
         Consolas, "Liberation Mono", monospace;
 
-    /* 交互色 */
-    --link: var(--ctp-mauve);
-    /* 浅色的 pink #ea76cb 只有 2.34:1，悬停后基本糊了，换深一档的紫喵~ */
-    --link-hover: #7629dd;
-    --accent-soft: rgba(136, 57, 239, 0.09);
-    --btn-bg: var(--ctp-mauve);
-    --btn-bg-hover: #7629dd;
+    /* 双主色：紫（mauve）打底，粉（pink）做引导，其他 Catppuccin 色照旧保留喵~ */
+    --accent: var(--ctp-mauve);
+    --accent-pink: var(--ctp-pink);
+    /* 浅色的 pink #ea76cb 只有 2.34:1，压深一档才够字用喵~ */
+    --pink-deep: #b02a96;
+
+    /* 交互色：紫打底、悬停转粉，喵~ */
+    --link: var(--accent);
+    --link-hover: var(--pink-deep);
+    --accent-soft: rgba(234, 118, 203, 0.12);
+    --btn-bg: linear-gradient(135deg, var(--ctp-mauve), var(--pink-deep));
+    --btn-bg-hover: linear-gradient(135deg, var(--pink-deep), var(--ctp-mauve));
     --btn-text: #ffffff;
+    --selection-bg: var(--pink-deep);
+    --selection-fg: #ffffff;
     --inline-bg: #dce0e8;
     --inline-color: var(--ctp-maroon);
     --header-bg: var(--ctp-base);
@@ -77,7 +84,7 @@
     --nav-width: 1080px;
 
     /* 页脚徽章：Works with ... 那两个小贴纸，喵~ */
-    --badge-frame: var(--ctp-mauve);
+    --badge-frame: var(--accent);
     --badge-mark: var(--ctp-base);
     /* 浅色下底板要比页脚底（mantle）更亮，否则字就糊了喵~
        实测：surface1 上主字只有 4.39:1、灰字 2.72:1，都过不了 AA */
@@ -133,17 +140,24 @@
     --border: var(--ctp-surface0);
     --code-bg: var(--ctp-surface0);
 
-    --link: var(--ctp-mauve);
-    --link-hover: var(--ctp-lavender);
-    --accent-soft: rgba(203, 166, 247, 0.10);
-    --btn-bg: var(--ctp-mauve);
-    --btn-bg-hover: var(--ctp-lavender);
+    /* 深色下粉本身足够亮，不用压深喵~ */
+    --accent: var(--ctp-mauve);
+    --accent-pink: var(--ctp-pink);
+    --pink-deep: var(--ctp-pink);
+
+    --link: var(--accent);
+    --link-hover: var(--ctp-pink);
+    --accent-soft: rgba(245, 194, 231, 0.12);
+    --btn-bg: linear-gradient(135deg, var(--ctp-mauve), var(--ctp-pink));
+    --btn-bg-hover: linear-gradient(135deg, var(--ctp-pink), var(--ctp-mauve));
     --btn-text: var(--ctp-crust);
+    --selection-bg: color-mix(in srgb, var(--ctp-mauve) 55%, var(--ctp-pink));
+    --selection-fg: var(--ctp-crust);
     --inline-bg: var(--ctp-surface0);
     --inline-color: var(--ctp-peach);
     --header-bg: var(--ctp-base);
 
-    --badge-frame: var(--ctp-mauve);
+    --badge-frame: var(--accent);
     --badge-mark: var(--ctp-crust);
     --badge-plate: var(--ctp-surface0);
     --badge-text: var(--ctp-text);
@@ -176,12 +190,12 @@ body {
 }
 
 ::selection {
-    background: var(--ctp-mauve);
-    color: var(--ctp-crust);
+    background: var(--selection-bg);
+    color: var(--selection-fg);
 }
 
 :focus-visible {
-    outline: 2px solid var(--ctp-mauve);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 3px;
 }
@@ -206,7 +220,7 @@ a {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--ctp-mauve);
+    background: var(--accent);
 }
 
 /* ============================================================
@@ -331,7 +345,7 @@ a {
 }
 
 .logo a:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 .logo a img {
@@ -339,12 +353,12 @@ a {
     height: 28px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1.5px solid color-mix(in srgb, var(--ctp-mauve) 45%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
     transition: border-color 0.2s ease;
 }
 
 .logo a:hover img {
-    border-color: var(--ctp-mauve);
+    border-color: var(--link-hover);
 }
 
 .logo-text {
@@ -381,7 +395,7 @@ a {
 }
 
 .menu .active {
-    color: var(--ctp-mauve);
+    color: var(--accent);
     font-weight: 600;
     background: var(--accent-soft);
     text-decoration: none;
@@ -422,7 +436,7 @@ a {
 }
 
 .theme-toggle:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
     background: var(--accent-soft);
 }
 
@@ -456,7 +470,7 @@ a {
 }
 
 .search-toggle:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
     background: var(--accent-soft);
 }
 
@@ -520,9 +534,9 @@ a {
 }
 
 .search-field:focus-within {
-    border-color: var(--ctp-mauve);
+    border-color: var(--accent);
     background: var(--header-bg);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ctp-mauve) 18%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 :root[data-theme="dark"] .search-field:focus-within {
@@ -530,7 +544,7 @@ a {
 }
 
 .search-field:focus-within .search-icon {
-    color: var(--ctp-mauve);
+    color: var(--accent);
 }
 
 .search-field:focus-within input {
@@ -594,7 +608,7 @@ a {
 .search-results mark {
     padding: 0 1px;
     background: none;
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
     font-weight: 600;
 }
 
@@ -759,13 +773,13 @@ a {
     content: "";
     width: 22px;
     height: 1px;
-    background: var(--ctp-mauve);
+    background: linear-gradient(90deg, var(--ctp-mauve), var(--ctp-pink));
 }
 
 .hero h1 .hero-accent {
-    color: var(--ctp-mauve);
+    color: var(--accent);
     text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--ctp-mauve) 45%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--accent-pink) 70%, transparent);
     text-decoration-thickness: 3px;
     text-underline-offset: 0.18em;
     text-decoration-skip-ink: none;
@@ -836,8 +850,8 @@ a {
 }
 
 .btn-ghost:hover {
-    border-color: var(--ctp-mauve);
-    color: var(--ctp-mauve);
+    border-color: var(--link-hover);
+    color: var(--link-hover);
     background: var(--accent-soft);
 }
 
@@ -867,7 +881,7 @@ a {
     --term-text: var(--ctp-text);
     --term-muted: var(--ctp-subtext1);
     --term-dim: var(--ctp-subtext0);
-    --term-prompt: var(--ctp-mauve);
+    --term-prompt: var(--accent);
     --term-link: var(--ctp-blue);
     --term-err: var(--ctp-red);
     --term-bar: var(--ctp-mantle);
@@ -1116,7 +1130,7 @@ a {
 }
 
 .hero-links a:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -1175,7 +1189,7 @@ a {
 }
 
 .home-facts a {
-    color: var(--ctp-mauve);
+    color: var(--accent);
 }
 
 .home-facts a:hover {
@@ -1218,7 +1232,7 @@ a {
 .section-more {
     flex-shrink: 0;
     font-size: 13.5px;
-    color: var(--ctp-mauve);
+    color: var(--accent);
     transition: color 0.2s ease;
 }
 
@@ -1274,7 +1288,7 @@ a {
 }
 
 .post-row h3 a:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
     text-decoration-color: currentColor;
 }
 
@@ -1322,10 +1336,10 @@ a {
 
 .text-link {
     font-size: 14px;
-    color: var(--ctp-mauve);
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
-    text-decoration-color: color-mix(in srgb, var(--ctp-mauve) 45%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .text-link:hover {
@@ -1421,7 +1435,7 @@ a {
 
 .post-meta a:hover,
 .breadcrumbs a:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -1506,7 +1520,7 @@ a {
 .md-content h2:hover .anchor,
 .md-content h3:hover .anchor,
 .md-content h4:hover .anchor {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 .md-content p,
@@ -1532,7 +1546,7 @@ a {
 }
 
 .md-content li::marker {
-    color: var(--ctp-mauve);
+    color: var(--accent);
 }
 
 .md-content li > ul,
@@ -1545,7 +1559,7 @@ a {
     margin: 1.7rem 0;
     padding: 0.9rem 1.15rem;
     border: 1px solid var(--border);
-    border-inline-start: 3px solid var(--ctp-mauve);
+    border-inline-start: 3px solid var(--accent);
     border-radius: 0 10px 10px 0;
     background: color-mix(in srgb, var(--ctp-surface0) 45%, transparent);
     color: var(--ctp-subtext0);
@@ -1586,7 +1600,7 @@ a {
 
 .md-alert-note { --alert: var(--ctp-blue); }
 .md-alert-tip { --alert: var(--ctp-green); }
-.md-alert-important { --alert: var(--ctp-mauve); }
+.md-alert-important { --alert: var(--accent); }
 .md-alert-warning { --alert: var(--ctp-yellow); }
 .md-alert-caution { --alert: var(--ctp-red); }
 
@@ -1627,7 +1641,7 @@ a {
     left: 50%;
     width: 6px;
     height: 6px;
-    background: var(--ctp-mauve);
+    background: var(--accent);
     border-radius: 50%;
     transform: translateX(-50%);
     opacity: 0.85;
@@ -1703,7 +1717,7 @@ a {
 
 .md-content input[type="checkbox"] {
     margin-right: 0.45rem;
-    accent-color: var(--ctp-mauve);
+    accent-color: var(--accent);
 }
 
 /* 行内代码 */
@@ -1788,7 +1802,7 @@ a {
 }
 
 .copy-code:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 @media (hover: none) {
@@ -1847,7 +1861,7 @@ a {
 }
 
 .md-content table tr:hover td {
-    background: color-mix(in srgb, var(--ctp-mauve) 10%, transparent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .md-content table code {
@@ -1896,7 +1910,7 @@ a {
     padding: 0;
     font-size: 13px;
     line-height: 1.6;
-    color: var(--ctp-mauve);
+    color: var(--accent);
     background: transparent;
     border: 0;
     border-radius: 0;
@@ -1930,7 +1944,7 @@ a {
 }
 
 .share-buttons a:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 .paginav {
@@ -1959,7 +1973,7 @@ a {
 }
 
 .paginav a:hover span:not(.title) {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -1994,7 +2008,7 @@ a {
 }
 
 .post-entry:hover .entry-header h2 {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 .post-entry .entry-content {
@@ -2026,8 +2040,8 @@ a {
 }
 
 .pagination a:hover {
-    color: var(--ctp-mauve);
-    border-color: var(--ctp-mauve);
+    color: var(--link-hover);
+    border-color: var(--link-hover);
 }
 
 /* ============================================================
@@ -2086,7 +2100,7 @@ a {
 }
 
 .archive-entry:hover .archive-entry-title {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 .archive-meta,
@@ -2113,7 +2127,7 @@ a {
     padding: 0;
     font-size: 15px;
     font-weight: 400;
-    color: var(--ctp-mauve);
+    color: var(--accent);
     background: transparent;
     border: 0;
     border-radius: 0;
@@ -2172,7 +2186,7 @@ a {
 }
 
 .footer a:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -2194,8 +2208,8 @@ a {
 }
 
 .top-link:hover {
-    color: var(--ctp-mauve);
-    border-color: var(--ctp-mauve);
+    color: var(--link-hover);
+    border-color: var(--link-hover);
 }
 
 /* ============================================================
@@ -2353,7 +2367,7 @@ a {
 }
 
 .repo-mini-list a:hover .repo-mini-name {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 .repo-mini-meta {
@@ -2370,10 +2384,10 @@ a {
 }
 
 .stack-group {
-    --dot: var(--ctp-mauve);
+    --dot: var(--accent);
 }
 
-.stack-group:nth-child(4n + 1) { --dot: var(--ctp-mauve); }
+.stack-group:nth-child(4n + 1) { --dot: var(--accent); }
 .stack-group:nth-child(4n + 2) { --dot: var(--ctp-sapphire); }
 .stack-group:nth-child(4n + 3) { --dot: var(--ctp-peach); }
 .stack-group:nth-child(4n + 4) { --dot: var(--ctp-teal); }
@@ -2430,7 +2444,7 @@ a {
     --heat-1: rgba(136, 57, 239, 0.22);
     --heat-2: rgba(136, 57, 239, 0.42);
     --heat-3: rgba(136, 57, 239, 0.68);
-    --heat-4: #8839ef;
+    --heat-4: var(--ctp-pink);
 }
 
 :root[data-theme="dark"] {
@@ -2438,7 +2452,7 @@ a {
     --heat-1: rgba(203, 166, 247, 0.24);
     --heat-2: rgba(203, 166, 247, 0.46);
     --heat-3: rgba(203, 166, 247, 0.72);
-    --heat-4: var(--ctp-mauve);
+    --heat-4: var(--ctp-pink);
 }
 
 .main:has(.gh-page) {
@@ -2499,7 +2513,7 @@ a {
 }
 
 .gh-hero-top:hover .gh-avatar {
-    border-color: color-mix(in srgb, var(--ctp-mauve) 60%, var(--border));
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
 }
 
 .gh-hero-info {
@@ -2521,7 +2535,7 @@ a {
 }
 
 .gh-handle a:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 .gh-summary {
@@ -2552,7 +2566,7 @@ a {
     border-radius: 5px;
 }
 
-.gh-focus li:nth-child(4n + 1) { color: var(--ctp-mauve); }
+.gh-focus li:nth-child(4n + 1) { color: var(--accent); }
 .gh-focus li:nth-child(4n + 2) { color: var(--ctp-teal); }
 .gh-focus li:nth-child(4n + 3) { color: var(--ctp-peach); }
 .gh-focus li:nth-child(4n + 4) { color: var(--ctp-pink); }
@@ -2633,7 +2647,7 @@ a {
     gap: 0.35rem 1.1rem;
     margin-top: 1.5rem;
     padding: 0.2rem 0 0.2rem 0.95rem;
-    border-left: 2px solid var(--ctp-mauve);
+    border-left: 2px solid var(--accent);
     font-size: 13.5px;
     line-height: 1.7;
 }
@@ -2642,7 +2656,7 @@ a {
     font-family: var(--font-mono);
     font-size: 11.5px;
     letter-spacing: 0.02em;
-    color: var(--ctp-mauve);
+    color: var(--accent);
     white-space: nowrap;
 }
 
@@ -2654,7 +2668,7 @@ a {
 }
 
 .gh-latest-text:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
@@ -2907,21 +2921,21 @@ a {
     margin: 0 auto;
     min-height: 4px;
     border-radius: 5px 5px 3px 3px;
-    background: color-mix(in srgb, var(--ctp-mauve) 30%, transparent);
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
     transition: filter var(--dur-fast) var(--ease-out),
         background-color var(--dur-fast) var(--ease-out);
 }
 
 .rhythm-bar[data-heat="2"] {
-    background: color-mix(in srgb, var(--ctp-mauve) 56%, transparent);
+    background: color-mix(in srgb, var(--accent) 56%, transparent);
 }
 
 .rhythm-bar[data-heat="3"] {
-    background: color-mix(in srgb, var(--ctp-mauve) 80%, transparent);
+    background: color-mix(in srgb, var(--accent-pink) 85%, transparent);
 }
 
 .rhythm-bar[data-heat="4"] {
-    background: var(--ctp-mauve);
+    background: var(--accent);
 }
 
 .rhythm-bars li:hover .rhythm-bar {
@@ -3080,7 +3094,7 @@ a {
 .lang-dot.lang-html { background: var(--ctp-red); }
 .lang-dot.lang-go { background: var(--ctp-sky); }
 .lang-dot.lang-ruby { background: var(--ctp-maroon); }
-.lang-dot.lang-just { background: var(--ctp-mauve); }
+.lang-dot.lang-just { background: var(--accent); }
 
 /* 最近动态的类型占比：一排小点 + 名字 + 计数 */
 .activity-kinds {
@@ -3119,7 +3133,7 @@ a {
     font-variant-numeric: tabular-nums;
 }
 
-.kind-dot[data-kind="push"] { background: var(--ctp-mauve); }
+.kind-dot[data-kind="push"] { background: var(--accent); }
 .kind-dot[data-kind="star"] { background: var(--ctp-yellow); }
 .kind-dot[data-kind="branch"] { background: var(--ctp-teal); }
 .kind-dot[data-kind="tag"] { background: var(--ctp-peach); }
@@ -3182,7 +3196,7 @@ a {
 }
 
 .activity-list a:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -3238,7 +3252,7 @@ a {
 }
 
 .repo-card:hover {
-    border-bottom-color: var(--ctp-mauve);
+    border-bottom-color: var(--link-hover);
 }
 
 .repo-card-head {
@@ -3262,7 +3276,7 @@ a {
 }
 
 .repo-card-head h3 a:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 .repo-lang {
@@ -3349,7 +3363,7 @@ a {
     bottom: -1px;
     left: 0;
     height: 1.5px;
-    background: var(--ctp-mauve);
+    background: var(--accent);
     border-radius: 1px;
     transform: scaleX(0);
     transform-origin: left center;
@@ -3358,7 +3372,7 @@ a {
 
 .gh-toc a:hover,
 .gh-toc a.is-current {
-    color: var(--ctp-mauve);
+    color: var(--accent);
 }
 
 .gh-toc a:hover::after,
@@ -3407,11 +3421,11 @@ a {
 }
 
 .repo-search input:focus {
-    border-color: var(--ctp-mauve);
+    border-color: var(--accent);
 }
 
 .repo-search input:focus-visible {
-    outline: 2px solid var(--ctp-mauve);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
 
@@ -3443,14 +3457,14 @@ a {
 }
 
 .repo-filter:hover {
-    color: var(--ctp-mauve);
-    border-color: var(--ctp-mauve);
+    color: var(--link-hover);
+    border-color: var(--link-hover);
 }
 
 .repo-filter.is-active {
     color: var(--btn-text);
     background: var(--btn-bg);
-    border-color: var(--btn-bg);
+    border-color: transparent;
 }
 
 .repo-filter.is-active span {
@@ -3478,7 +3492,7 @@ a {
 
 /* 整行扫过时轻轻提亮，描述也跟着亮一点 */
 .gh-repo-row:hover {
-    background: color-mix(in srgb, var(--ctp-mauve) 6%, transparent);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 
 .gh-repo-row:hover .gh-repo-desc {
@@ -3513,7 +3527,7 @@ a {
 
 .gh-repo-name:hover,
 .gh-repo-row:hover .gh-repo-name {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
     text-decoration-color: currentColor;
 }
 
@@ -3575,8 +3589,8 @@ footer.footer {
     content: "";
     display: block;
     height: 2px;
-    /* 两色就够，四色太多显得阔，喵~ */
-    background: linear-gradient(90deg, var(--ctp-mauve), var(--ctp-lavender));
+    /* 紫到粉的两色渐变，别铺得太花喵~ */
+    background: linear-gradient(90deg, var(--ctp-mauve), var(--ctp-pink));
     opacity: 0.85;
 }
 
@@ -3604,7 +3618,7 @@ footer.footer {
 }
 
 .footer-logo:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 .footer-desc {
@@ -3639,7 +3653,7 @@ footer.footer {
 }
 
 .footer-col a:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 .footer-bottom {
@@ -3663,7 +3677,7 @@ footer.footer {
 }
 
 .footer-bottom a:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
     text-decoration-color: currentColor;
 }
 
@@ -3730,7 +3744,7 @@ footer.footer {
 }
 
 .footer-badge:focus-visible {
-    outline: 2px solid var(--ctp-mauve);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
 
@@ -4014,7 +4028,7 @@ body.article-page .post-footer {
     flex-shrink: 0;
     width: 1.6rem;
     height: 1px;
-    background: var(--ctp-mauve);
+    background: var(--accent);
 }
 
 .list-eyebrow-page {
@@ -4064,8 +4078,8 @@ body.article-page .post-footer {
 }
 
 .list-rss:hover {
-    color: var(--ctp-mauve);
-    border-color: var(--ctp-mauve);
+    color: var(--link-hover);
+    border-color: var(--link-hover);
 }
 
 .list-intro {
@@ -4108,7 +4122,7 @@ body.article-page .post-footer {
 }
 
 .feed-item:hover .feed-index {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 .feed-meta {
@@ -4152,12 +4166,12 @@ body.article-page .post-footer {
 }
 
 .feed-item:hover .feed-title a {
-    color: var(--ctp-mauve);
-    text-decoration-color: color-mix(in srgb, var(--ctp-mauve) 45%, transparent);
+    color: var(--link-hover);
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .feed-title a:focus-visible {
-    outline: 2px solid var(--ctp-mauve);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 3px;
 }
@@ -4202,8 +4216,8 @@ body.article-page .post-footer {
     right: 0.9rem;
     width: 7px;
     height: 7px;
-    border-top: 1.5px solid var(--ctp-mauve);
-    border-right: 1.5px solid var(--ctp-mauve);
+    border-top: 1.5px solid var(--accent);
+    border-right: 1.5px solid var(--accent);
     opacity: 0;
     transform: rotate(45deg) translate(-4px, 4px);
     transition: opacity var(--dur) var(--ease-out),
@@ -4248,12 +4262,12 @@ body.article-page .post-footer {
 }
 
 .list-pagination a:hover {
-    color: var(--ctp-mauve);
-    border-color: var(--ctp-mauve);
+    color: var(--link-hover);
+    border-color: var(--link-hover);
 }
 
 .list-pagination a:focus-visible {
-    outline: 2px solid var(--ctp-mauve);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
 
@@ -4263,7 +4277,7 @@ body.article-page .post-footer {
 }
 
 .list-pagination a:hover .arrow {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 .list-pagination .list-pagination-count {
@@ -4310,7 +4324,7 @@ body.article-page .post-footer {
 
 .terms-list a:hover,
 .terms-list a:focus-visible {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
     background: color-mix(in srgb, var(--ctp-surface0) 45%, transparent);
 }
 
@@ -4426,7 +4440,7 @@ body.article-page .post-footer {
 }
 
 .toolchain-name a:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 .toolchain-desc {
@@ -4441,7 +4455,7 @@ body.article-page .post-footer {
     font-family: var(--font-mono);
     font-size: 12px;
     line-height: 1.6;
-    color: var(--ctp-mauve);
+    color: var(--accent);
 }
 
 @media screen and (max-width: 820px) {
@@ -4489,7 +4503,7 @@ body.article-page .post-footer {
 
 .agent-card:hover {
     transform: translateY(-2px);
-    border-color: var(--ctp-mauve);
+    border-color: var(--link-hover);
 }
 
 .agent-logo {
@@ -4540,7 +4554,7 @@ body.article-page .post-footer {
 }
 
 .agent-card:hover .agent-name {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 .agent-desc {
@@ -4628,7 +4642,7 @@ body.about-page .post-single {
 }
 
 .about-figure:hover img {
-    border-color: color-mix(in srgb, var(--ctp-mauve) 60%, var(--border));
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
 }
 
 .about-figure figcaption {
@@ -4879,13 +4893,13 @@ body.tools-page .post-single {
 }
 
 .tools-search:focus-within input {
-    border-color: var(--ctp-mauve);
+    border-color: var(--accent);
     background: color-mix(in srgb, var(--header-bg) 92%, transparent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ctp-mauve) 16%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
 .tools-search:focus-within .tools-search-icon {
-    color: var(--ctp-mauve);
+    color: var(--accent);
 }
 
 .tools-count {
@@ -4919,7 +4933,7 @@ body.tools-page .post-single {
 
 .tool-card {
     display: flex;
-    --tool-accent: var(--ctp-mauve);
+    --tool-accent: var(--accent);
     animation: tool-rise 420ms var(--ease-out) both;
 }
 
@@ -5273,8 +5287,8 @@ body.colors-page .post-single {
 }
 
 .colors-copy:hover {
-    color: var(--ctp-mauve);
-    border-color: color-mix(in srgb, var(--ctp-mauve) 50%, var(--border));
+    color: var(--link-hover);
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
     background: var(--accent-soft);
 }
 
@@ -5363,7 +5377,7 @@ body.colors-page .post-single {
 }
 
 .swatch:focus-visible {
-    outline: 2px solid var(--ctp-mauve);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 12px;
 }
@@ -5924,7 +5938,7 @@ body.colors-page .post-single {
     font-family: var(--font-mono);
     font-size: 12.5px;
     line-height: 1.6;
-    color: var(--ctp-mauve);
+    color: var(--accent);
 }
 
 .os-meme::before {
@@ -6009,7 +6023,7 @@ body.colors-page .post-single {
 }
 
 .home-activity a:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -6040,8 +6054,8 @@ body.colors-page .post-single {
 }
 
 .home-tags a:hover {
-    color: var(--ctp-mauve);
-    border-color: var(--ctp-mauve);
+    color: var(--link-hover);
+    border-color: var(--link-hover);
 }
 
 .home-tags .tag-count {
@@ -6124,7 +6138,7 @@ body.colors-page .post-single {
     z-index: 60;
     width: 100%;
     height: 2px;
-    background: linear-gradient(90deg, var(--ctp-mauve), var(--ctp-lavender));
+    background: linear-gradient(90deg, var(--ctp-mauve), var(--ctp-pink));
     transform: scaleX(0);
     transform-origin: 0 50%;
     pointer-events: none;
@@ -6155,12 +6169,12 @@ details.toc summary {
 }
 
 details.toc summary:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
     background: color-mix(in srgb, var(--ctp-surface1) 55%, transparent);
 }
 
 details.toc summary:focus-visible {
-    outline: 2px solid var(--ctp-mauve);
+    outline: 2px solid var(--accent);
     outline-offset: 1px;
 }
 
@@ -6174,7 +6188,7 @@ details.toc summary .title::before {
     width: 5px;
     height: 5px;
     margin-right: 0.5rem;
-    background: var(--ctp-mauve);
+    background: var(--accent);
     border-radius: 50%;
     vertical-align: 0.15em;
 }
@@ -6224,7 +6238,7 @@ details.toc a {
 
 details.toc a:hover,
 details.toc a:focus-visible {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
     background: color-mix(in srgb, var(--ctp-surface1) 60%, transparent);
 }
 
@@ -6244,7 +6258,7 @@ details.toc a:focus-visible {
         right: 0;
         bottom: -6px;
         height: 1.5px;
-        background: var(--ctp-mauve);
+        background: var(--accent);
         transform: scaleX(0);
         transform-origin: left center;
         transition: transform 0.25s ease;
@@ -6320,7 +6334,7 @@ details.toc a:focus-visible {
 }
 
 .heat-day:hover {
-    outline-color: var(--ctp-mauve);
+    outline-color: var(--link-hover);
 }
 
 /* 首页头像：悬停时边框换成主色 */
@@ -6329,7 +6343,7 @@ details.toc a:focus-visible {
 }
 
 .hero-figure:hover img {
-    border-color: color-mix(in srgb, var(--ctp-mauve) 60%, var(--border));
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
 }
 
 /* 表格正文行：悬停轻轻提亮，长表格更容易追行 */
@@ -6338,7 +6352,7 @@ details.toc a:focus-visible {
 }
 
 .md-content .table-wrap tbody tr:hover {
-    background: color-mix(in srgb, var(--ctp-mauve) 7%, transparent);
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
 }
 
 /* 首页标签：悬停时后面的计数也跟上主色 */
@@ -6347,7 +6361,7 @@ details.toc a:focus-visible {
 }
 
 .home-tags a:hover .tag-count {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 /* 正文中的行内代码：悬停时底色深一点点，像被点了一下 */
@@ -6358,7 +6372,7 @@ details.toc a:focus-visible {
 
 .md-content p code:hover,
 .md-content li code:hover {
-    background: color-mix(in srgb, var(--ctp-mauve) 14%, var(--inline-bg));
+    background: color-mix(in srgb, var(--accent) 14%, var(--inline-bg));
 }
 
 /* ============================================================
@@ -6437,7 +6451,7 @@ details.toc a:focus-visible {
 }
 
 .series-list li::marker {
-    color: var(--ctp-mauve);
+    color: var(--accent);
     font-variant-numeric: tabular-nums;
 }
 
@@ -6447,15 +6461,15 @@ details.toc a:focus-visible {
 }
 
 .series-list a:hover {
-    color: var(--ctp-mauve);
+    color: var(--link-hover);
 }
 
 .series-list .is-current a {
-    color: var(--ctp-mauve);
+    color: var(--accent);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 4px;
-    text-decoration-color: color-mix(in srgb, var(--ctp-mauve) 45%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 /* 相关阅读 */
@@ -6502,12 +6516,12 @@ details.toc a:focus-visible {
 }
 
 .code-toggle:hover {
-    color: var(--ctp-mauve);
-    border-color: var(--ctp-mauve);
+    color: var(--link-hover);
+    border-color: var(--link-hover);
 }
 
 .code-toggle:focus-visible {
-    outline: 2px solid var(--ctp-mauve);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
 
