@@ -66,6 +66,14 @@
     /* 浅色的 pink #ea76cb 只有 2.34:1，压深一档才够字用喵~ */
     --pink-deep: #b02a96;
 
+    /* 标题层级配色：H1 紫、H2 粉、H3 青、H4 桃、H5 绿、H6 蓝，浅色下都压深过对比度喵~ */
+    --heading-1: var(--ctp-mauve);
+    --heading-2: #b02a96;
+    --heading-3: #0e7490;
+    --heading-4: #9c4400;
+    --heading-5: #22702a;
+    --heading-6: #1559d1;
+
     /* 交互色：紫打底、悬停转粉，喵~ */
     --link: var(--accent);
     --link-hover: var(--pink-deep);
@@ -144,6 +152,14 @@
     --accent: var(--ctp-mauve);
     --accent-pink: var(--ctp-pink);
     --pink-deep: var(--ctp-pink);
+
+    /* 深色下直接用 Mocha 原色就够亮啦，喵~ */
+    --heading-1: var(--ctp-mauve);
+    --heading-2: var(--ctp-pink);
+    --heading-3: var(--ctp-teal);
+    --heading-4: var(--ctp-peach);
+    --heading-5: var(--ctp-green);
+    --heading-6: var(--ctp-blue);
 
     --link: var(--accent);
     --link-hover: var(--ctp-pink);
@@ -6655,4 +6671,83 @@ details.toc a:focus-visible {
         justify-content: center;
         gap: 0.6rem;
     }
+}
+
+/* ============================================================
+   标题层级配色：H1 到 H6 各一个颜色
+   H1 紫 → H2 粉 → H3 青 → H4 桃 → H5 绿 → H6 蓝，喵~
+   ============================================================ */
+
+/* H1 紫：页面主标题和正文一级标题 */
+.md-content h1,
+.hero h1,
+.post-title,
+.list-title,
+.page-hero-title,
+.about-title,
+.now-title,
+.tools-title,
+.colors-title,
+.error-title {
+    color: var(--heading-1);
+}
+
+/* Hero 大标题里挑一个词走粉，紫句粉词更好看喵~ */
+.hero h1 .hero-accent {
+    color: var(--heading-2);
+    text-decoration-color: color-mix(in srgb, var(--heading-2) 55%, transparent);
+}
+
+/* H2 粉：区块标题与正文二级标题 */
+.md-content h2,
+.section-head h2,
+.home-close h2,
+.feed-title a,
+.archive-year-header,
+.archive-year-header a,
+.gh-panel-head h2,
+.gh-section-head h2,
+.palette-group-head h2,
+.colors-preview-head h2 {
+    color: var(--heading-2);
+}
+
+/* H3 青：卡片标题、归档条和正文三级标题 */
+.md-content h3,
+.post-row h3,
+.post-row h3 a,
+.repo-card-head h3,
+.repo-card-head h3 a,
+.stack-group h3,
+.rhythm-head h3,
+.archive-month-header,
+.archive-month-header a,
+.archive-entry-title {
+    color: var(--heading-3);
+}
+
+/* H4 桃：正文四级标题 */
+.md-content h4 {
+    color: var(--heading-4);
+}
+
+/* H5 绿：正文五级标题 */
+.md-content h5 {
+    margin: 1.5rem 0 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--heading-5);
+}
+
+/* H6 蓝：正文六级标题 */
+.md-content h6 {
+    margin: 1.3rem 0 0.45rem;
+    font-family: var(--font-serif);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--heading-6);
 }
