@@ -96,6 +96,8 @@ hugo gen chromastyles --style=catppuccin-mocha > assets/css/extended/chroma-moch
 
 推送到 `main` 后由 `.github/workflows/hugo.yml` 自动构建并发布到 GitHub Pages，也可以在 Actions 页面手动触发。
 
+workflow 另有一条每日定时（UTC 19:00）触发：构建前重新抓取 GitHub 数据，有变化就以 `chore(data): sync GitHub stats` 提交回 `main`，站点上的星数、动态与贡献热力图因此会自己保持新鲜。
+
 ## 说明
 
 仓库里的 `.agents/`、`.pi/`、`bugs/` 属于本地工具与草稿，不会提交。协作与风格约定见 [AGENTS.md](./AGENTS.md)。

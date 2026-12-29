@@ -3,6 +3,9 @@ name: Deploy Hugo site to Pages
 on:
   push:
     branches: ["main"]
+  # 每天定时刷一次 GitHub 数据；UTC 19:00 = 北京 03:00
+  schedule:
+    - cron: "0 19 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,6 +24,9 @@ defaults:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # 定时任务抓到新数据时，要能把 data/*.yaml 快照提交回仓库
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -38,6 +44,25 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/sync-github.py
+
+      # 抓到新数据就提交快照，下次构建不必依赖实时抓取
+      # （GITHUB_TOKEN 发起的 push 不会再触发 workflow，不会自我循环）
+      - name: Commit data snapshot
+        continue-on-error: true
+        run: |
+          if [ -z "$(git status --porcelain -- data/)" ]; then
+            echo "data/ 无变化，跳过提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "chore(data): sync GitHub stats"
+          # 构建期间有人推了 main 就会被拒，rebase 后再试一次
+          if ! git push origin HEAD:main; then
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
+          fi
 
       - name: Build
         run: hugo --gc --minify

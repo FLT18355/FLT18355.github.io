@@ -108,6 +108,8 @@ python3 scripts/sync-github.py   # 用本地 gh 的登录态抓一遍
 - 只统计公开仓库，私有仓库不会出现在列表里。
 - CI 在 `hugo --gc --minify` 之前会跑一次脚本（`.github/workflows/hugo.yml`），抓不到就沿用仓库里的旧数据，不会阻断部署。
 - 想让线上数据是最新的，本地改完数据文件要一并提交；否则部署时 CI 虽然会重新抓，但仓库里的快照还是旧的。
+- workflow 还有一条 `schedule`（每天 UTC 19:00，即北京 03:00）。定时构建抓到新数据时会以 `chore(data): sync GitHub stats` 自动提交回 `main`，所以仓库快照会自己更新。
+- 自动提交靠 build job 里显式声明的 `contents: write`；仓库的默认 workflow 权限是 read，若哪天 push 被拒，检查 Settings → Actions → General 的 Workflow permissions。
 
 ## 提交与协作
 
