@@ -1038,6 +1038,98 @@ a {
     color: var(--ctp-blue);
 }
 
+/* 提示、候选、补不动时的清单，都退成暗色，喵~ */
+.term-hint {
+    color: var(--term-dim);
+}
+
+/* help：两列排开，左边命令能点、右边是说明 */
+.term-help {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1.15rem;
+    align-items: baseline;
+}
+
+.term-help-group {
+    grid-column: 1 / -1;
+    margin: 0.5rem 0 0.1rem;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--term-dim);
+}
+
+.term-help-group:first-child {
+    margin-top: 0;
+}
+
+/* 拆开当网格子项排，两列才对得齐，喵~ */
+.term-help-row {
+    display: contents;
+}
+
+.term-cmd {
+    justify-self: start;
+    padding: 0;
+    font: inherit;
+    color: var(--term-text);
+    background: none;
+    border: 0;
+    border-radius: 3px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.term-cmd:hover {
+    color: var(--term-prompt);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.term-cmd:focus-visible {
+    outline: 2px solid var(--term-prompt);
+    outline-offset: 2px;
+}
+
+.term-help-desc {
+    color: var(--term-muted);
+}
+
+/* neofetch：左边 ASCII 猫，右边信息行，喵~ */
+.term-fetch-row {
+    display: grid;
+    grid-template-columns: 9ch minmax(0, 1fr);
+    column-gap: 1.15rem;
+    align-items: baseline;
+}
+
+.term-fetch-art {
+    color: var(--term-prompt);
+    white-space: pre;
+}
+
+.term-fetch-info {
+    color: var(--term-muted);
+}
+
+.term-key {
+    display: inline-block;
+    /* Editor 是最长的标签（6ch），留到 8ch 值才能齐 */
+    min-width: 8ch;
+    color: var(--ctp-teal);
+}
+
+/* 窄屏放不下两列，图形让开，信息独占一行 */
+@media screen and (max-width: 480px) {
+    .term-fetch-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .term-fetch-art {
+        display: none;
+    }
+}
+
 .hero-term-input {
     display: flex;
     align-items: baseline;

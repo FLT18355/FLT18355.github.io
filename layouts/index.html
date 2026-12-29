@@ -22,25 +22,54 @@
 
             {{- /* 假终端：命令数据在下面统一注入，喵~ */}}
             {{- $postItems := slice }}
-            {{- range $posts }}{{ $postItems = $postItems | append (dict "text" .Title "href" .RelPermalink) }}{{ end }}
+            {{- range $posts }}{{ $postItems = $postItems | append (dict "key" .Title "text" .Title "href" .RelPermalink) }}{{ end }}
             {{- $nowLines := slice }}
             {{- range hugo.Data.now.items }}{{ $nowLines = $nowLines | append (printf "%s：%s" .label .text) }}{{ end }}
+            {{- /* 最近更新的仓库，open 用它跳转喵~ */}}
+            {{- $repoItems := slice }}
+            {{- range first 5 $recentRepos }}
+            {{- $meta := .desc }}
+            {{- if .stars }}{{ $meta = printf "%s · Star %d" $meta .stars }}{{ end }}
+            {{- $repoItems = $repoItems | append (dict "key" .name "text" (printf "%s — %s" .name $meta) "href" .url) }}
+            {{- end }}
+            {{- $toolItems := slice }}
+            {{- range hugo.Data.tools.items }}
+            {{- $label := printf "%s · %s" .name .category }}
+            {{- with .note }}{{ $label = printf "%s · %s" $label . }}{{ end }}
+            {{- $toolItems = $toolItems | append (dict "key" .name "text" $label "href" .href) }}
+            {{- end }}
+            {{- $stackLines := slice }}
+            {{- range hugo.Data.stack }}{{ $stackLines = $stackLines | append (printf "%s：%s" .category (delimit .items " · ")) }}{{ end }}
+            {{- $contribLines := slice
+                (printf "%d 次提交，活跃 %d 天，单日最高 %d 次。" $contrib.total $contrib.active_days $contrib.max)
+                (printf "统计区间 %s — %s" $contrib.start $contrib.end)
+                (printf "%d 个公开仓库，共 %d 颗 Star。" (len $gh.repos) $gh.profile.stars)
+            }}
+            {{- /* neofetch 的主机信息行，喵~ */}}
+            {{- $fetchLines := slice
+                (dict "k" "OS" "v" "Arch Linux · Termux proot")
+                (dict "k" "Shell" "v" "fish")
+                (dict "k" "Editor" "v" "Neovim")
+                (dict "k" "语言" "v" "Rust / TypeScript / Lua")
+                (dict "k" "主题" "v" "Catppuccin Mocha")
+                (dict "k" "站点" "v" "Hugo + PaperMod")
+                (dict "k" "仓库" "v" (printf "%d 个公开仓库，Star %d" (len $gh.repos) $gh.profile.stars))
+                (dict "k" "贡献" "v" (printf "%d 次 / %d 天" $contrib.total $contrib.active_days))
+            }}
             {{- $term := dict
                 "whoami" (slice "FLT18355 — 用 Rust 写终端工具和小程序。")
                 "about" (slice "主要使用 Rust，关注终端里的工具：" "怎么让命令行程序更快、更顺手，也更好看。" "平时写 TUI 小工具、维护 dotfiles，把过程记在这个站里。")
                 "ls" (slice "about/  archives/  colors/  github/  now/  posts/  tools/")
                 "posts" $postItems
+                "repos" $repoItems
+                "tools" $toolItems
+                "stack" $stackLines
+                "contrib" $contribLines
                 "now" $nowLines
+                "fetch" $fetchLines
                 "github" (slice "https://github.com/FLT18355")
                 "rss" (slice ("index.xml" | absURL))
                 "neko" (slice " /\\_/\\  喵~" "( o.o )" " > ^ <")
-                "help" (slice
-                    "可用命令"
-                    "  help    whoami   now      posts    ls       cat"
-                    "  github  theme    date     echo     rss      neko"
-                    "  clear"
-                    "Tab 补全 · ↑↓ 历史 · Ctrl+L 清屏"
-                )
             }}
             <div class="hero-term" data-term>
                 <script type="application/json" data-term-data>{{ $term | jsonify | safeJS }}</script>
@@ -55,18 +84,20 @@
                         <p class="term-out">FLT18355 — 用 Rust 写终端工具和小程序。</p>
                     </div>
                     <form class="hero-term-input" data-term-form hidden>
-                        <label class="visually-hidden" for="termInput">在终端里敲命令，回车执行，Tab 补全，上下箭头翻历史</label>
+                        <label class="visually-hidden" for="termInput">在终端里敲命令，回车执行，Tab 补全，上下箭头翻历史，Ctrl+R 反向搜索</label>
                         <span class="term-prompt" aria-hidden="true">&#10095;</span>
                         <span class="term-field">
                             <span class="term-measure" data-term-measure aria-hidden="true"></span>
-                            <input id="termInput" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="敲 help，Tab 补全">
+                            <input id="termInput" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入 help 查看命令，Tab 补全">
                             <span class="term-suggest" data-term-suggest aria-hidden="true"></span>
                         </span>
                     </form>
                     <div class="hero-term-chips" data-term-chips hidden>
                         <button type="button" data-term-cmd="help">help</button>
-                        <button type="button" data-term-cmd="now">now</button>
+                        <button type="button" data-term-cmd="neofetch">neofetch</button>
+                        <button type="button" data-term-cmd="stack">stack</button>
                         <button type="button" data-term-cmd="posts">posts</button>
+                        <button type="button" data-term-cmd="theme">theme</button>
                         <button type="button" data-term-cmd="clear">clear</button>
                     </div>
                 </div>

@@ -204,8 +204,61 @@
     var data = {};
     try { data = JSON.parse(dataEl.textContent); } catch (e) { data = {}; }
 
-    var COMMANDS = ["help", "whoami", "now", "posts", "ls", "cat", "github", "theme", "date", "echo", "rss", "neko", "clear"];
-    var FILES = Object.keys(data).filter(function (key) { return key !== "help" && key !== "neko"; });
+    /* help 的分组清单，顺序就是显示的顺序
+       格式是 [分组名, [[命令, 说明], ...]] */
+    var HELP = [
+        ["身份与站点", [
+            ["whoami", "输出一句话简介"],
+            ["about", "输出个人介绍"],
+            ["now", "输出当前正在做的事"],
+            ["github", "输出 GitHub 主页地址"],
+            ["rss", "输出 RSS 订阅地址"]
+        ]],
+        ["内容", [
+            ["posts", "列出最近三篇文章"],
+            ["repos", "列出最近更新的公开仓库"],
+            ["tools", "列出在用的工具"],
+            ["stack", "列出技术栈"],
+            ["contrib", "输出贡献统计"],
+            ["open", "按名字打开条目，如 open dotfiles"]
+        ]],
+        ["终端", [
+            ["neofetch", "输出系统与站点信息"],
+            ["neko", "输出一只 ASCII 猫"],
+            ["theme", "切换深浅色主题，可指定 dark / light"],
+            ["date", "输出当前时间"],
+            ["echo", "原样输出参数"],
+            ["history", "列出最近十条命令"],
+            ["ls", "列出示例目录"],
+            ["cat", "输出示例文件内容，如 cat about"],
+            ["clear", "清空输出"]
+        ]]
+    ];
+
+    /* 常用别名，敲得短一点，喵~ */
+    var ALIAS = { "?": "help", ll: "ls", cls: "clear" };
+
+    var COMMANDS = [];
+    HELP.forEach(function (group) {
+        group[1].forEach(function (item) {
+            if (COMMANDS.indexOf(item[0]) === -1) COMMANDS.push(item[0]);
+        });
+    });
+
+    /* 数据里有内容的都能 cat；ls 和 fetch 不是文件，喵~ */
+    var NOT_FILES = ["ls", "fetch"];
+    var FILES = Object.keys(data).filter(function (key) { return NOT_FILES.indexOf(key) === -1; });
+
+    /* 所有带链接的条目，open 就在这里面找，喵~ */
+    var ROWS = [];
+    Object.keys(data).forEach(function (key) {
+        var value = data[key];
+        if (!Array.isArray(value)) return;
+        value.forEach(function (item) {
+            if (item && typeof item === "object" && item.href) ROWS.push(item);
+        });
+    });
+
     var STORE = "term-history";
 
     /* 历史存在本地，下次来还能翻，喵~ */
@@ -214,10 +267,12 @@
     if (!Array.isArray(history)) history = [];
     var cursor = history.length;
     var suggestion = "";
+    var draft = null;      /* 按上箭头之前打到一半的内容，喵~ */
+    var revIndex = -1;     /* Ctrl+R 反向搜索翻到哪一条了 */
 
     function remember(text) {
         if (history[history.length - 1] !== text) history.push(text);
-        if (history.length > 30) history = history.slice(-30);
+        if (history.length > 50) history = history.slice(-50);
         cursor = history.length;
         try { localStorage.setItem(STORE, JSON.stringify(history)); } catch (e) {}
     }
@@ -260,8 +315,8 @@
 
     function row(item) {
         var p = document.createElement("p");
+        p.className = "term-out";
         if (item && typeof item === "object" && item.href) {
-            p.className = "term-out";
             var a = document.createElement("a");
             a.href = item.href;
             a.textContent = item.text;
@@ -271,7 +326,6 @@
             }
             p.appendChild(a);
         } else {
-            p.className = "term-out";
             appendRich(p, item);
         }
         log.appendChild(p);
@@ -286,34 +340,162 @@
         });
     }
 
+    /* help：两列排开，命令本身是个按钮，点一下就填进输入框，喵~ */
+    function help() {
+        var wrap = document.createElement("div");
+        wrap.className = "term-help";
+        HELP.forEach(function (group) {
+            var head = document.createElement("p");
+            head.className = "term-help-group";
+            head.textContent = group[0];
+            wrap.appendChild(head);
+            group[1].forEach(function (item) {
+                var p = document.createElement("p");
+                p.className = "term-help-row";
+                var cmd = document.createElement("button");
+                cmd.type = "button";
+                cmd.className = "term-cmd";
+                cmd.setAttribute("data-term-fill", item[0]);
+                cmd.textContent = item[0];
+                var desc = document.createElement("span");
+                desc.className = "term-help-desc";
+                desc.textContent = item[1];
+                p.appendChild(cmd);
+                p.appendChild(desc);
+                wrap.appendChild(p);
+            });
+        });
+        log.appendChild(wrap);
+        line("Tab 补全 · Ctrl+R 反向搜索 · ↑↓ 历史 · Ctrl+L 清屏", "term-hint");
+        stamp();
+    }
+
+    /* neofetch：左边一只黑猫，右边主机信息，喵~ */
+    var CAT_ART = [
+        "  /\\_/\\  ",
+        " ( o.o ) ",
+        "  > ^ <  ",
+        " /|   |\\ ",
+        "(_|___|_)",
+        "   | |   ",
+        "   | |   ",
+        "  _| |_  ",
+        " /     \\ ",
+        "|_______|"
+    ];
+
+    function neofetch() {
+        /* 标题和分隔线跟着长度自己长，加长主机名也不会跑偏 */
+        var head = "FLT18355@github";
+        var info = [["", head], ["", Array(head.length + 1).join("─")]];
+        (Array.isArray(data.fetch) ? data.fetch : []).forEach(function (item) {
+            info.push([item.k || "", item.v || ""]);
+        });
+
+        var wrap = document.createElement("div");
+        wrap.className = "term-fetch";
+        var rows = Math.max(CAT_ART.length, info.length);
+        for (var i = 0; i < rows; i++) {
+            var p = document.createElement("p");
+            p.className = "term-fetch-row";
+
+            var art = document.createElement("span");
+            art.className = "term-fetch-art";
+            art.textContent = CAT_ART[i] || "";
+
+            var text = document.createElement("span");
+            text.className = "term-fetch-info";
+            var pair = info[i];
+            if (pair) {
+                if (pair[0]) {
+                    var key = document.createElement("span");
+                    key.className = "term-key";
+                    key.textContent = pair[0];
+                    text.appendChild(key);
+                }
+                text.appendChild(document.createTextNode(pair[1]));
+            }
+
+            p.appendChild(art);
+            p.appendChild(text);
+            wrap.appendChild(p);
+        }
+        log.appendChild(wrap);
+        stamp();
+    }
+
+    function printHistory() {
+        if (!history.length) {
+            line("history: 暂无记录", "term-out");
+            return;
+        }
+        var start = Math.max(0, history.length - 10);
+        for (var i = start; i < history.length; i++) {
+            line("  " + (i + 1) + "  " + history[i], "term-out");
+        }
+    }
+
     function setTheme(next) {
         document.documentElement.dataset.theme = next;
         try { localStorage.setItem("pref-theme", next); } catch (e) {}
     }
 
-    /* ---------- fish 式自动建议 ---------- */
+    /* ---------- 补全：命令名 / cat 的文件 / open 的条目 / theme 的参数 ---------- */
+    function commonPrefix(list) {
+        var prefix = list[0] || "";
+        for (var i = 1; i < list.length; i++) {
+            var j = 0;
+            while (j < prefix.length && j < list[i].length && prefix[j].toLowerCase() === list[i][j].toLowerCase()) j++;
+            prefix = prefix.slice(0, j);
+            if (!prefix) break;
+        }
+        return prefix;
+    }
+
+    function openTargets() {
+        return ROWS.map(function (item) { return item.key || item.text; });
+    }
+
+    function poolFor(head) {
+        if (head === "cat") return FILES;
+        if (head === "open") return openTargets();
+        if (head === "theme") return ["dark", "light"];
+        return [];
+    }
+
+    /* 这次补全用的池子、从第几个字符开始补、补完要不要跟空格，喵~ */
+    function completionFor(value) {
+        var space = value.indexOf(" ");
+        if (space === -1) return { pool: COMMANDS, start: 0, suffix: " " };
+        return { pool: poolFor(value.slice(0, space).toLowerCase()), start: space + 1, suffix: "" };
+    }
+
+    function matchesFor(value) {
+        var here = completionFor(value);
+        if (!here.pool.length) return null;
+        var typed = value.slice(here.start).toLowerCase();
+        var hits = here.pool.filter(function (item) {
+            var lower = item.toLowerCase();
+            return lower.indexOf(typed) === 0 && lower !== typed;
+        });
+        return { here: here, typed: typed, hits: hits };
+    }
+
+    /* fish 式自动建议：先看历史，再看补全池，喵~ */
     function suggestFor(value) {
         if (!value) return "";
         var lower = value.toLowerCase();
         var i;
 
-        /* 先看历史，和 fish 一样优先复用自己打过的，喵~ */
         for (i = history.length - 1; i >= 0; i--) {
             if (history[i].length > value.length && history[i].slice(0, value.length).toLowerCase() === lower) {
                 return history[i].slice(value.length);
             }
         }
 
-        /* 再看命令名和 cat 的文件名 */
-        var pool = COMMANDS.slice();
-        if (/^cat\s/i.test(value)) {
-            var typed = value.slice(value.indexOf(" ") + 1).toLowerCase();
-            if (!typed) return FILES.length ? FILES[0] : "";
-            var fileHit = FILES.filter(function (f) { return f.slice(0, typed.length) === typed && f !== typed; })[0];
-            return fileHit ? fileHit.slice(typed.length) : "";
-        }
-        var hit = pool.filter(function (c) { return c.slice(0, lower.length) === lower && c !== lower; })[0];
-        return hit ? hit.slice(lower.length) : "";
+        var match = matchesFor(value);
+        if (!match || !match.hits.length) return "";
+        return match.hits[0].slice(match.typed.length);
     }
 
     function textWidth(str) {
@@ -327,7 +509,8 @@
         var value = input.value;
         /* 只在光标停在行尾、且内容没横向滚出去时提示，喵~
            不能用 scrollWidth 判，光标本身就会把宽度撑大 */
-        var atEnd = input.selectionStart === null || input.selectionStart === undefined || input.selectionStart === value.length;
+        var start = input.selectionStart;
+        var atEnd = start === null || start === undefined || start === value.length;
         suggestion = atEnd && !(input.scrollLeft > 0) ? suggestFor(value) : "";
         if (!suggestion) {
             suggestEl.textContent = "";
@@ -350,9 +533,44 @@
         stamp();
     }
 
+    /* !! 和 !n 复用历史，跟真 shell 一样，喵~ */
+    function expandBang(text) {
+        if (text === "!!") return history.length ? history[history.length - 1] : text;
+        var hit = /^!(\d+)$/.exec(text);
+        if (hit) return history[parseInt(hit[1], 10) - 1] || text;
+        return text;
+    }
+
+    /* open：在带链接的条目里找，找到就新开一页，喵~ */
+    function open(key, plain) {
+        if (!key) {
+            line("open: 缺少参数，如 open dotfiles", "term-err");
+            return;
+        }
+        var exact = ROWS.filter(function (item) { return (item.key || "").toLowerCase() === key; });
+        var hits = exact.length ? exact : ROWS.filter(function (item) {
+            if ((item.key || "").toLowerCase().indexOf(key) === 0) return true;
+            return item.text.toLowerCase().indexOf(key) !== -1;
+        });
+
+        if (!hits.length) {
+            line("open: 未匹配到 " + plain + "，可用范围：posts / repos / tools", "term-err");
+            return;
+        }
+        if (hits.length > 1) {
+            print(hits);
+            line("open: 匹配到 " + hits.length + " 个条目，请指定更完整的名字", "term-err");
+            return;
+        }
+
+        var target = hits[0];
+        window.open(target.href, "_blank", "noopener");
+        line("open: " + (target.key || target.text) + " → " + target.href, "term-out");
+    }
+
     /* ---------- 执行 ---------- */
     function run(raw) {
-        var text = String(raw).trim();
+        var text = expandBang(String(raw).trim());
         if (!text) return;
 
         echo(text);
@@ -360,10 +578,28 @@
 
         var parts = text.split(/\s+/);
         var cmd = parts[0].toLowerCase();
-        var arg = parts.slice(1).join(" ").toLowerCase();
+        cmd = ALIAS[cmd] || cmd;
+        var args = parts.slice(1);
+        var arg = args.join(" ").toLowerCase();
 
         if (cmd === "clear") {
             log.textContent = "";
+            return;
+        }
+        if (cmd === "help") {
+            help();
+            return;
+        }
+        if (cmd === "neofetch") {
+            neofetch();
+            return;
+        }
+        if (cmd === "history") {
+            printHistory();
+            return;
+        }
+        if (cmd === "open") {
+            open(arg, args.join(" "));
             return;
         }
         if (cmd === "theme") {
@@ -378,34 +614,34 @@
             return;
         }
         if (cmd === "echo") {
-            line(parts.slice(1).join(" "), "term-out");
+            line(args.join(" "), "term-out");
             return;
         }
         if (cmd === "cat") {
-            var files = parts.slice(1).map(function (f) { return f.toLowerCase(); });
-            if (!files.length) {
-                line("cat: 要跟一个文件名，试试 " + FILES.join(" / "), "term-err");
+            if (!args.length) {
+                line("cat: 缺少文件名，可选：" + FILES.join(" / "), "term-err");
                 return;
             }
-            files.forEach(function (name) {
-                if (data[name]) print(data[name]);
-                else line("cat: " + name + ": 没有这个文件", "term-err");
+            args.forEach(function (name) {
+                var key = name.toLowerCase();
+                if (data[key]) print(data[key]);
+                else line("cat: " + key + ": 没有这个文件", "term-err");
             });
             return;
         }
         /* ls 的目录名单独上色，跟真终端一个样，喵~ */
         if (cmd === "ls") {
             var dirs = String((data.ls || [])[0] || "").split(/\s+/).filter(Boolean);
-            var row = document.createElement("p");
-            row.className = "term-out";
+            var dirRow = document.createElement("p");
+            dirRow.className = "term-out";
             dirs.forEach(function (name, i) {
-                if (i) row.appendChild(document.createTextNode("   "));
+                if (i) dirRow.appendChild(document.createTextNode("   "));
                 var span = document.createElement("span");
                 span.className = "term-dir";
                 span.textContent = name;
-                row.appendChild(span);
+                dirRow.appendChild(span);
             });
-            log.appendChild(row);
+            log.appendChild(dirRow);
             stamp();
             return;
         }
@@ -413,7 +649,7 @@
             print(data[cmd]);
             return;
         }
-        line(cmd + ": 不认识的命令，敲 help 看看", "term-err");
+        line(cmd + ": 未知命令，可执行 help 查看", "term-err");
     }
 
     /* ---------- 输入 ---------- */
@@ -421,32 +657,54 @@
         event.preventDefault();
         run(input.value);
         input.value = "";
+        draft = null;
+        revIndex = -1;
         refresh();
     });
 
-    input.addEventListener("input", refresh);
+    input.addEventListener("input", function () {
+        revIndex = -1;
+        refresh();
+    });
 
     input.addEventListener("keydown", function (event) {
+        var value = input.value;
+        var start = input.selectionStart;
+        var end = input.selectionEnd;
+        var caretAtEnd = start === null || start === undefined || (start === value.length && end === value.length);
+
+        /* Tab：能补就补；补不动了就把候选列出来，跟 fish 一样，喵~ */
         if (event.key === "Tab") {
-            /* Tab 补全，喵~ */
             event.preventDefault();
-            if (suggestion) {
-                input.value = input.value + suggestion;
+            var match = matchesFor(value);
+            if (!match || !match.hits.length) return;
+            if (match.hits.length === 1) {
+                input.value = value.slice(0, match.here.start) + match.hits[0] + match.here.suffix;
                 refresh();
+                return;
             }
+            var prefix = commonPrefix(match.hits);
+            if (prefix.length > match.typed.length) {
+                input.value = value.slice(0, match.here.start) + prefix;
+                refresh();
+                return;
+            }
+            line(match.hits.slice(0, 14).join("   "), "term-hint");
             return;
         }
 
-        if (event.key === "ArrowRight" && suggestion && input.selectionStart === input.value.length) {
+        if (event.key === "ArrowRight" && suggestion && caretAtEnd) {
             event.preventDefault();
-            input.value = input.value + suggestion;
+            input.value = value + suggestion;
             refresh();
             return;
         }
 
+        /* 上下箭头翻历史，翻回来的时候把打到一半的留着，喵~ */
         if (event.key === "ArrowUp") {
             event.preventDefault();
             if (!history.length) return;
+            if (cursor === history.length) draft = value;
             cursor = Math.max(0, cursor - 1);
             input.value = history[cursor] || "";
             refresh();
@@ -456,36 +714,104 @@
         if (event.key === "ArrowDown") {
             event.preventDefault();
             cursor = Math.min(history.length, cursor + 1);
-            input.value = history[cursor] || "";
+            input.value = cursor === history.length ? (draft || "") : (history[cursor] || "");
             refresh();
             return;
         }
 
         if (event.key === "Escape") {
             input.value = "";
+            draft = null;
+            revIndex = -1;
             refresh();
             input.blur();
             return;
         }
 
-        /* Ctrl+L 清屏，Ctrl+C 扔掉这行，按终端习惯来喵~ */
-        if (event.ctrlKey && (event.key === "l" || event.key === "L")) {
-            event.preventDefault();
-            log.textContent = "";
-            return;
-        }
-        if (event.ctrlKey && (event.key === "c" || event.key === "C")) {
-            event.preventDefault();
-            input.value = "";
-            refresh();
-            return;
+        if (event.ctrlKey && !event.altKey && !event.metaKey) {
+            var key = event.key.toLowerCase();
+
+            /* Ctrl+R 反向搜索历史，接着按就继续往前翻，喵~ */
+            if (key === "r") {
+                event.preventDefault();
+                if (!history.length) return;
+                var needle = value.toLowerCase();
+                var from = revIndex < 0 ? history.length : revIndex;
+                for (var i = from - 1; i >= 0; i--) {
+                    if (!needle || history[i].toLowerCase().indexOf(needle) !== -1) {
+                        revIndex = i;
+                        input.value = history[i];
+                        refresh();
+                        return;
+                    }
+                }
+                revIndex = -1;
+                line("reverse-i-search: 没有更早的匹配了", "term-hint");
+                return;
+            }
+
+            if (key === "l") {
+                event.preventDefault();
+                log.textContent = "";
+                return;
+            }
+            if (key === "c") {
+                event.preventDefault();
+                input.value = "";
+                draft = null;
+                refresh();
+                return;
+            }
+            /* 行首、行尾、往前删，按终端的习惯来，喵~ */
+            if (key === "a") {
+                event.preventDefault();
+                input.setSelectionRange(0, 0);
+                return;
+            }
+            if (key === "e") {
+                event.preventDefault();
+                input.setSelectionRange(value.length, value.length);
+                return;
+            }
+            if (key === "u") {
+                event.preventDefault();
+                var at = start || 0;
+                input.value = value.slice(at);
+                input.setSelectionRange(0, 0);
+                refresh();
+                return;
+            }
+            if (key === "k") {
+                event.preventDefault();
+                var pos = start || 0;
+                input.value = value.slice(0, pos);
+                input.setSelectionRange(pos, pos);
+                refresh();
+                return;
+            }
+            if (key === "w") {
+                event.preventDefault();
+                var head = value.slice(0, start || 0).replace(/\s*\S+\s*$/, "");
+                input.value = head + value.slice(start || 0);
+                input.setSelectionRange(head.length, head.length);
+                refresh();
+                return;
+            }
         }
     });
 
-    /* 点终端任意位置就聚焦，像真的终端一样，喵~ */
+    /* 点终端任意位置就聚焦，像真的终端一样，喵~
+       help 里的命令是个按钮，点一下填进输入框 */
     root.addEventListener("click", function (event) {
-        if (event.target.tagName === "INPUT" || event.target.tagName === "BUTTON") return;
-        if (event.target.tagName === "A") return;
+        var fill = event.target.closest ? event.target.closest("[data-term-fill]") : null;
+        if (fill) {
+            input.value = fill.getAttribute("data-term-fill") + " ";
+            input.focus();
+            refresh();
+            return;
+        }
+        var tag = event.target.tagName;
+        if (tag === "INPUT" || tag === "BUTTON" || tag === "A") return;
         input.focus();
     });
 
