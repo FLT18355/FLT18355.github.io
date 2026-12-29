@@ -32,7 +32,7 @@
                 {{- range hugo.Data.badges }}
                 {{- $badge := . }}
                 {{- with resources.Get $badge.svg }}
-                <a class="footer-badge" href="{{ $badge.href }}" target="_blank" rel="noopener noreferrer" title="{{ $badge.title }}" aria-label="Works with {{ $badge.name }}">
+                <a class="footer-badge" href="{{ $badge.href }}" target="_blank" rel="noopener noreferrer" title="{{ $badge.title }}" aria-label="{{ $badge.label | default $badge.name }}">
                     {{- /* 链接已经有名字了，里面的 svg 就退成纯图形，免得读屏读两遍喵~ */}}
                     {{- .Content | replaceRE `role="img" aria-label="[^"]*"` `aria-hidden="true" focusable="false"` | safeHTML }}
                 </a>

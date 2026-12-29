@@ -3743,7 +3743,8 @@ footer.footer {
 }
 
 /* 徽章内部按角色换色，跟 Catppuccin 变量走喵~
-   1. 左边方块底  2. 右侧底板  3. 猫脸图标  4. 白字  5. 灰字 */
+   1. 左边方块底  2. 右侧底板  3. 猫脸图标  4. 主字  5. 灰字
+   SVG 里是 Mocha 的色值，换主题时靠下面这几条映射到变量 */
 .footer-badge svg > rect:first-of-type {
     fill: var(--badge-frame);
 }
@@ -3752,14 +3753,17 @@ footer.footer {
     fill: var(--badge-plate);
 }
 
-.footer-badge svg > path[fill="#1F1F1F"] {
+.footer-badge svg path[fill="#11111b"],
+.footer-badge svg path[fill="#1F1F1F"] {
     fill: var(--badge-mark);
 }
 
+.footer-badge svg path[fill="#cdd6f4"],
 .footer-badge svg path[fill="#EEEEEE"] {
     fill: var(--badge-text);
 }
 
+.footer-badge svg path[fill="#a6adc8"],
 .footer-badge svg path[fill="#AEAEAE"] {
     fill: var(--badge-muted);
 }
