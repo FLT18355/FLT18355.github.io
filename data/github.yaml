@@ -2,7 +2,7 @@ profile:
   login: "FLT18355"
   name: "FLT"
   url: "https://github.com/FLT18355"
-  followers: 81
+  followers: 80
   following: 85
   stars: 24
   joined: "2025-06-21"
@@ -26,12 +26,12 @@ languages:
   - name: "TypeScript"
     count: 2
     color: "#89b4fa"
-  - name: "CSS"
-    count: 1
-    color: "#74c7ec"
   - name: "Ruby"
     count: 1
     color: "#eba0ac"
+  - name: "CSS"
+    count: 1
+    color: "#74c7ec"
   - name: "Go"
     count: 1
     color: "#89dceb"
@@ -49,6 +49,22 @@ languages:
     color: "#6c7086"
 
 repos:
+  - name: "homebrew-nekos"
+    desc: "个人 Homebrew tap。"
+    language: "Ruby"
+    stars: 0
+    updated: "2026-12-29"
+    url: "https://github.com/FLT18355/homebrew-nekos"
+    fork: false
+    pinned: false
+  - name: "dotfiles"
+    desc: "个人终端与开发环境配置。"
+    language: "Python"
+    stars: 0
+    updated: "2026-12-29"
+    url: "https://github.com/FLT18355/dotfiles"
+    fork: false
+    pinned: false
   - name: "FLT18355.github.io"
     desc: "GitHub Pages 个人主页源码。"
     language: "CSS"
@@ -65,14 +81,6 @@ repos:
     url: "https://github.com/FLT18355/earth"
     fork: false
     pinned: false
-  - name: "dotfiles"
-    desc: "个人终端与开发环境配置。"
-    language: "Python"
-    stars: 0
-    updated: "2026-12-29"
-    url: "https://github.com/FLT18355/dotfiles"
-    fork: false
-    pinned: false
   - name: "gitx-tui"
     desc: "终端里的 GitHub 工作台，基于 ratatui 与 crossterm。"
     language: "Rust"
@@ -81,14 +89,6 @@ repos:
     url: "https://github.com/FLT18355/gitx-tui"
     fork: false
     pinned: true
-  - name: "homebrew-nekos"
-    desc: "个人 Homebrew tap。"
-    language: "Ruby"
-    stars: 0
-    updated: "2026-12-27"
-    url: "https://github.com/FLT18355/homebrew-nekos"
-    fork: false
-    pinned: false
   - name: "FLT18355"
     desc: "GitHub 个人资料 README。"
     language: ""
@@ -203,10 +203,22 @@ repos:
     pinned: false
 
 activity:
+  - date: "2026-12-29"
+    text: "更新了 earth 仓库"
+    type: push
+    url: "https://github.com/FLT18355/earth"
+  - date: "2026-12-29"
+    text: "更新了 dotfiles 仓库"
+    type: push
+    url: "https://github.com/FLT18355/dotfiles"
   - date: "2026-12-28"
     text: "更新了 dotfiles 仓库"
     type: push
     url: "https://github.com/FLT18355/dotfiles"
+  - date: "2026-12-28"
+    text: "更新了 gitx-tui 仓库"
+    type: push
+    url: "https://github.com/FLT18355/gitx-tui"
   - date: "2026-12-27"
     text: "更新了 gitx-tui 仓库"
     type: push
@@ -239,15 +251,3 @@ activity:
     text: "更新了 FLT18355 仓库"
     type: push
     url: "https://github.com/FLT18355/FLT18355"
-  - date: "2026-12-24"
-    text: "更新了 FLT18355.github.io 仓库"
-    type: push
-    url: "https://github.com/FLT18355/FLT18355.github.io"
-  - date: "2026-12-23"
-    text: "更新了 FLT18355.github.io 仓库"
-    type: push
-    url: "https://github.com/FLT18355/FLT18355.github.io"
-  - date: "2026-12-23"
-    text: "在 gitx-tui 删除了 tag"
-    type: delete
-    url: "https://github.com/FLT18355/gitx-tui"
