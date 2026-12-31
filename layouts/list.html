@@ -69,8 +69,10 @@
             {{- if not (.Param "hideSummary") }}
             <p class="feed-summary">{{ .Summary | plainify | htmlUnescape | truncate 150 }}</p>
             {{- end }}
-            {{- with .Params.tags }}
-            <p class="feed-tags">{{ range . }}<span>#{{ . }}</span>{{ end }}</p>
+            {{- with .GetTerms "tags" }}
+            <p class="feed-tags">
+                {{- range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end -}}
+            </p>
             {{- end }}
         </div>
     </li>

@@ -26,6 +26,7 @@
             <button class="flavor-tab{{ if eq $f.slug "mocha" }} is-active{{ end }}" type="button" role="tab"
                 id="flavor-tab-{{ $f.slug }}" aria-controls="flavor-panel-{{ $f.slug }}"
                 data-flavor="{{ $f.slug }}" aria-selected="{{ if eq $f.slug "mocha" }}true{{ else }}false{{ end }}"
+                tabindex="{{ if eq $f.slug "mocha" }}0{{ else }}-1{{ end }}"
                 style="--tab-base: {{ $f.base }}; --tab-accent: {{ $f.accent }};">
                 <span class="flavor-dot" aria-hidden="true"></span>
                 <span class="flavor-name">{{ $f.name }}</span>
@@ -104,6 +105,7 @@
             var on = tab.getAttribute("data-flavor") === slug;
             tab.classList.toggle("is-active", on);
             tab.setAttribute("aria-selected", on ? "true" : "false");
+            tab.setAttribute("tabindex", on ? "0" : "-1");
         });
 
         palettes.forEach(function (box) {
@@ -128,10 +130,13 @@
     /* tab 之间用左右箭头走，键盘用户也顺，喵~ */
     tabs.forEach(function (tab, i) {
         tab.addEventListener("keydown", function (e) {
-            if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+            var next = null;
+            if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+            else if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+            else if (e.key === "Home") next = tabs[0];
+            else if (e.key === "End") next = tabs[tabs.length - 1];
+            if (!next) return;
             e.preventDefault();
-            var step = e.key === "ArrowRight" ? 1 : -1;
-            var next = tabs[(i + step + tabs.length) % tabs.length];
             next.focus();
             select(next.getAttribute("data-flavor"));
         });

@@ -37,7 +37,7 @@
             {{- range site.Menus.main }}
             {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL) ) | absLangURL }}
             <li>
-                <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }}">
+                <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }}"{{- if eq $menu_item_url $page_url }} aria-current="page"{{- end }}>
                     <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
                         {{- .Pre }}
                         {{- .Name -}}
@@ -60,7 +60,7 @@
         {{- /* 右边：搜索框 + 主题切换，喵~ */}}
         <div class="header-tools">
             <div class="header-search" data-search>
-                <button class="search-toggle" type="button" aria-label="打开搜索" aria-expanded="false">
+                <button class="search-toggle" type="button" aria-label="打开搜索" aria-expanded="false" aria-controls="headerSearchPanel">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                         <circle cx="11" cy="11" r="7"></circle>
@@ -76,10 +76,13 @@
                     </svg>
                     <label class="visually-hidden" for="headerSearchInput">搜索文章</label>
                     <input id="headerSearchInput" type="search" data-search-input autocomplete="off" spellcheck="false"
-                        maxlength="64" placeholder="搜索文章" aria-label="搜索文章">
+                        maxlength="64" placeholder="搜索文章" aria-label="搜索文章"
+                        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-haspopup="listbox"
+                        aria-controls="headerSearchResults" enterkeyhint="search">
                 </div>
-                <div class="search-panel" data-search-panel>
-                    <ul class="search-results" data-search-results aria-label="搜索结果" hidden></ul>
+                <div class="search-panel" id="headerSearchPanel" data-search-panel>
+                    <ul class="search-results" id="headerSearchResults" data-search-results role="listbox"
+                        aria-label="搜索结果" hidden></ul>
                     <p class="search-status" data-search-status role="status" aria-live="polite" hidden></p>
                 </div>
             </div>
@@ -88,7 +91,7 @@
             {{- if $lsenabled }}
             <div class="logo-switches">
                 {{- if (not site.Params.disableThemeToggle) }}
-                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="切换主题">
+                <button id="theme-toggle" class="theme-toggle" type="button" accesskey="t" title="(Alt + T)" aria-label="切换主题">
                     <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
@@ -248,8 +251,11 @@
         active = -1;
         list.innerHTML = "";
 
-        items.forEach(function (p) {
+        items.forEach(function (p, i) {
             var li = document.createElement("li");
+            li.id = "sr-opt-" + i;
+            li.setAttribute("role", "option");
+            li.setAttribute("aria-selected", "false");
 
             var a = document.createElement("a");
             a.href = p.permalink;
@@ -275,10 +281,13 @@
             list.hidden = false;
             status.hidden = true;
             status.textContent = "找到 " + items.length + " 篇";
+            input.setAttribute("aria-expanded", "true");
         } else {
             list.hidden = true;
             status.hidden = false;
             status.textContent = "没有找到相关文章";
+            input.setAttribute("aria-expanded", "false");
+            input.removeAttribute("aria-activedescendant");
         }
     }
 
@@ -287,11 +296,14 @@
         list.innerHTML = "";
         items = [];
         active = -1;
+        input.removeAttribute("aria-activedescendant");
 
         if (!q) {
             list.hidden = true;
             status.hidden = true;
             status.textContent = "";
+            input.setAttribute("aria-expanded", "false");
+            input.removeAttribute("aria-activedescendant");
             return;
         }
 
@@ -302,6 +314,7 @@
 
         if (!loading) {
             loading = true;
+            input.setAttribute("aria-expanded", "false");
             status.hidden = false;
             status.textContent = "正在加载索引…";
             fetch(indexURL)
@@ -324,7 +337,9 @@
         var lis = list.children;
         for (var i = 0; i < lis.length; i++) {
             lis[i].classList.toggle("is-active", i === active);
+            lis[i].setAttribute("aria-selected", i === active ? "true" : "false");
         }
+        input.setAttribute("aria-activedescendant", lis[active].id);
         lis[active].scrollIntoView({ block: "nearest" });
     }
 

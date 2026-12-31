@@ -34,8 +34,10 @@
             <div>
                 <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
                 <p>{{ .Summary | plainify | htmlUnescape | truncate 84 }}</p>
-                {{- with .Params.tags }}
-                <p class="post-row-tags">{{ delimit . " · " }}</p>
+                {{- with .GetTerms "tags" }}
+                <p class="post-row-tags">
+                    {{- range $i, $t := . }}{{ if $i }} · {{ end }}<a href="{{ $t.RelPermalink }}">#{{ $t.LinkTitle }}</a>{{ end -}}
+                </p>
                 {{- end }}
             </div>
         </article>

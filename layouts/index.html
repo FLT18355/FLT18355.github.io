@@ -104,7 +104,8 @@
             </div>
         </div>
         <figure class="hero-figure">
-            {{ partial "avatar.html" (dict "width" 330 "sizes" "(max-width: 860px) 240px, 330px" "loading" "eager") }}            <figcaption><span>FLT18355</span><span>Rust · TUI · Linux</span></figcaption>
+            {{ partial "avatar.html" (dict "width" 330 "sizes" "(max-width: 860px) 240px, 330px" "loading" "eager") }}
+            <figcaption><span>FLT18355</span><span>Rust · TUI · Linux</span></figcaption>
         </figure>
     </section>
 
@@ -266,8 +267,10 @@
                 <div>
                     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
                     <p>{{ .Summary | plainify | htmlUnescape | truncate 84 }}</p>
-                    {{ with .Params.tags }}
-                    <p class="post-row-tags">{{ delimit . " · " }}</p>
+                    {{ with .GetTerms "tags" }}
+                    <p class="post-row-tags">
+                        {{- range $i, $t := . }}{{ if $i }} · {{ end }}<a href="{{ $t.RelPermalink }}">#{{ $t.LinkTitle }}</a>{{ end -}}
+                    </p>
                     {{ end }}
                 </div>
             </article>

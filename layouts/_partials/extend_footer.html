@@ -43,6 +43,24 @@
     </div>
 </footer>
 
+{{- /* 主题切换按钮的无障碍状态跟着 data-theme 走，喵~ */}}
+<script>
+(function () {
+    var html = document.documentElement;
+    var btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    function sync() {
+        var dark = html.dataset.theme === "dark";
+        btn.setAttribute("aria-label", dark ? "切换到浅色主题" : "切换到深色主题");
+        btn.title = dark ? "切换到浅色主题 (Alt + T)" : "切换到深色主题 (Alt + T)";
+    }
+    sync();
+    if (window.MutationObserver) {
+        new MutationObserver(sync).observe(html, { attributes: true, attributeFilter: ["data-theme"] });
+    }
+})();
+</script>
+
 {{- /* 行内代码写成十六进制色值时，前面补一个小色块，喵~ */}}
 <script>
 (function () {
