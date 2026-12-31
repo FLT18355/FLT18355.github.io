@@ -2,7 +2,7 @@ profile:
   login: "FLT18355"
   name: "FLT"
   url: "https://github.com/FLT18355"
-  followers: 79
+  followers: 80
   following: 85
   stars: 24
   joined: "2025-06-21"
@@ -26,12 +26,12 @@ languages:
   - name: "TypeScript"
     count: 2
     color: "#89b4fa"
-  - name: "Ruby"
-    count: 1
-    color: "#eba0ac"
   - name: "CSS"
     count: 1
     color: "#74c7ec"
+  - name: "Ruby"
+    count: 1
+    color: "#eba0ac"
   - name: "Go"
     count: 1
     color: "#89dceb"
@@ -49,19 +49,19 @@ languages:
     color: "#6c7086"
 
 repos:
-  - name: "homebrew-nekos"
-    desc: "个人 Homebrew tap。"
-    language: "Ruby"
-    stars: 0
-    updated: "2026-12-30"
-    url: "https://github.com/FLT18355/homebrew-nekos"
+  - name: "FLT18355.github.io"
+    desc: "GitHub Pages 个人主页源码。"
+    language: "CSS"
+    stars: 1
+    updated: "2026-12-31"
+    url: "https://github.com/FLT18355/FLT18355.github.io"
     fork: false
     pinned: false
   - name: "dotfiles"
     desc: "个人终端与开发环境配置。"
     language: "Python"
     stars: 0
-    updated: "2026-12-30"
+    updated: "2026-12-31"
     url: "https://github.com/FLT18355/dotfiles"
     fork: false
     pinned: false
@@ -69,16 +69,16 @@ repos:
     desc: "统一多个包管理器的命令行工具"
     language: "Python"
     stars: 0
-    updated: "2026-12-30"
+    updated: "2026-12-31"
     url: "https://github.com/FLT18355/luna"
     fork: false
     pinned: false
-  - name: "FLT18355.github.io"
-    desc: "GitHub Pages 个人主页源码。"
-    language: "CSS"
-    stars: 1
+  - name: "homebrew-nekos"
+    desc: "个人 Homebrew tap。"
+    language: "Ruby"
+    stars: 0
     updated: "2026-12-30"
-    url: "https://github.com/FLT18355/FLT18355.github.io"
+    url: "https://github.com/FLT18355/homebrew-nekos"
     fork: false
     pinned: false
   - name: "earth"
@@ -212,6 +212,10 @@ repos:
 
 activity:
   - date: "2026-12-30"
+    text: "更新了 luna 仓库"
+    type: push
+    url: "https://github.com/FLT18355/luna"
+  - date: "2026-12-30"
     text: "Star 了 mattpocock/skills"
     type: star
     url: "https://github.com/mattpocock/skills"
@@ -251,10 +255,6 @@ activity:
     text: "更新了 FLT18355.github.io 仓库"
     type: push
     url: "https://github.com/FLT18355/FLT18355.github.io"
-  - date: "2026-12-26"
-    text: "在 dotfiles 新建了分支 main"
-    type: branch
-    url: "https://github.com/FLT18355/dotfiles"
   - date: "2026-12-25"
     text: "更新了 FLT18355.github.io 仓库"
     type: push
