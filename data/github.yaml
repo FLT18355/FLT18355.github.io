@@ -21,7 +21,7 @@ languages:
     count: 5
     color: "#f9e2af"
   - name: "Rust"
-    count: 5
+    count: 4
     color: "#fab387"
   - name: "TypeScript"
     count: 2
@@ -105,14 +105,6 @@ repos:
     url: "https://github.com/FLT18355/FLT18355"
     fork: false
     pinned: false
-  - name: "67"
-    desc: "双栏终端文件管理器，使用 Rust 与 ratatui 编写。"
-    language: "Rust"
-    stars: 0
-    updated: "2026-12-18"
-    url: "https://github.com/FLT18355/67"
-    fork: false
-    pinned: true
   - name: "tuios"
     desc: "面向多 Agent 工作流的终端窗口管理器（Fork）。"
     language: "Go"
