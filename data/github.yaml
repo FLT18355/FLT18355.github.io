@@ -2,7 +2,7 @@ profile:
   login: "FLT18355"
   name: "FLT"
   url: "https://github.com/FLT18355"
-  followers: 80
+  followers: 79
   following: 85
   stars: 24
   joined: "2025-06-21"
@@ -17,12 +17,12 @@ profile:
 language_max: 5
 
 languages:
+  - name: "Python"
+    count: 5
+    color: "#f9e2af"
   - name: "Rust"
     count: 5
     color: "#fab387"
-  - name: "Python"
-    count: 4
-    color: "#f9e2af"
   - name: "TypeScript"
     count: 2
     color: "#89b4fa"
@@ -53,7 +53,7 @@ repos:
     desc: "个人 Homebrew tap。"
     language: "Ruby"
     stars: 0
-    updated: "2026-12-29"
+    updated: "2026-12-30"
     url: "https://github.com/FLT18355/homebrew-nekos"
     fork: false
     pinned: false
@@ -61,15 +61,23 @@ repos:
     desc: "个人终端与开发环境配置。"
     language: "Python"
     stars: 0
-    updated: "2026-12-29"
+    updated: "2026-12-30"
     url: "https://github.com/FLT18355/dotfiles"
+    fork: false
+    pinned: false
+  - name: "luna"
+    desc: "统一多个包管理器的命令行工具"
+    language: "Python"
+    stars: 0
+    updated: "2026-12-30"
+    url: "https://github.com/FLT18355/luna"
     fork: false
     pinned: false
   - name: "FLT18355.github.io"
     desc: "GitHub Pages 个人主页源码。"
     language: "CSS"
     stars: 1
-    updated: "2026-12-29"
+    updated: "2026-12-30"
     url: "https://github.com/FLT18355/FLT18355.github.io"
     fork: false
     pinned: false
@@ -203,14 +211,18 @@ repos:
     pinned: false
 
 activity:
-  - date: "2026-12-29"
-    text: "更新了 earth 仓库"
-    type: push
-    url: "https://github.com/FLT18355/earth"
+  - date: "2026-12-30"
+    text: "Star 了 mattpocock/skills"
+    type: star
+    url: "https://github.com/mattpocock/skills"
   - date: "2026-12-29"
     text: "更新了 dotfiles 仓库"
     type: push
     url: "https://github.com/FLT18355/dotfiles"
+  - date: "2026-12-29"
+    text: "更新了 earth 仓库"
+    type: push
+    url: "https://github.com/FLT18355/earth"
   - date: "2026-12-28"
     text: "更新了 dotfiles 仓库"
     type: push
@@ -247,7 +259,3 @@ activity:
     text: "更新了 FLT18355.github.io 仓库"
     type: push
     url: "https://github.com/FLT18355/FLT18355.github.io"
-  - date: "2026-12-25"
-    text: "更新了 FLT18355 仓库"
-    type: push
-    url: "https://github.com/FLT18355/FLT18355"
