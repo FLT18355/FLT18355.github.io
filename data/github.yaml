@@ -49,20 +49,20 @@ languages:
     color: "#6c7086"
 
 repos:
-  - name: "FLT18355.github.io"
-    desc: "GitHub Pages 个人主页源码。"
-    language: "CSS"
-    stars: 1
-    updated: "2026-12-31"
-    url: "https://github.com/FLT18355/FLT18355.github.io"
-    fork: false
-    pinned: false
   - name: "dotfiles"
     desc: "个人终端与开发环境配置。"
     language: "Python"
     stars: 0
     updated: "2026-12-31"
     url: "https://github.com/FLT18355/dotfiles"
+    fork: false
+    pinned: false
+  - name: "FLT18355.github.io"
+    desc: "GitHub Pages 个人主页源码。"
+    language: "CSS"
+    stars: 1
+    updated: "2026-12-31"
+    url: "https://github.com/FLT18355/FLT18355.github.io"
     fork: false
     pinned: false
   - name: "luna"
@@ -204,6 +204,10 @@ repos:
 
 activity:
   - date: "2026-12-30"
+    text: "更新了 dotfiles 仓库"
+    type: push
+    url: "https://github.com/FLT18355/dotfiles"
+  - date: "2026-12-30"
     text: "更新了 luna 仓库"
     type: push
     url: "https://github.com/FLT18355/luna"
@@ -244,10 +248,6 @@ activity:
     type: push
     url: "https://github.com/FLT18355/dotfiles"
   - date: "2026-12-26"
-    text: "更新了 FLT18355.github.io 仓库"
-    type: push
-    url: "https://github.com/FLT18355/FLT18355.github.io"
-  - date: "2026-12-25"
     text: "更新了 FLT18355.github.io 仓库"
     type: push
     url: "https://github.com/FLT18355/FLT18355.github.io"
