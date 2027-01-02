@@ -26,12 +26,12 @@ languages:
   - name: "TypeScript"
     count: 2
     color: "#89b4fa"
-  - name: "CSS"
-    count: 1
-    color: "#74c7ec"
   - name: "Ruby"
     count: 1
     color: "#eba0ac"
+  - name: "CSS"
+    count: 1
+    color: "#74c7ec"
   - name: "Go"
     count: 1
     color: "#89dceb"
@@ -49,36 +49,44 @@ languages:
     color: "#6c7086"
 
 repos:
+  - name: "homebrew-nekos"
+    desc: "个人 Homebrew tap。"
+    language: "Ruby"
+    stars: 0
+    updated: "2027-01-01"
+    url: "https://github.com/FLT18355/homebrew-nekos"
+    fork: false
+    pinned: false
   - name: "dotfiles"
     desc: "个人终端与开发环境配置。"
     language: "Python"
     stars: 0
-    updated: "2026-12-31"
+    updated: "2027-01-01"
     url: "https://github.com/FLT18355/dotfiles"
-    fork: false
-    pinned: false
-  - name: "FLT18355.github.io"
-    desc: "GitHub Pages 个人主页源码。"
-    language: "CSS"
-    stars: 1
-    updated: "2026-12-31"
-    url: "https://github.com/FLT18355/FLT18355.github.io"
     fork: false
     pinned: false
   - name: "luna"
     desc: "统一多个包管理器的命令行工具"
     language: "Python"
     stars: 0
-    updated: "2026-12-31"
+    updated: "2027-01-01"
     url: "https://github.com/FLT18355/luna"
     fork: false
     pinned: false
-  - name: "homebrew-nekos"
-    desc: "个人 Homebrew tap。"
-    language: "Ruby"
-    stars: 0
-    updated: "2026-12-30"
-    url: "https://github.com/FLT18355/homebrew-nekos"
+  - name: "gitx-tui"
+    desc: "终端里的 GitHub 工作台，基于 ratatui 与 crossterm。"
+    language: "Rust"
+    stars: 2
+    updated: "2027-01-01"
+    url: "https://github.com/FLT18355/gitx-tui"
+    fork: false
+    pinned: true
+  - name: "FLT18355.github.io"
+    desc: "GitHub Pages 个人主页源码。"
+    language: "CSS"
+    stars: 1
+    updated: "2027-01-01"
+    url: "https://github.com/FLT18355/FLT18355.github.io"
     fork: false
     pinned: false
   - name: "earth"
@@ -89,14 +97,6 @@ repos:
     url: "https://github.com/FLT18355/earth"
     fork: false
     pinned: false
-  - name: "gitx-tui"
-    desc: "终端里的 GitHub 工作台，基于 ratatui 与 crossterm。"
-    language: "Rust"
-    stars: 2
-    updated: "2026-12-28"
-    url: "https://github.com/FLT18355/gitx-tui"
-    fork: false
-    pinned: true
   - name: "FLT18355"
     desc: "GitHub 个人资料 README。"
     language: ""
@@ -203,14 +203,38 @@ repos:
     pinned: false
 
 activity:
-  - date: "2026-12-30"
+  - date: "2027-01-01"
     text: "更新了 dotfiles 仓库"
     type: push
     url: "https://github.com/FLT18355/dotfiles"
+  - date: "2027-01-01"
+    text: "更新了 luna 仓库"
+    type: push
+    url: "https://github.com/FLT18355/luna"
+  - date: "2027-01-01"
+    text: "更新了 gitx-tui 仓库"
+    type: push
+    url: "https://github.com/FLT18355/gitx-tui"
+  - date: "2027-01-01"
+    text: "Star 了 tupos/rustvim"
+    type: star
+    url: "https://github.com/tupos/rustvim"
+  - date: "2026-12-31"
+    text: "更新了 dotfiles 仓库"
+    type: push
+    url: "https://github.com/FLT18355/dotfiles"
+  - date: "2026-12-31"
+    text: "更新了 luna 仓库"
+    type: push
+    url: "https://github.com/FLT18355/luna"
   - date: "2026-12-30"
     text: "更新了 luna 仓库"
     type: push
     url: "https://github.com/FLT18355/luna"
+  - date: "2026-12-30"
+    text: "更新了 dotfiles 仓库"
+    type: push
+    url: "https://github.com/FLT18355/dotfiles"
   - date: "2026-12-30"
     text: "Star 了 mattpocock/skills"
     type: star
@@ -219,10 +243,6 @@ activity:
     text: "更新了 dotfiles 仓库"
     type: push
     url: "https://github.com/FLT18355/dotfiles"
-  - date: "2026-12-29"
-    text: "更新了 earth 仓库"
-    type: push
-    url: "https://github.com/FLT18355/earth"
   - date: "2026-12-28"
     text: "更新了 dotfiles 仓库"
     type: push
@@ -231,23 +251,3 @@ activity:
     text: "更新了 gitx-tui 仓库"
     type: push
     url: "https://github.com/FLT18355/gitx-tui"
-  - date: "2026-12-27"
-    text: "更新了 gitx-tui 仓库"
-    type: push
-    url: "https://github.com/FLT18355/gitx-tui"
-  - date: "2026-12-27"
-    text: "更新了 FLT18355.github.io 仓库"
-    type: push
-    url: "https://github.com/FLT18355/FLT18355.github.io"
-  - date: "2026-12-27"
-    text: "更新了 dotfiles 仓库"
-    type: push
-    url: "https://github.com/FLT18355/dotfiles"
-  - date: "2026-12-26"
-    text: "更新了 dotfiles 仓库"
-    type: push
-    url: "https://github.com/FLT18355/dotfiles"
-  - date: "2026-12-26"
-    text: "更新了 FLT18355.github.io 仓库"
-    type: push
-    url: "https://github.com/FLT18355/FLT18355.github.io"
